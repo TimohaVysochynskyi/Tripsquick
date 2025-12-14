@@ -1,0 +1,63 @@
+/* Tailwind CSS directives */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  font-family: "Inter", sans-serif;
+}
+
+@layer components {
+  /* Burger icon transforms */
+  .burger-active .burger-line:nth-child(1) {
+    transform: rotate(45deg) translate(6px, 6px);
+  }
+
+  .burger-active .burger-line:nth-child(2) {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+
+  .burger-active .burger-line:nth-child(3) {
+    transform: rotate(-45deg) translate(6px, -6px);
+  }
+
+  /* Favorites Sortable Styles */
+  .sortable-ghost {
+    opacity: 0.4;
+  }
+
+  .sortable-chosen {
+    cursor: grabbing !important;
+  }
+
+  .sortable-drag {
+    opacity: 0.8;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    cursor: grabbing !important;
+  }
+
+  .favorite-card {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .favorite-card:hover {
+    transform: translateY(-2px);
+  }
+
+  .favorite-card:active {
+    cursor: grabbing !important;
+  }
+
+  .favorite-handle {
+    transition: color 0.2s ease;
+  }
+
+  .favorite-remove {
+    transition: all 0.2s ease;
+  }
+
+  .favorite-remove:hover {
+    transform: scale(1.1);
+  }
+}

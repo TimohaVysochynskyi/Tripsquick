@@ -1,0 +1,1934 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tripsquick</title>
+  <link rel="stylesheet" href="./styles.css" />
+  <link rel="stylesheet" href="./styles/filters.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Playfair+Display:wght@400;500;600;700;800;900&display=swap"
+    rel="stylesheet" />
+
+  <script>
+    (function () {
+      try {
+        var storageKey = "tripsquick-theme";
+        var storedTheme = localStorage.getItem(storageKey);
+        var systemPrefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+        if (storedTheme === "dark" || (!storedTheme && systemPrefersDark)) {
+          document.documentElement.classList.add("dark");
+        }
+      } catch (error) {
+      }
+    })();
+  </script>
+</head>
+
+<body class="overflow-x-hidden font-inter text-gray-900 dark:text-gray-100 bg-white dark:bg-[#0a0e1a]">
+  <!-- Navbar -->
+  <header id="header" class="fixed top-0 z-50 px-0 py-4 sm:px-6 md:px-8 lg:px-12 w-full transition-all duration-300">
+    <div class="flex items-center justify-between px-2 sm:px-6 lg:px-10">
+      <!-- Logo -->
+      <div class="flex items-center">
+        <img src="./assets/common/logos/logo-light.svg" alt="Logo" class="w-32 sm:w-36 lg:w-44" />
+      </div>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden lg:flex gap-12 lg:items-center">
+        <div class="flex gap-7 font-medium text-gray-200 text-lg dark:text-gray-300 uppercase">
+          <a href="#" class="font-bold text-white dark:text-white transition-colors">Home</a>
+          <a href="#"
+            class="text-white dark:text-gray-200 hover:text-white dark:hover:text-white transition-colors">About Us</a>
+          <a href="#"
+            class="text-white dark:text-gray-200 hover:text-white dark:hover:text-white transition-colors">Destination</a>
+          <a href="#"
+            class="text-white dark:text-gray-200 hover:text-white dark:hover:text-white transition-colors">Reviews</a>
+          <a href="#"
+            class="text-white dark:text-gray-200 hover:text-white dark:hover:text-white transition-colors">Blog</a>
+        </div>
+      </nav>
+
+      <!-- Desktop Action Buttons -->
+      <div class="hidden lg:flex gap-6 lg:items-center text-white dark:text-gray-200">
+        <button data-theme-toggle type="button"
+          class="flex items-center justify-center w-10 h-10 rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-white/20 transition-transform hover:scale-110"
+          aria-label="Toggle color theme">
+          <svg class="dark:hidden w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"></path>
+          </svg>
+          <svg class="hidden dark:block w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="5"></circle>
+            <path d="M12 1v2"></path>
+            <path d="M12 21v2"></path>
+            <path d="M4.22 4.22l1.42 1.42"></path>
+            <path d="M18.36 18.36l1.42 1.42"></path>
+            <path d="M1 12h2"></path>
+            <path d="M21 12h2"></path>
+            <path d="M4.22 19.78 5.64 18.36"></path>
+            <path d="M18.36 5.64 19.78 4.22"></path>
+          </svg>
+        </button>
+        <button class="hover:opacity-70 transition-opacity duration-200 cursor-pointer" aria-label="Search">
+          <svg class="w-6 h-6 text-white dark:text-gray-200" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </button>
+        <button id="favorites-btn-desktop"
+          class="relative hover:opacity-70 transition-opacity duration-200 cursor-pointer" aria-label="Favorites">
+          <svg id="heart-icon-desktop" class="w-6 h-6 text-white dark:text-gray-200" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path
+              d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+          </svg>
+          <span id="favorites-count-desktop"
+            class="flex hidden absolute items-center justify-center px-1.5 min-w-[20px] h-5 font-medium text-white text-xs dark:text-black bg-black dark:bg-white rounded-full -right-2 -top-2">0</span>
+        </button>
+        <button id="lang-btn-desktop"
+          class="flex gap-2 items-center hover:opacity-70 transition-opacity duration-200 cursor-pointer"
+          aria-label="Language">
+          <span id="current-lang-desktop" class="font-medium text-base text-white dark:text-gray-200">EN</span>
+          <svg class="w-4 h-4 text-white dark:text-gray-200 transition-transform" id="lang-arrow-desktop"
+            viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Mobile Actions + Burger -->
+      <div class="flex lg:hidden gap-4 items-center">
+        <!-- Mobile Action Buttons -->
+        <button data-theme-toggle type="button"
+          class="text-white dark:text-gray-200 focus:outline-none transition-transform hover:scale-110"
+          aria-label="Toggle color theme">
+          <svg class="dark:hidden w-5 sm:w-6 h-5 sm:h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"></path>
+          </svg>
+          <svg class="hidden dark:block w-5 sm:w-6 h-5 sm:h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="5"></circle>
+            <path d="M12 1v2"></path>
+            <path d="M12 21v2"></path>
+            <path d="M4.22 4.22l1.42 1.42"></path>
+            <path d="M18.36 18.36l1.42 1.42"></path>
+            <path d="M1 12h2"></path>
+            <path d="M21 12h2"></path>
+            <path d="M4.22 19.78 5.64 18.36"></path>
+            <path d="M18.36 5.64 19.78 4.22"></path>
+          </svg>
+        </button>
+        <button class="text-white dark:text-gray-200 hover:opacity-70 transition-opacity duration-200 cursor-pointer"
+          aria-label="Search">
+          <svg class="w-5 sm:w-6 h-5 sm:h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </button>
+        <button id="favorites-btn-mobile"
+          class="relative text-white dark:text-gray-200 hover:opacity-70 transition-opacity duration-200 cursor-pointer"
+          aria-label="Favorites">
+          <svg id="heart-icon-mobile" class="w-5 sm:w-6 h-5 sm:h-6" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path
+              d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+          </svg>
+          <span id="favorites-count-mobile"
+            class="flex hidden absolute items-center justify-center px-1 min-w-[18px] h-[18px] font-medium text-[10px] text-white dark:text-black sm:text-xs bg-black dark:bg-white rounded-full -right-1 -top-1">0</span>
+        </button>
+        <button id="lang-btn-mobile"
+          class="flex gap-1.5 items-center text-white dark:text-gray-200 hover:opacity-70 transition-opacity duration-200 cursor-pointer"
+          aria-label="Language">
+          <span id="current-lang-mobile" class="font-medium text-sm sm:text-base">EN</span>
+          <svg class="w-3.5 sm:w-4 h-3.5 sm:h-4 transition-transform" id="lang-arrow-mobile" viewBox="0 0 24 24"
+            fill="none" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path>
+          </svg>
+        </button>
+
+        <!-- Burger Menu Button -->
+        <button id="burger-btn"
+          class="flex flex-col items-center justify-center w-8 sm:w-9 h-8 sm:h-9 focus:outline-none hover:opacity-70 transition-opacity duration-200 cursor-pointer"
+          aria-label="Toggle menu" aria-expanded="false">
+          <span
+            class="w-6 h-0.5 bg-gray-100 dark:bg-gray-200 rounded-full transition-all duration-300 ease-in-out burger-line"></span>
+          <span
+            class="mt-1.5 w-6 h-0.5 bg-gray-100 dark:bg-gray-200 rounded-full transition-all duration-300 ease-in-out burger-line"></span>
+          <span
+            class="mt-1.5 w-6 h-0.5 bg-gray-100 dark:bg-gray-200 rounded-full transition-all duration-300 ease-in-out burger-line"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Menu Overlay (moved outside header to cover whole viewport) -->
+  <div id="mobile-menu"
+    class="lg:hidden fixed inset-0 invisible z-50 bg-black/50 dark:bg-black/70 opacity-0 backdrop-blur-sm transition-all duration-300 ease-in-out pointer-events-none">
+    <!-- Mobile Menu Panel -->
+    <div
+      class="absolute right-0 top-0 max-w-none w-full h-full bg-white/90 dark:bg-[#0a0e1a]/95 shadow-2xl transition-transform duration-300 ease-in-out translate-x-full mobile-menu-panel">
+      <div class="flex flex-col h-full">
+        <!-- Mobile Menu Header -->
+        <div class="flex items-center justify-between px-6 py-4 border-b border-gray-100 dark:border-gray-800">
+          <!-- <img src="./assets/images/logo.png" alt="Logo" class="w-32" /> -->
+          <img src="./assets/common/logos/logo.svg" alt="Logo" class="w-32" />
+          <button id="close-menu"
+            class="flex items-center justify-center w-12 h-12 text-gray-900 dark:text-gray-100 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-full hover:opacity-70 transition-all duration-200 cursor-pointer"
+            aria-label="Close menu">
+            <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Mobile Menu Navigation -->
+        <nav class="flex-1 px-6 py-8 mobile-menu">
+          <ul class="space-y-6">
+            <li>
+              <a href="#"
+                class="block py-2 font-bold text-black text-xl dark:text-white border-b border-gray-100 dark:border-gray-800">
+                Home
+              </a>
+            </li>
+            <li>
+              <a href="#"
+                class="block py-2 font-medium text-gray-600 text-xl dark:text-gray-400 hover:text-black dark:hover:text-white transition-colors">
+                About Us
+              </a>
+            </li>
+            <li>
+              <a href="#"
+                class="block py-2 font-medium text-gray-600 text-xl dark:text-gray-400 hover:text-black dark:hover:text-white transition-colors">
+                Destination
+              </a>
+            </li>
+            <li>
+              <a href="#"
+                class="block py-2 font-medium text-gray-600 text-xl dark:text-gray-400 hover:text-black dark:hover:text-white transition-colors">
+                Reviews
+              </a>
+            </li>
+            <li>
+              <a href="#"
+                class="block py-2 font-medium text-gray-600 text-xl dark:text-gray-400 hover:text-black dark:hover:text-white transition-colors">
+                Blog
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </div>
+
+  <!-- Language Selector Overlay (Mobile & Desktop) -->
+  <div id="lang-overlay"
+    class="fixed inset-0 invisible z-50 bg-black/50 dark:bg-black/70 opacity-0 backdrop-blur-sm transition-all duration-300 ease-in-out pointer-events-none">
+    <!-- Mobile Bottom Sheet -->
+    <div id="lang-sheet-mobile"
+      class="lg:hidden absolute bottom-0 left-0 right-0 bg-white rounded-t-[50px] shadow-2xl transition-transform duration-300 ease-out translate-y-full">
+      <!-- Swipe Handle -->
+      <div class="flex items-center justify-center pt-4 pb-2">
+        <div class="w-12 h-1 bg-gray-300 rounded-full"></div>
+      </div>
+
+      <div class="px-6 py-8">
+        <h3 class="mb-6 font-semibold text-2xl text-center text-gray-900">
+          Choose Language
+        </h3>
+
+        <!-- Language Options -->
+        <div id="lang-options-mobile" class="overflow-y-auto space-y-3 max-h-[60vh]"></div>
+      </div>
+    </div>
+
+    <!-- Desktop Popup -->
+    <div id="lang-popup-desktop"
+      class="hidden lg:flex absolute left-1/2 top-1/2 max-w-md w-full opacity-0 transition-all duration-300 ease-out scale-95 -translate-x-1/2 -translate-y-1/2">
+      <div class="p-8 w-full bg-white dark:bg-[#0a0e1a] rounded-2xl shadow-2xl">
+        <h3 class="mb-6 font-semibold text-2xl text-center text-gray-900 dark:text-gray-100">
+          Choose Language
+        </h3>
+
+        <!-- Language Options -->
+        <div id="lang-options-desktop" class="overflow-y-auto space-y-3 max-h-[60vh]"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Date Range Picker Overlay -->
+  <div id="date-picker-overlay"
+    class="fixed inset-0 invisible z-50 bg-black/50 dark:bg-black/70 opacity-0 backdrop-blur-sm transition-all duration-300 ease-in-out pointer-events-none">
+    <div id="date-picker-popup"
+      class="absolute left-1/2 top-1/2 px-4 max-w-md w-full opacity-0 transition-all duration-300 ease-out scale-95 -translate-x-1/2 -translate-y-1/2">
+      <div class="p-4 sm:p-6 md:p-8 w-full bg-white dark:bg-[#0a0e1a] rounded-xl sm:rounded-2xl shadow-2xl">
+        <div class="flex items-center justify-between mb-4 sm:mb-6">
+          <h3 class="font-semibold text-gray-900 text-lg dark:text-gray-100 sm:text-xl md:text-2xl">
+            Select Date Range
+          </h3>
+          <button id="date-picker-close"
+            class="flex flex-shrink-0 items-center justify-center w-8 h-8 text-gray-900 dark:text-gray-100 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-full hover:opacity-70 transition-all duration-200 cursor-pointer">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+        <!-- Calendar Navigation -->
+        <div class="flex items-center justify-between mb-3 sm:mb-4">
+          <button id="prev-month"
+            class="flex items-center justify-center w-8 sm:w-9 h-8 sm:h-9 text-gray-900 dark:text-gray-100 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-full hover:opacity-70 transition-all duration-200 cursor-pointer">
+            <svg class="w-4 sm:w-5 h-4 sm:h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+            </svg>
+          </button>
+          <span id="calendar-month-year" class="font-semibold text-base text-gray-900 dark:text-gray-100 sm:text-lg">May
+            2025</span>
+          <button id="next-month"
+            class="flex items-center justify-center w-8 sm:w-9 h-8 sm:h-9 text-gray-900 dark:text-gray-100 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-full hover:opacity-70 transition-all duration-200 cursor-pointer">
+            <svg class="w-4 sm:w-5 h-4 sm:h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Calendar Grid -->
+        <div class="mb-4 sm:mb-6">
+          <!-- Day Headers -->
+          <div class="grid grid-cols-7 gap-0.5 sm:gap-1 mb-1 sm:mb-2">
+            <div class="py-1 sm:py-2 font-semibold text-center text-gray-500 text-xs dark:text-gray-400">
+              Su
+            </div>
+            <div class="py-1 sm:py-2 font-semibold text-center text-gray-500 text-xs dark:text-gray-400">
+              Mo
+            </div>
+            <div class="py-1 sm:py-2 font-semibold text-center text-gray-500 text-xs dark:text-gray-400">
+              Tu
+            </div>
+            <div class="py-1 sm:py-2 font-semibold text-center text-gray-500 text-xs dark:text-gray-400">
+              We
+            </div>
+            <div class="py-1 sm:py-2 font-semibold text-center text-gray-500 text-xs dark:text-gray-400">
+              Th
+            </div>
+            <div class="py-1 sm:py-2 font-semibold text-center text-gray-500 text-xs dark:text-gray-400">
+              Fr
+            </div>
+            <div class="py-1 sm:py-2 font-semibold text-center text-gray-500 text-xs dark:text-gray-400">
+              Sa
+            </div>
+          </div>
+          <!-- Calendar Days -->
+          <div id="calendar-days" class="grid grid-cols-7 gap-0.5 sm:gap-1"></div>
+        </div>
+
+        <!-- Selected Range Display -->
+        <div class="p-3 sm:p-4 mb-3 sm:mb-4 bg-gray-50 dark:bg-gray-800/50 rounded-lg sm:rounded-xl">
+          <p class="mb-1 text-gray-600 text-xs dark:text-gray-400 sm:text-sm">Selected Range:</p>
+          <p id="range-display" class="font-semibold text-gray-900 text-sm dark:text-gray-100 sm:text-base md:text-lg">
+            May 15 - 22, 2025
+          </p>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="flex gap-2 sm:gap-3">
+          <button id="date-picker-cancel"
+            class="flex-1 px-4 py-2.5 sm:px-6 sm:py-3 font-medium text-gray-700 text-sm dark:text-gray-300 sm:text-base bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 rounded-full transition-all duration-200 cursor-pointer">
+            Cancel
+          </button>
+          <button id="date-picker-apply"
+            class="flex-1 px-4 py-2.5 sm:px-6 sm:py-3 font-medium text-sm text-white dark:text-gray-900 sm:text-base bg-gray-900 dark:bg-white hover:bg-gray-800 dark:hover:bg-gray-100 rounded-full transition-all duration-200 cursor-pointer">
+            Apply
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile Filters Overlay -->
+  <div id="mobile-filters-overlay"
+    class="lg:hidden fixed inset-0 invisible z-50 bg-black/50 opacity-0 backdrop-blur-sm transition-all duration-300 ease-in-out pointer-events-none">
+    <!-- Mobile Bottom Sheet -->
+    <div id="mobile-filters-sheet"
+      class="flex absolute bottom-0 left-0 right-0 flex-col max-h-[90vh] bg-white rounded-t-[50px] shadow-2xl transition-transform duration-300 ease-out translate-y-full">
+      <!-- Swipe Handle -->
+      <div class="flex items-center justify-center pt-4 pb-2">
+        <div class="w-12 h-1 bg-gray-300 rounded-full"></div>
+      </div>
+
+      <!-- Header -->
+      <div class="flex-shrink-0 px-6 py-8">
+        <h3 class="font-semibold text-2xl text-center text-gray-900">
+          Filter
+        </h3>
+      </div>
+
+      <!-- Scrollable Content -->
+      <div class="overflow-y-auto flex-1 px-5 py-4">
+        <form id="mobile-filters-form" class="space-y-6">
+          <!-- Property Type -->
+          <fieldset class="flex items-center">
+            <div class="flex px-1.25 py-1 w-full bg-gray-100 rounded-full">
+              <input type="radio" name="mobile-property-type" id="mobile-property-house" value="house"
+                class="radio-input" checked />
+              <label for="mobile-property-house"
+                class="flex flex-1 gap-1 items-center justify-center py-2 font-medium text-gray-500 text-sm hover:text-gray-700 rounded-full cursor-pointer radio-label">
+                <svg class="w-5 h-5" viewBox="0 0 45 45" fill="none">
+                  <path
+                    d="M24.155 8.78099L24.33 8.94499L37.402 21.787L36 23.213L34.2 21.445L34.201 35C34.201 36.054 33.385 36.918 32.35 36.994L32.201 37H12.201C11.147 37 10.283 36.184 10.206 35.149L10.201 35L10.2 21.446L8.402 23.213L7 21.787L20.058 8.95799C21.171 7.82199 22.966 7.75899 24.155 8.78099ZM21.569 10.285L21.473 10.372L12.2 19.481L12.201 35L17.2 34.999L17.201 25C17.201 23.946 18.017 23.082 19.052 23.005L19.201 23H25.201C26.255 23 27.119 23.816 27.196 24.851L27.201 25L27.2 34.999L32.201 35L32.2 19.48L22.901 10.344C22.537 9.98699 21.969 9.96499 21.569 10.285ZM25.201 25H19.201L19.2 34.999H25.2L25.201 25Z"
+                    fill="currentColor" />
+                </svg>
+                <span class="hidden sm:inline">House</span>
+              </label>
+
+              <input type="radio" name="mobile-property-type" id="mobile-property-condo" value="condo"
+                class="radio-input" />
+              <label for="mobile-property-condo"
+                class="flex flex-1 gap-1 items-center justify-center py-2 font-medium text-gray-500 text-sm hover:text-gray-700 rounded-full cursor-pointer radio-label">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+                  <path
+                    d="M4.538 20.154q-.44 0-.739-.3q-.299-.298-.299-.739V8.192q0-.44.299-.74q.3-.298.74-.298H7.5V4.192q0-.44.299-.74q.3-.298.74-.298h6.923q.44 0 .739.299t.299.74v6.96h2.962q.44 0 .739.3q.299.299.299.74v6.922q0 .44-.299.74q-.3.299-.74.299H13.5v-4h-3v4H4.538Zm-.038-1h3v-3h-3v3Zm0-4h3v-3h-3v3Zm0-4h3v-3h-3v3Zm4 4h3v-3h-3v3Zm0-4h3v-3h-3v3Zm0-4h3v-3h-3v3Zm4 8h3v-3h-3v3Zm0-4h3v-3h-3v3Zm0-4h3v-3h-3v3Zm4 12h3v-3h-3v3Zm0-4h3v-3h-3v3Z" />
+                </svg>
+                <span class="hidden sm:inline">Condo</span>
+              </label>
+
+              <input type="radio" name="mobile-property-type" id="mobile-property-other" value="other"
+                class="radio-input" />
+              <label for="mobile-property-other"
+                class="flex flex-1 gap-1 items-center justify-center py-2 font-medium text-gray-500 text-sm hover:text-gray-700 rounded-full cursor-pointer radio-label">
+                <svg class="w-5 h-5" viewBox="0 0 512 512">
+                  <path fill="currentColor"
+                    d="M364.559,101.651H124.398L0,410.349h259.408H512L364.559,101.651z M175.344,381.155l-38.357-80.322
+                      l-32.378,80.322H43.25l93.737-232.591l111.076,232.591H175.344z M153.948,130.854h192.194l119.553,250.301H273.485L153.948,130.854" />
+                </svg>
+                <span class="hidden sm:inline">Other</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <!-- Bedrooms -->
+          <fieldset>
+            <legend class="mb-3 font-normal text-gray-900 text-md">
+              Bedrooms
+            </legend>
+            <div class="flex px-1.25 py-1 w-full bg-gray-100 rounded-full">
+              <input type="radio" name="mobile-bedrooms" id="mobile-bedrooms-any" value="any" class="radio-input"
+                checked />
+              <label for="mobile-bedrooms-any"
+                class="flex-1 py-2 font-medium text-center text-gray-500 text-sm hover:text-gray-700 rounded-full cursor-pointer radio-label">Any</label>
+
+              <input type="radio" name="mobile-bedrooms" id="mobile-bedrooms-1" value="1" class="radio-input" />
+              <label for="mobile-bedrooms-1"
+                class="flex-1 py-2 font-medium text-center text-gray-500 text-sm hover:text-gray-700 rounded-full cursor-pointer radio-label">1</label>
+
+              <input type="radio" name="mobile-bedrooms" id="mobile-bedrooms-2" value="2" class="radio-input" />
+              <label for="mobile-bedrooms-2"
+                class="flex-1 py-2 font-medium text-center text-gray-500 text-sm hover:text-gray-700 rounded-full cursor-pointer radio-label">2</label>
+
+              <input type="radio" name="mobile-bedrooms" id="mobile-bedrooms-3" value="3" class="radio-input" />
+              <label for="mobile-bedrooms-3"
+                class="flex-1 py-2 font-medium text-center text-gray-500 text-sm hover:text-gray-700 rounded-full cursor-pointer radio-label">3</label>
+
+              <input type="radio" name="mobile-bedrooms" id="mobile-bedrooms-4" value="4" class="radio-input" />
+              <label for="mobile-bedrooms-4"
+                class="flex-1 py-2 font-medium text-center text-gray-500 text-sm hover:text-gray-700 rounded-full cursor-pointer radio-label">4</label>
+
+              <input type="radio" name="mobile-bedrooms" id="mobile-bedrooms-5" value="5" class="radio-input" />
+              <label for="mobile-bedrooms-5"
+                class="flex-1 py-2 font-medium text-center text-gray-500 text-sm hover:text-gray-700 rounded-full cursor-pointer radio-label">5</label>
+            </div>
+          </fieldset>
+
+          <!-- Bathrooms -->
+          <fieldset>
+            <legend class="mb-3 font-normal text-gray-900 text-md">
+              Bathrooms
+            </legend>
+            <div class="flex px-1.25 py-1 w-full bg-gray-100 rounded-full">
+              <input type="radio" name="mobile-bathrooms" id="mobile-bathrooms-any" value="any" class="radio-input" />
+              <label for="mobile-bathrooms-any"
+                class="flex-1 py-2 font-medium text-center text-gray-500 text-sm hover:text-gray-700 rounded-full cursor-pointer radio-label">Any</label>
+
+              <input type="radio" name="mobile-bathrooms" id="mobile-bathrooms-1" value="1" class="radio-input" />
+              <label for="mobile-bathrooms-1"
+                class="flex-1 py-2 font-medium text-center text-gray-500 text-sm hover:text-gray-700 rounded-full cursor-pointer radio-label">1</label>
+
+              <input type="radio" name="mobile-bathrooms" id="mobile-bathrooms-2" value="2" class="radio-input"
+                checked />
+              <label for="mobile-bathrooms-2"
+                class="flex-1 py-2 font-medium text-center text-gray-500 text-sm hover:text-gray-700 rounded-full cursor-pointer radio-label">2</label>
+
+              <input type="radio" name="mobile-bathrooms" id="mobile-bathrooms-3" value="3" class="radio-input" />
+              <label for="mobile-bathrooms-3"
+                class="flex-1 py-2 font-medium text-center text-gray-500 text-sm hover:text-gray-700 rounded-full cursor-pointer radio-label">3</label>
+
+              <input type="radio" name="mobile-bathrooms" id="mobile-bathrooms-4" value="4" class="radio-input" />
+              <label for="mobile-bathrooms-4"
+                class="flex-1 py-2 font-medium text-center text-gray-500 text-sm hover:text-gray-700 rounded-full cursor-pointer radio-label">4</label>
+
+              <input type="radio" name="mobile-bathrooms" id="mobile-bathrooms-5" value="5" class="radio-input" />
+              <label for="mobile-bathrooms-5"
+                class="flex-1 py-2 font-medium text-center text-gray-500 text-sm hover:text-gray-700 rounded-full cursor-pointer radio-label">5</label>
+            </div>
+          </fieldset>
+
+          <!-- Price Range -->
+          <fieldset>
+            <div class="flex items-center justify-between mb-4">
+              <legend class="font-normal text-gray-900 text-md">
+                Price range
+              </legend>
+              <span class="text-gray-500 text-sm">Avg. $1,200</span>
+            </div>
+
+            <!-- Price Chart -->
+            <div class="relative mb-4 price-range-chart">
+              <div class="price-bar" style="height: 15%"></div>
+              <div class="price-bar" style="height: 18%"></div>
+              <div class="price-bar" style="height: 78%"></div>
+              <div class="price-bar" style="height: 82%"></div>
+              <div class="price-bar" style="height: 88%"></div>
+              <div class="price-bar" style="height: 92%"></div>
+              <div class="price-bar" style="height: 95%"></div>
+              <div class="price-bar" style="height: 98%"></div>
+              <div class="price-bar" style="height: 48%"></div>
+              <div class="price-bar" style="height: 52%"></div>
+              <div class="price-bar" style="height: 58%"></div>
+              <div class="price-bar" style="height: 62%"></div>
+              <div class="price-bar" style="height: 68%"></div>
+              <div class="active price-bar" style="height: 72%"></div>
+              <div class="active price-bar" style="height: 78%"></div>
+              <div class="active price-bar" style="height: 82%"></div>
+              <div class="active price-bar" style="height: 88%"></div>
+              <div class="active price-bar" style="height: 92%"></div>
+              <div class="active price-bar" style="height: 95%"></div>
+              <div class="active price-bar" style="height: 100%"></div>
+              <div class="active price-bar" style="height: 98%"></div>
+              <div class="active price-bar" style="height: 95%"></div>
+              <div class="active price-bar" style="height: 92%"></div>
+              <div class="active price-bar" style="height: 88%"></div>
+              <div class="active price-bar" style="height: 82%"></div>
+              <div class="active price-bar" style="height: 78%"></div>
+              <div class="price-bar" style="height: 82%"></div>
+              <div class="price-bar" style="height: 88%"></div>
+              <div class="price-bar" style="height: 92%"></div>
+              <div class="price-bar" style="height: 95%"></div>
+              <div class="price-bar" style="height: 98%"></div>
+              <div class="price-bar" style="height: 100%"></div>
+              <div class="price-bar" style="height: 98%"></div>
+              <div class="price-bar" style="height: 95%"></div>
+              <div class="price-bar" style="height: 92%"></div>
+              <div class="price-bar" style="height: 28%"></div>
+              <div class="price-bar" style="height: 25%"></div>
+              <div class="price-bar" style="height: 22%"></div>
+              <div class="price-bar" style="height: 18%"></div>
+              <div class="price-bar" style="height: 15%"></div>
+            </div>
+
+            <!-- Price Range Slider -->
+            <div class="relative mt-3">
+              <div class="price-range-container">
+                <div class="price-range-thumb" style="left: 30%" data-range="min"></div>
+                <div class="price-range-thumb" style="left: 70%" data-range="max"></div>
+              </div>
+            </div>
+
+            <!-- Price Values -->
+            <div class="relative mt-3">
+              <div class="flex items-center justify-between text-gray-500 text-sm">
+                <span>$300</span>
+                <span>$12,000</span>
+              </div>
+              <div class="flex absolute left-0 right-0 top-3 items-center">
+                <div class="px-2 py-1 text-white text-xs bg-black/90 rounded-full price-badge" style="
+                      position: absolute;
+                      left: 30%;
+                      transform: translateX(-50%);
+                    " id="mobile-price-min">
+                  $850
+                </div>
+                <div class="px-2 py-1 text-white text-xs bg-black/90 rounded-full price-badge" style="
+                      position: absolute;
+                      left: 70%;
+                      transform: translateX(-50%);
+                    " id="mobile-price-max">
+                  $7,400
+                </div>
+              </div>
+            </div>
+          </fieldset>
+
+          <!-- More Options -->
+          <fieldset>
+            <legend class="mb-4 font-semibold text-gray-900 text-md">
+              More options
+            </legend>
+            <div class="space-y-3">
+              <div class="flex items-center justify-between">
+                <label for="mobile-fha-eligible" class="font-normal text-gray-600 text-sm cursor-pointer">FHA eligible
+                  only</label>
+                <input type="checkbox" id="mobile-fha-eligible" class="toggle-input" checked />
+                <label for="mobile-fha-eligible" class="toggle-label"></label>
+              </div>
+              <div class="flex items-center justify-between">
+                <label for="mobile-single-story" class="font-normal text-gray-600 text-sm cursor-pointer">Single story
+                  only</label>
+                <input type="checkbox" id="mobile-single-story" class="toggle-input" />
+                <label for="mobile-single-story" class="toggle-label"></label>
+              </div>
+            </div>
+          </fieldset>
+
+          <!-- Amenities -->
+          <fieldset>
+            <div class="flex items-center justify-between mb-4">
+              <legend class="font-semibold text-gray-900 text-md">
+                Amenities
+              </legend>
+              <span class="text-gray-500 text-sm">75 available</span>
+            </div>
+
+            <!-- Favorites -->
+            <div class="mb-5">
+              <h4 class="mb-3 font-normal text-gray-900 text-sm">
+                Favorites
+              </h4>
+              <div class="flex flex-wrap gap-2">
+                <input type="checkbox" id="mobile-amenity-wifi" class="amenity-input" />
+                <label for="mobile-amenity-wifi"
+                  class="flex gap-2 items-center px-3 py-2 font-normal text-gray-700 text-sm bg-white hover:bg-gray-50 rounded-full border border-gray-400 cursor-pointer amenity-label">
+                  <span class="flex items-center justify-center p-0.5 w-5 h-5 bg-black rounded-full checkmark">
+                    <svg fill="none" stroke="#fff" viewBox="0 0 24 24" stroke-width="3">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                    </svg>
+                  </span>
+                  <svg class="w-5 h-5 amenity-icon" viewBox="0 0 24 24">
+                    <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
+                      stroke-width="1.5">
+                      <path d="M2 9.483c5.603-5.31 14.397-5.31 20 0" />
+                      <path d="M19 12.9c-3.866-3.867-10.134-3.867-14 0m11 3.257a5.657 5.657 0 0 0-8 0m4 3.093v-.5" />
+                    </g>
+                  </svg>
+                  WiFi
+                </label>
+
+                <input type="checkbox" id="mobile-amenity-ocean" class="amenity-input" checked />
+                <label for="mobile-amenity-ocean"
+                  class="flex gap-2 items-center px-3 py-2 font-normal text-gray-700 text-sm bg-white hover:bg-gray-50 rounded-full border border-gray-400 cursor-pointer amenity-label">
+                  <span class="flex items-center justify-center p-0.5 w-5 h-5 bg-black rounded-full checkmark">
+                    <svg fill="none" stroke="#fff" viewBox="0 0 24 24" stroke-width="3">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                    </svg>
+                  </span>
+                  <svg class="w-5 h-5 amenity-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                    <path
+                      d="M3 10C5.48276 10 7.34483 7 7.34483 7C7.34483 7 9.2069 10 11.6897 10C14.1724 10 16.6552 7 16.6552 7C16.6552 7 19.1379 10 21 10"
+                      stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                    <path
+                      d="M3 17C5.48276 17 7.34483 14 7.34483 14C7.34483 14 9.2069 17 11.6897 17C14.1724 17 16.6552 14 16.6552 14C16.6552 14 19.1379 17 21 17"
+                      stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                  Ocean View
+                </label>
+
+                <input type="checkbox" id="mobile-amenity-beach" class="amenity-input" />
+                <label for="mobile-amenity-beach"
+                  class="flex gap-2 items-center px-3 py-2 font-normal text-gray-700 text-sm bg-white hover:bg-gray-50 rounded-full border border-gray-400 cursor-pointer amenity-label">
+                  <span class="flex items-center justify-center p-0.5 w-5 h-5 bg-black rounded-full checkmark">
+                    <svg fill="none" stroke="#fff" viewBox="0 0 24 24" stroke-width="3">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                    </svg>
+                  </span>
+                  <svg class="w-5 h-5 amenity-icon" viewBox="0 0 24 24" fill="currentColor">
+                    <path
+                      d="m19.35 20.077l-6.042-6.004l.707-.708l6.043 6.043l-.708.669ZM5.97 18.838q-1.02-1.25-1.514-2.72q-.494-1.472-.494-2.999q0-1.777.657-3.444q.658-1.667 2.004-2.994Q7.97 5.335 9.64 4.674q1.67-.66 3.41-.66q1.545 0 3.004.497t2.728 1.516L5.969 18.838Zm.122-1.55l1.812-1.811q-.4-.564-.791-1.19t-.692-1.331q-.3-.704-.477-1.494t-.198-1.643q-.91 1.821-.768 3.787q.141 1.965 1.114 3.682Zm2.57-2.519l6.05-6.1q-1.075-.825-2.192-1.299q-1.116-.474-2.114-.632q-.998-.16-1.809.004q-.81.164-1.255.608q-.444.45-.607 1.26q-.164.811-.015 1.812q.15 1.001.623 2.124q.474 1.123 1.319 2.223Zm6.796-6.807L17.28 6.15q-1.748-1.03-3.723-1.146q-1.975-.116-3.796.761q.876.002 1.667.198q.79.197 1.494.494t1.338.688q.633.392 1.197.817Z" />
+                  </svg>
+                  Beach Access
+                </label>
+
+                <input type="checkbox" id="mobile-amenity-workspace" class="amenity-input" />
+                <label for="mobile-amenity-workspace"
+                  class="flex gap-2 items-center px-3 py-2 font-normal text-gray-700 text-sm bg-white hover:bg-gray-50 rounded-full border border-gray-400 cursor-pointer amenity-label">
+                  <span class="flex items-center justify-center p-0.5 w-5 h-5 bg-black rounded-full checkmark">
+                    <svg fill="none" stroke="#fff" viewBox="0 0 24 24" stroke-width="3">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                    </svg>
+                  </span>
+                  <svg class="w-5 h-5 amenity-icon" viewBox="0 0 24 24" fill="currentColor">
+                    <path
+                      d="M20 18c1.1 0 1.99-.9 1.99-2L22 6c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2H0v2h24v-2h-4zM4 6h16v10H4V6z" />
+                  </svg>
+                  Workspace
+                </label>
+
+                <input type="checkbox" id="mobile-amenity-fitness" class="amenity-input" />
+                <label for="mobile-amenity-fitness"
+                  class="flex gap-2 items-center px-3 py-2 font-normal text-gray-700 text-sm bg-white hover:bg-gray-50 rounded-full border border-gray-400 cursor-pointer amenity-label">
+                  <span class="flex items-center justify-center p-0.5 w-5 h-5 bg-black rounded-full checkmark">
+                    <svg fill="none" stroke="#fff" viewBox="0 0 24 24" stroke-width="3">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                    </svg>
+                  </span>
+                  <svg fill="currentColor" class="w-5 h-5 amenity-icon" viewBox="0 0 24 24">
+                    <path
+                      d="M13.4 21.9L12 20.5l3.55-3.55l-8.5-8.5L3.5 12l-1.4-1.4l1.4-1.45l-1.4-1.4l2.1-2.1L2.8 4.2l1.4-1.4l1.45 1.4l2.1-2.1l1.4 1.4l1.45-1.4L12 3.5L8.45 7.05l8.5 8.5L20.5 12l1.4 1.4l-1.4 1.45l1.4 1.4l-2.1 2.1l1.4 1.45l-1.4 1.4l-1.45-1.4l-2.1 2.1l-1.4-1.4l-1.45 1.4Z" />
+                  </svg>
+                  Fitness
+                </label>
+
+                <input type="checkbox" id="mobile-amenity-shower" class="amenity-input" checked />
+                <label for="mobile-amenity-shower"
+                  class="flex gap-2 items-center px-3 py-2 font-normal text-gray-700 text-sm bg-white hover:bg-gray-50 rounded-full border border-gray-400 cursor-pointer amenity-label">
+                  <span class="flex items-center justify-center p-0.5 w-5 h-5 bg-black rounded-full checkmark">
+                    <svg fill="none" stroke="#fff" viewBox="0 0 24 24" stroke-width="3">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                    </svg>
+                  </span>
+                  <svg class="w-5 h-5 amenity-icon" fill="currentColor" viewBox="0 0 24 24">
+                    <path
+                      d="M8 18q-.425 0-.713-.288T7 17q0-.425.288-.713T8 16q.425 0 .713.288T9 17q0 .425-.288.713T8 18Zm4 0q-.425 0-.713-.288T11 17q0-.425.288-.713T12 16q.425 0 .713.288T13 17q0 .425-.288.713T12 18Zm4 0q-.425 0-.713-.288T15 17q0-.425.288-.713T16 16q.425 0 .713.288T17 17q0 .425-.288.713T16 18ZM5 14v-2q0-2.65 1.7-4.6T11 5.1V3h2v2.1q2.6.35 4.3 2.3T19 12v2H5Zm3 7q-.425 0-.713-.288T7 20q0-.425.288-.713T8 19q.425 0 .713.288T9 20q0 .425-.288.713T8 21Zm4 0q-.425 0-.713-.288T11 20q0-.425.288-.713T12 19q.425 0 .713.288T13 20q0 .425-.288.713T12 21Zm4 0q-.425 0-.713-.288T15 20q0-.425.288-.713T16 19q.425 0 .713.288T17 20q0 .425-.288.713T16 21Z" />
+                  </svg>
+                  Shower
+                </label>
+              </div>
+            </div>
+
+            <!-- Features -->
+            <div>
+              <h4 class="mb-3 font-normal text-gray-900 text-sm">
+                Features
+              </h4>
+              <div class="flex flex-wrap gap-2">
+                <input type="checkbox" id="mobile-feature-washer" class="amenity-input" checked />
+                <label for="mobile-feature-washer"
+                  class="flex gap-2 items-center px-3 py-2 font-normal text-gray-700 text-sm bg-white hover:bg-gray-50 rounded-full border border-gray-400 cursor-pointer amenity-label">
+                  <span class="flex items-center justify-center p-0.5 w-5 h-5 bg-black rounded-full checkmark">
+                    <svg fill="none" stroke="#fff" viewBox="0 0 24 24" stroke-width="3">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                    </svg>
+                  </span>
+                  <svg class="w-5 h-5 amenity-icon" fill="currentColor" viewBox="0 0 897 1024">
+                    <path
+                      d="M832.417 1024h-768q-26 0-45-19t-19-45V320q0-26 19-45t45-19h768q27 0 45.5 19t18.5 45v640q0 27-18.5 45.5t-45.5 18.5zm-384-640q-106 0-181 75t-75 181t75 181t181 75t181-75t75-181t-75-181t-181-75zm0 448q-80 0-136-56t-56-136t56-136t136-56t136 56t56 136t-56 136t-136 56zm384-640h-768q-26 0-45-19t-19-45V64q0-26 19-45t45-19h768q27 0 45.5 19t18.5 45v64q0 27-18.5 45.5t-45.5 18.5zm-608-128h-64q-13 0-22.5 9.5t-9.5 22.5t9.5 22.5t22.5 9.5h64q13 0 22.5-9.5t9.5-22.5t-9.5-22.5t-22.5-9.5zm128 0q-13 0-22.5 9.5t-9.5 22.5t9.5 22.5t22.5 9.5t22.5-9.5t9.5-22.5t-9.5-22.5t-22.5-9.5zm128 0q-13 0-22.5 9.5t-9.5 22.5t9.5 22.5t22.5 9.5t22.5-9.5t9.5-22.5t-9.5-22.5t-22.5-9.5z" />
+                  </svg>
+                  Washer
+                </label>
+
+                <input type="checkbox" id="mobile-feature-ac" class="amenity-input" />
+                <label for="mobile-feature-ac"
+                  class="flex gap-2 items-center px-3 py-2 font-normal text-gray-700 text-sm bg-white hover:bg-gray-50 rounded-full border border-gray-400 cursor-pointer amenity-label">
+                  <span class="flex items-center justify-center p-0.5 w-5 h-5 bg-black rounded-full checkmark">
+                    <svg fill="none" stroke="#fff" viewBox="0 0 24 24" stroke-width="3">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                    </svg>
+                  </span>
+                  <svg class="w-5 h-5 amenity-icon" viewBox="0 0 24 24" fill="currentColor">
+                    <path
+                      d="M22 11h-4.17l3.24-3.24-1.41-1.42L15 11h-2V9l4.66-4.66-1.42-1.41L13 6.17V2h-2v4.17L7.76 2.93 6.34 4.34 11 9v2H9L4.34 6.34 2.93 7.76 6.17 11H2v2h4.17l-3.24 3.24 1.41 1.42L9 13h2v2l-4.66 4.66 1.42 1.41L11 17.83V22h2v-4.17l3.24 3.24 1.42-1.41L13 15v-2h2l4.66 4.66 1.41-1.42L17.83 13H22z" />
+                  </svg>
+                  AC Unit
+                </label>
+
+                <input type="checkbox" id="mobile-feature-bbq" class="amenity-input" />
+                <label for="mobile-feature-bbq"
+                  class="flex gap-2 items-center px-3 py-2 font-normal text-gray-700 text-sm bg-white hover:bg-gray-50 rounded-full border border-gray-400 cursor-pointer amenity-label">
+                  <span class="flex items-center justify-center p-0.5 w-5 h-5 bg-black rounded-full checkmark">
+                    <svg fill="none" stroke="#fff" viewBox="0 0 24 24" stroke-width="3">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                    </svg>
+                  </span>
+                  <svg class="w-5 h-5 amenity-icon" fill="currentColor" viewBox="0 0 16 16">
+                    <path
+                      d="M7.5 2a.5.5 0 0 0-.434.25l-.865 1.5a1.504 1.504 0 0 0 .334 1.898a1.51 1.51 0 0 0 1.93 0c.555-.465.696-1.27.334-1.898l-.865-1.5A.5.5 0 0 0 7.5 2m-4 5c-.276 0-.503.224-.473.498c.09.798.391 1.561.877 2.207l-.879 2.637c-.21.633.739.949.95.316l.716-2.15q.264.215.559.389a4.5 4.5 0 0 0 1.75.57V12.5c-.01.676 1.01.676 1 0v-1.031a4.5 4.5 0 0 0 2.31-.955l.715 2.144c.211.633 1.16.317.95-.316l-.881-2.643a4.5 4.5 0 0 0 .877-2.201C12 7.224 11.776 7 11.5 7z" />
+                  </svg>
+                  BBQ Grill
+                </label>
+
+                <input type="checkbox" id="mobile-feature-tv" class="amenity-input" />
+                <label for="mobile-feature-tv"
+                  class="flex gap-2 items-center px-3 py-2 font-normal text-gray-700 text-sm bg-white hover:bg-gray-50 rounded-full border border-gray-400 cursor-pointer amenity-label">
+                  <span class="flex items-center justify-center p-0.5 w-5 h-5 bg-black rounded-full checkmark">
+                    <svg fill="none" stroke="#fff" viewBox="0 0 24 24" stroke-width="3">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                    </svg>
+                  </span>
+                  <svg class="w-5 h-5 amenity-icon" viewBox="0 0 24 24" fill="currentColor">
+                    <path
+                      d="M21 3H3c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h5v2h8v-2h5c1.1 0 1.99-.9 1.99-2L23 5c0-1.1-.9-2-2-2zm0 14H3V5h18v12z" />
+                  </svg>
+                  TV
+                </label>
+
+                <input type="checkbox" id="mobile-feature-pool" class="amenity-input" />
+                <label for="mobile-feature-pool"
+                  class="flex gap-2 items-center px-3 py-2 font-normal text-gray-700 text-sm bg-white hover:bg-gray-50 rounded-full border border-gray-400 cursor-pointer amenity-label">
+                  <span class="flex items-center justify-center p-0.5 w-5 h-5 bg-black rounded-full checkmark">
+                    <svg fill="none" stroke="#fff" viewBox="0 0 24 24" stroke-width="3">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                    </svg>
+                  </span>
+                  <svg class="w-5 h-5 amenity-icon" fill="currentColor" viewBox="0 0 48 48">
+                    <path
+                      d="M9 10.75a3.25 3.25 0 0 1 6.5 0v13.402c.8.075 1.634.204 2.5.397V21h15.5v8.058a17.217 17.217 0 0 0 2.5-.264V10.75a5.75 5.75 0 0 0-11.5 0v1a1.25 1.25 0 1 0 2.5 0v-1a3.25 3.25 0 0 1 6.5 0v7.75H18v-7.75a5.75 5.75 0 0 0-11.5 0v1a1.25 1.25 0 1 0 2.5 0v-1Zm13.054 20.003c-9.48-4.866-14.726-.355-14.964-.15l-.002.001c-.51.458-1.3.418-1.76-.09a1.238 1.238 0 0 1 .08-1.75c.27-.25 6.689-5.941 17.806-.23c9.928 5.105 17.586.757 17.906.568c.59-.349 1.36-.15 1.71.438c.349.587.16 1.353-.44 1.701c-.23.14-3.9 2.259-9.438 2.259c-3.837-.103-7.472-.983-10.898-2.747ZM7.09 39.603c.238-.205 5.485-4.716 14.964.15c3.426 1.764 7.06 2.644 10.898 2.747c5.538 0 9.207-2.12 9.437-2.259c.6-.348.79-1.114.44-1.702a1.256 1.256 0 0 0-1.71-.437c-.32.189-7.977 4.537-17.905-.567c-11.117-5.712-17.535-.02-17.805.228a1.238 1.238 0 0 0-.08 1.752c.46.507 1.25.547 1.76.09v-.002Z" />
+                  </svg>
+                  Pool
+                </label>
+
+                <input type="checkbox" id="mobile-feature-oven" class="amenity-input" />
+                <label for="mobile-feature-oven"
+                  class="flex gap-2 items-center px-3 py-2 font-normal text-gray-700 text-sm bg-white hover:bg-gray-50 rounded-full border border-gray-400 cursor-pointer amenity-label">
+                  <span class="flex items-center justify-center p-0.5 w-5 h-5 bg-black rounded-full checkmark">
+                    <svg fill="none" stroke="#fff" viewBox="0 0 24 24" stroke-width="3">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                    </svg>
+                  </span>
+                  <svg fill="currentColor" class="w-5 h-5 amenity-icon" viewBox="0 0 256 256">
+                    <path
+                      d="M208 32H48a16 16 0 0 0-16 16v160a16 16 0 0 0 16 16h160a16 16 0 0 0 16-16V48a16 16 0 0 0-16-16m0 176H48V48h160zM72 76a12 12 0 1 1 12 12a12 12 0 0 1-12-12m44 0a12 12 0 1 1 12 12a12 12 0 0 1-12-12m44 0a12 12 0 1 1 12 12a12 12 0 0 1-12-12m24 28H72a8 8 0 0 0-8 8v72a8 8 0 0 0 8 8h112a8 8 0 0 0 8-8v-72a8 8 0 0 0-8-8m-8 72H80v-56h96Z" />
+                  </svg>
+                  Oven
+                </label>
+
+                <input type="checkbox" id="mobile-feature-hottub" class="amenity-input" checked />
+                <label for="mobile-feature-hottub"
+                  class="flex gap-2 items-center px-3 py-2 font-normal text-gray-700 text-sm bg-white hover:bg-gray-50 rounded-full border border-gray-400 cursor-pointer amenity-label">
+                  <span class="flex items-center justify-center p-0.5 w-5 h-5 bg-black rounded-full checkmark">
+                    <svg fill="none" stroke="#fff" viewBox="0 0 24 24" stroke-width="3">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                    </svg>
+                  </span>
+                  <svg fill="currentColor" class="w-5 h-5 amenity-icon" viewBox="0 0 32 32">
+                    <path
+                      d="M11.219 4.375C10.39 5.398 10.008 6.273 10 7.125c-.008.852.371 1.512.625 1.938c.254.425.367.64.375.874c.008.235-.07.645-.688 1.438l1.563 1.25c.781-1.008 1.152-1.914 1.125-2.75c-.027-.836-.41-1.434-.656-1.844c-.246-.41-.348-.629-.344-.875c.004-.246.11-.703.781-1.531zm5 0C15.39 5.398 15.008 6.273 15 7.125c-.008.852.371 1.512.625 1.938c.254.425.367.64.375.874c.008.235-.07.645-.688 1.438l1.563 1.25c.781-1.008 1.152-1.914 1.125-2.75c-.027-.836-.41-1.434-.656-1.844c-.246-.41-.348-.629-.344-.875c.004-.246.11-.703.781-1.531zM3 14v2h1.188l1.53 7.594v.031a3.062 3.062 0 0 0 2 2.219L7 28h2l.656-2h12.688L23 28h2l-.719-2.156c1.047-.32 1.86-1.16 2.094-2.219v-.031L27.813 16H29v-2zm3.219 2h19.593l-1.406 7.219c-.117.433-.484.781-1 .781H8.688c-.536 0-.899-.355-1-.813z" />
+                  </svg>
+                  Hot Tub
+                </label>
+              </div>
+            </div>
+          </fieldset>
+        </form>
+      </div>
+
+      <!-- Footer -->
+      <div class="flex flex-shrink-0 gap-3 px-5 py-4 bg-white border-gray-100 border-t">
+        <button type="button" id="mobile-filters-cancel"
+          class="flex-1 px-4 py-3 font-medium text-gray-900 text-sm bg-white hover:bg-gray-50 rounded-full border-2 border-gray-300 transition cursor-pointer">
+          Cancel
+        </button>
+        <button type="submit" id="mobile-filters-submit"
+          class="flex-1 px-4 py-3 font-medium text-sm text-white bg-gray-900 hover:bg-gray-800 rounded-full transition cursor-pointer">
+          Show 64 results
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Favorites Drawer Overlay -->
+  <div id="favorites-overlay"
+    class="fixed inset-0 invisible z-50 bg-black/50 opacity-0 backdrop-blur-sm transition-all duration-300 ease-in-out pointer-events-none">
+    <!-- Mobile Bottom Sheet -->
+    <div id="favorites-sheet-mobile"
+      class="flex lg:hidden absolute bottom-0 left-0 right-0 flex-col max-h-[90vh] bg-white rounded-t-[50px] shadow-2xl transition-transform duration-300 ease-out translate-y-full">
+      <!-- Swipe Handle -->
+      <div class="flex items-center justify-center pt-4 pb-2">
+        <div class="w-12 h-1 bg-gray-300 rounded-full"></div>
+      </div>
+
+      <!-- Header -->
+      <div class="flex-shrink-0 px-6 py-8">
+        <h3 class="font-semibold text-2xl text-center text-gray-900">
+          My Favorites
+        </h3>
+      </div>
+
+      <!-- Scrollable Content -->
+      <div class="overflow-y-auto flex-1 px-6 py-4">
+        <!-- Empty State -->
+        <div id="favorites-empty-mobile" class="flex hidden flex-col items-center justify-center py-12">
+          <svg class="mb-4 w-20 h-20 text-gray-300" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round"
+              d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+          </svg>
+          <h4 class="mb-2 font-semibold text-gray-900 text-lg">No favorites yet</h4>
+          <p class="text-center text-gray-600 text-sm">Start adding places you love to plan your perfect trip!</p>
+        </div>
+
+        <!-- Favorites List -->
+        <div id="favorites-list-mobile" class="space-y-3"></div>
+      </div>
+
+      <!-- Footer -->
+      <div class="flex flex-shrink-0 gap-3 px-6 py-4 border-gray-100 border-t">
+        <button id="favorites-clear-mobile"
+          class="flex-1 px-6 py-3 font-medium text-base text-gray-700 bg-gray-100 hover:bg-gray-200 rounded-full transition-all duration-200 cursor-pointer">
+          Clear All
+        </button>
+        <button id="favorites-route-mobile"
+          class="flex-1 px-6 py-3 font-medium text-base text-white bg-gray-900 hover:bg-gray-800 rounded-full transition-all duration-200 cursor-pointer">
+          View Route
+        </button>
+      </div>
+    </div>
+
+    <!-- Desktop Drawer -->
+    <div id="favorites-drawer-desktop"
+      class="hidden lg:flex absolute right-0 top-0 flex-col max-w-md w-full h-full bg-white shadow-2xl transition-transform duration-300 ease-out translate-x-full">
+      <!-- Header -->
+      <div class="flex flex-shrink-0 items-center justify-between px-8 py-6 border-b border-gray-100">
+        <h3 class="font-semibold text-2xl text-gray-900">My Favorites</h3>
+        <button id="favorites-close-desktop"
+          class="flex items-center justify-center w-8 h-8 hover:bg-gray-100 rounded-full transition-all duration-200 cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Scrollable Content -->
+      <div class="overflow-y-auto flex-1 px-8 py-6">
+        <!-- Empty State -->
+        <div id="favorites-empty-desktop" class="flex hidden flex-col items-center justify-center py-16">
+          <svg class="mb-4 w-24 h-24 text-gray-300" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round"
+              d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+          </svg>
+          <h4 class="mb-2 font-semibold text-gray-900 text-xl">No favorites yet</h4>
+          <p class="text-base text-center text-gray-600">Start adding places you love to plan your perfect trip!</p>
+        </div>
+
+        <!-- Favorites List -->
+        <div id="favorites-list-desktop" class="space-y-3"></div>
+      </div>
+
+      <!-- Footer -->
+      <div class="flex flex-shrink-0 gap-3 px-8 py-6 border-gray-100 border-t">
+        <button id="favorites-clear-desktop"
+          class="flex-1 px-6 py-3 font-medium text-base text-gray-700 bg-gray-100 hover:bg-gray-200 rounded-full transition-all duration-200 cursor-pointer">
+          Clear All
+        </button>
+        <button id="favorites-route-desktop"
+          class="flex-1 px-6 py-3 font-medium text-base text-white bg-gray-900 hover:bg-gray-800 rounded-full transition-all duration-200 cursor-pointer">
+          View Route
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hero section -->
+  <section class="isolate relative" aria-label="Hero" style="height: 70vh; min-height: 500px">
+    <img alt="Hero background" src="./assets/pages/catalogue/images/hero-bg.jpg"
+      class="object-center object-cover absolute inset-0 w-full h-full -z-20" />
+
+    <!-- Top fade to white -->
+    <div class="dark:hidden absolute inset-0 pointer-events-none -z-10" style="
+          background-image: linear-gradient(
+            to top,
+            rgba(255, 255, 255, 0) 40%,
+            rgba(255, 255, 255, 0.2) 50%,
+            rgba(255, 255, 255, 0.75) 75%,
+            rgba(255, 255, 255, 1) 100%
+          );
+        "></div>
+    <!-- Top fade to dark (dark mode) -->
+    <div class="hidden dark:block absolute inset-0 pointer-events-none -z-10" style="
+          background-image: linear-gradient(
+            to top,
+            rgba(10, 14, 26, 0) 40%,
+            rgba(10, 14, 26, 0.2) 50%,
+            rgba(10, 14, 26, 0.75) 75%,
+            rgba(10, 14, 26, 1) 100%
+          );
+        "></div>
+
+    <!-- Center brightening -->
+    <div class="dark:hidden absolute inset-0 pointer-events-none -z-10" style="
+          background: radial-gradient(
+            120% 70% at 50% 42%,
+            rgba(255, 255, 255, 0.5) 0%,
+            rgba(255, 255, 255, 0.15) 40%,
+            rgba(255, 255, 255, 0) 65%
+          );
+        "></div>
+    <!-- Center darkening (dark mode) -->
+    <div class="hidden dark:block absolute inset-0 pointer-events-none -z-10" style="
+          background: radial-gradient(
+            120% 70% at 50% 42%,
+            rgba(10, 14, 26, 0.3) 0%,
+            rgba(10, 14, 26, 0.1) 40%,
+            rgba(10, 14, 26, 0) 65%
+          );
+        "></div>
+
+    <!-- Content -->
+    <div
+      class="flex relative flex-col items-center justify-center pb-32 px-4 sm:pb-36 sm:px-6 md:pb-40 lg:pb-24 mx-auto max-w-7xl h-full text-center">
+      <!-- Headline -->
+      <h1
+        class="mx-auto max-w-5xl font-light text-3xl text-balance text-neutral-900 dark:text-gray-100 sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl leading-[1.1] tracking-tight">
+        The best place to find<br />your
+        <span class="font-normal italic">Inner Peace</span>
+      </h1>
+      <p
+        class="px-4 mt-4 mx-auto sm:mt-6 max-w-2xl font-regular text-neutral-800 text-sm dark:text-gray-300 sm:text-base leading-relaxed">
+        Feeling ready to relax? Find the best location to reconnect<br class="hidden sm:block" />with
+        nature and find inner calm.
+      </p>
+
+      <!-- Search form -->
+      <form
+        class="flex absolute bottom-4 sm:bottom-6 md:bottom-[20px] flex-col lg:flex-row gap-2 p-2 md:p-1 max-w-5xl w-[calc(100%-theme(spacing.6))] bg-white dark:bg-[#0a0e1a] rounded-2xl lg:rounded-full shadow-2xl">
+        <div class="relative w-full h-fit">
+          <span class="absolute left-3 top-1/2 sm:left-4 text-gray-400 dark:text-gray-500 -translate-y-1/2">
+            <svg class="w-4 lg:w-5 h-4 lg:h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"
+              aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round"
+                d="M12 21c4.97 0 9-4.03 9-9s-4.03-9-9-9-9 4.03-9 9 4.03 9 9 9Zm0 0c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m-7.5 9h15" />
+            </svg>
+          </span>
+          <input type="text" placeholder="Where are you going?"
+            class="placeholder-gray-400 dark:placeholder-gray-500 pl-9 pr-4 py-2.5 sm:pl-10 sm:py-3 lg:pl-12 lg:py-3.5 w-full font-medium text-xs dark:text-gray-100 sm:text-sm lg:text-sm dark:bg-gray-800/50 rounded-full border border-gray-300 dark:border-gray-700 focus:border-gray-400 dark:focus:border-gray-600 focus:outline-none focus:ring-2 focus:ring-black/10 dark:focus:ring-white/10" />
+        </div>
+        <div class="relative w-full h-fit">
+          <button type="button" id="date-picker-btn" aria-haspopup="dialog" aria-expanded="false"
+            class="pl-9 pr-4 py-2.5 sm:pl-10 sm:py-3 lg:pl-12 lg:py-3.5 w-full font-medium text-left text-xs dark:text-gray-100 sm:text-sm lg:text-sm dark:bg-gray-800/50 rounded-full border border-gray-300 dark:border-gray-700 focus:border-gray-400 dark:focus:border-gray-600 focus:outline-none focus:ring-2 focus:ring-black/10 dark:focus:ring-white/10 cursor-pointer">
+            <span class="absolute left-3 top-1/2 sm:left-4 text-gray-400 dark:text-gray-500 -translate-y-1/2">
+              <svg class="w-4 lg:w-5 h-4 lg:h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <rect x="3" y="4" width="18" height="18" rx="2" ry="2" stroke-width="2"></rect>
+                <line x1="16" y1="2" x2="16" y2="6" stroke-width="2" stroke-linecap="round"></line>
+                <line x1="8" y1="2" x2="8" y2="6" stroke-width="2" stroke-linecap="round"></line>
+                <line x1="3" y1="10" x2="21" y2="10" stroke-width="2"></line>
+              </svg></span>
+            <span id="selected-dates"
+              class="text-gray-500 dark:text-gray-400 md:text-gray-900 md:dark:text-gray-200">Check-in date — Check-out
+              date</span>
+          </button>
+        </div>
+        <div class="relative w-full h-fit" data-people-dd>
+          <div class="relative">
+            <button type="button" aria-haspopup="listbox" aria-expanded="false"
+              class="flex gap-2 items-center pl-9 pr-10 py-2.5 sm:pl-10 sm:py-3 lg:pl-12 lg:py-3.5 w-full font-medium text-left text-xs dark:text-gray-100 sm:text-sm lg:text-sm bg-white dark:bg-gray-800/50 dark:bg-gray-800/50 rounded-full border border-gray-300 dark:border-gray-700 focus:border-gray-400 dark:focus:border-gray-600 focus:outline-none focus:ring-2 focus:ring-black/10 dark:focus:ring-white/10 cursor-pointer"
+              data-trigger>
+              <span class="absolute left-3 top-1/2 sm:left-4 text-gray-400 dark:text-gray-500 -translate-y-1/2">
+                <svg class="w-4 lg:w-5 h-4 lg:h-5" fill="none" stroke="currentColor" stroke-width="1.5"
+                  viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round"
+                    d="M16 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM6 21a6 6 0 1 1 12 0" />
+                </svg>
+              </span>
+              <span class="truncate select-label">4 People</span>
+              <svg class="ml-auto w-3 lg:w-4 h-3 lg:h-4 text-gray-500 transition-transform duration-200" data-chevron
+                fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6" />
+              </svg>
+            </button>
+            <div data-menu
+              class="hidden absolute left-0 top-[calc(100%+8px)] z-20 p-2 w-full bg-white dark:bg-gray-800 rounded-xl lg:rounded-2xl border border-gray-200 dark:border-gray-700 shadow-lg animate-[fadeIn_.15s_ease] origin-top cursor-pointer">
+              <ul class="overflow-auto overscroll-contain py-1 max-h-60" role="listbox">
+                <li>
+                  <button type="button" role="option" data-value="1 Person"
+                    class="px-3 py-2 lg:px-4 w-full font-medium text-left text-xs text-gray-900 dark:text-gray-100 hover:text-black dark:hover:text-white sm:text-sm hover:bg-gray-100 dark:hover:bg-gray-700 focus:bg-gray-100 dark:focus:bg-gray-700 rounded-full focus:outline-none cursor-pointer">
+                    1 Person
+                  </button>
+                </li>
+                <li>
+                  <button type="button" role="option" data-value="2 People"
+                    class="px-3 py-2 lg:px-4 w-full font-medium text-left text-xs text-gray-900 dark:text-gray-100 hover:text-black dark:hover:text-white sm:text-sm hover:bg-gray-100 dark:hover:bg-gray-700 focus:bg-gray-100 dark:focus:bg-gray-700 rounded-full focus:outline-none cursor-pointer">
+                    2 People
+                  </button>
+                </li>
+                <li>
+                  <button type="button" role="option" data-value="3 People"
+                    class="px-3 py-2 lg:px-4 w-full font-medium text-left text-xs text-gray-900 dark:text-gray-100 hover:text-black dark:hover:text-white sm:text-sm hover:bg-gray-100 dark:hover:bg-gray-700 focus:bg-gray-100 dark:focus:bg-gray-700 rounded-full focus:outline-none cursor-pointer">
+                    3 People
+                  </button>
+                </li>
+                <li>
+                  <button type="button" role="option" data-value="4 People" aria-selected="true"
+                    class="px-3 py-2 lg:px-4 w-full font-medium text-left text-white dark:text-black text-xs hover:text-black dark:hover:text-white sm:text-sm bg-black dark:bg-white hover:bg-gray-100 dark:hover:bg-gray-700 focus:bg-gray-100 dark:focus:bg-gray-700 rounded-full focus:outline-none cursor-pointer">
+                    4 People
+                  </button>
+                </li>
+                <li>
+                  <button type="button" role="option" data-value="5 People"
+                    class="px-3 py-2 lg:px-4 w-full font-medium text-left text-xs text-gray-900 dark:text-gray-100 hover:text-black dark:hover:text-white sm:text-sm hover:bg-gray-100 dark:hover:bg-gray-700 focus:bg-gray-100 dark:focus:bg-gray-700 rounded-full focus:outline-none cursor-pointer">
+                    5 People
+                  </button>
+                </li>
+              </ul>
+            </div>
+            <input type="hidden" name="people" value="4 People" />
+          </div>
+        </div>
+        <button type="submit"
+          class="px-6 md:px-8 w-full lg:w-fit min-h-[44px] lg:min-h-[48px] font-light text-sm text-white dark:text-black sm:text-base lg:text-medium tracking-wide bg-black dark:bg-white hover:bg-black/90 dark:hover:bg-gray-100 rounded-full transition cursor-pointer">
+          Search
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Catalogue Section -->
+  <section class="py-12 sm:py-16 lg:py-20 min-h-screen">
+    <div class="absolute inset-0 bg-gradient-to-b from-gray-400 to-white dark:from-gray-900 dark:to-[#0a0e1a] -z-10">
+    </div>
+    <div class="px-4 sm:px-6 lg:px-14 xl:px-20 mx-auto max-w-[1920px]">
+      <div class="grid grid-cols-1 lg:grid-cols-[360px_minmax(0,1fr)] xl:grid-cols-[400px_minmax(0,1fr)] gap-8">
+        <!-- Left Column: Filters (Hidden on mobile, shown on desktop) -->
+        <aside
+          class="hidden lg:block lg:sticky lg:top-24 lg:h-fit bg-white dark:bg-[#0a0e1a] rounded-lg border dark:border-gray-800 shadow-md">
+          <div class="flex items-center justify-between px-5 py-3 mb-6 bg-gray-200 dark:bg-gray-800 rounded-t-lg">
+            <h2 class="font-semibold text-gray-900 text-lg dark:text-gray-100">Filter</h2>
+            <button type="button" id="filters-clear"
+              class="text-gray-500 text-sm dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-300 transition-colors cursor-pointer">
+              Clear all filter (3)
+            </button>
+          </div>
+          <!-- Filters Form -->
+          <form id="filters-form" class="pb-6 px-5 space-y-6">
+            <!-- Property Type -->
+            <fieldset class="flex items-center mb-4 sm:mb-5 lg:mb-7">
+              <div class="flex px-1.25 py-1 w-full bg-gray-100 dark:bg-gray-800 rounded-full">
+                <input type="radio" name="property-type" id="property-house" value="house" class="radio-input"
+                  checked />
+                <label for="property-house"
+                  class="flex flex-1 gap-1 items-center justify-center py-1 sm:py-2 font-medium text-gray-500 text-sm dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 sm:text-base lg:text-lg rounded-full cursor-pointer radio-label">
+                  <svg class="relative bottom-[1px] w-6 h-6" viewBox="0 0 45 45" fill="none">
+                    <path
+                      d="M24.155 8.78099L24.33 8.94499L37.402 21.787L36 23.213L34.2 21.445L34.201 35C34.201 36.054 33.385 36.918 32.35 36.994L32.201 37H12.201C11.147 37 10.283 36.184 10.206 35.149L10.201 35L10.2 21.446L8.402 23.213L7 21.787L20.058 8.95799C21.171 7.82199 22.966 7.75899 24.155 8.78099ZM21.569 10.285L21.473 10.372L12.2 19.481L12.201 35L17.2 34.999L17.201 25C17.201 23.946 18.017 23.082 19.052 23.005L19.201 23H25.201C26.255 23 27.119 23.816 27.196 24.851L27.201 25L27.2 34.999L32.201 35L32.2 19.48L22.901 10.344C22.537 9.98699 21.969 9.96499 21.569 10.285ZM25.201 25H19.201L19.2 34.999H25.2L25.201 25Z"
+                      fill="currentColor" />
+                  </svg>
+                  House
+                </label>
+
+                <input type="radio" name="property-type" id="property-condo" value="condo" class="radio-input" />
+                <label for="property-condo"
+                  class="flex flex-1 gap-1 items-center justify-center py-1 sm:py-2 font-medium text-gray-500 text-sm dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 sm:text-base lg:text-lg rounded-full cursor-pointer radio-label">
+                  <svg class="relative bottom-[1px] w-6 h-6" viewBox="0 0 24 24" fill="currentColor">
+                    <path
+                      d="M4.538 20.154q-.44 0-.739-.3q-.299-.298-.299-.739V8.192q0-.44.299-.74q.3-.298.74-.298H7.5V4.192q0-.44.299-.74q.3-.298.74-.298h6.923q.44 0 .739.299t.299.74v6.96h2.962q.44 0 .739.3q.299.299.299.74v6.922q0 .44-.299.74q-.3.299-.74.299H13.5v-4h-3v4H4.538Zm-.038-1h3v-3h-3v3Zm0-4h3v-3h-3v3Zm0-4h3v-3h-3v3Zm4 4h3v-3h-3v3Zm0-4h3v-3h-3v3Zm0-4h3v-3h-3v3Zm4 8h3v-3h-3v3Zm0-4h3v-3h-3v3Zm0-4h3v-3h-3v3Zm4 12h3v-3h-3v3Zm0-4h3v-3h-3v3Z" />
+                  </svg>
+                  Condo
+                </label>
+
+                <input type="radio" name="property-type" id="property-other" value="other" class="radio-input" />
+                <label for="property-other"
+                  class="flex flex-1 gap-1 items-center justify-center py-1 sm:py-2 font-medium text-gray-500 text-sm dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 sm:text-base lg:text-lg rounded-full cursor-pointer radio-label">
+                  <svg class="relative bottom-[1px] w-6 h-6" viewBox="0 0 512 512">
+                    <path fill="currentColor"
+                      d="M364.559,101.651H124.398L0,410.349h259.408H512L364.559,101.651z M175.344,381.155l-38.357-80.322
+                        l-32.378,80.322H43.25l93.737-232.591l111.076,232.591H175.344z M153.948,130.854h192.194l119.553,250.301H273.485L153.948,130.854" />
+                  </svg>
+                  Other
+                </label>
+              </div>
+            </fieldset>
+
+            <!-- Bedrooms -->
+            <fieldset>
+              <legend class="mb-3 font-normal text-gray-900 text-md dark:text-gray-100">
+                Bedrooms
+              </legend>
+              <div class="flex px-1.25 py-1 w-full bg-gray-100 dark:bg-gray-800 rounded-full">
+                <input type="radio" name="bedrooms" id="bedrooms-any" value="any" class="radio-input" checked />
+                <label for="bedrooms-any"
+                  class="flex-1 py-1 sm:py-2 font-medium text-center text-gray-500 text-sm dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 sm:text-base lg:text-lg rounded-full cursor-pointer radio-label">Any</label>
+
+                <input type="radio" name="bedrooms" id="bedrooms-1" value="1" class="radio-input" />
+                <label for="bedrooms-1"
+                  class="flex-1 py-1 sm:py-2 font-medium text-center text-gray-500 text-sm dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 sm:text-base lg:text-lg rounded-full cursor-pointer radio-label">1</label>
+
+                <input type="radio" name="bedrooms" id="bedrooms-2" value="2" class="radio-input" />
+                <label for="bedrooms-2"
+                  class="flex-1 py-1 sm:py-2 font-medium text-center text-gray-500 text-sm dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 sm:text-base lg:text-lg rounded-full cursor-pointer radio-label">2</label>
+
+                <input type="radio" name="bedrooms" id="bedrooms-3" value="3" class="radio-input" />
+                <label for="bedrooms-3"
+                  class="flex-1 py-1 sm:py-2 font-medium text-center text-gray-500 text-sm dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 sm:text-base lg:text-lg rounded-full cursor-pointer radio-label">3</label>
+
+                <input type="radio" name="bedrooms" id="bedrooms-4" value="4" class="radio-input" />
+                <label for="bedrooms-4"
+                  class="flex-1 py-1 sm:py-2 font-medium text-center text-gray-500 text-sm dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 sm:text-base lg:text-lg rounded-full cursor-pointer radio-label">4</label>
+
+                <input type="radio" name="bedrooms" id="bedrooms-5" value="5" class="radio-input" />
+                <label for="bedrooms-5"
+                  class="flex-1 py-1 sm:py-2 font-medium text-center text-gray-500 text-sm dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 sm:text-base lg:text-lg rounded-full cursor-pointer radio-label">5</label>
+              </div>
+            </fieldset>
+
+            <!-- Bathrooms -->
+            <fieldset>
+              <legend class="mb-3 font-normal text-gray-900 text-md dark:text-gray-100">
+                Bathrooms
+              </legend>
+              <div class="flex px-1.25 py-1 w-full bg-gray-100 dark:bg-gray-800 rounded-full">
+                <input type="radio" name="bathrooms" id="bathrooms-any" value="any" class="radio-input" />
+                <label for="bathrooms-any"
+                  class="flex-1 py-1 sm:py-2 font-medium text-center text-gray-500 text-sm dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 sm:text-base lg:text-lg rounded-full cursor-pointer radio-label">Any</label>
+
+                <input type="radio" name="bathrooms" id="bathrooms-1" value="1" class="radio-input" />
+                <label for="bathrooms-1"
+                  class="flex-1 py-1 sm:py-2 font-medium text-center text-gray-500 text-sm dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 sm:text-base lg:text-lg rounded-full cursor-pointer radio-label">1</label>
+
+                <input type="radio" name="bathrooms" id="bathrooms-2" value="2" class="radio-input" checked />
+                <label for="bathrooms-2"
+                  class="flex-1 py-1 sm:py-2 font-medium text-center text-gray-500 text-sm dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 sm:text-base lg:text-lg rounded-full cursor-pointer radio-label">2</label>
+
+                <input type="radio" name="bathrooms" id="bathrooms-3" value="3" class="radio-input" />
+                <label for="bathrooms-3"
+                  class="flex-1 py-1 sm:py-2 font-medium text-center text-gray-500 text-sm dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 sm:text-base lg:text-lg rounded-full cursor-pointer radio-label">3</label>
+
+                <input type="radio" name="bathrooms" id="bathrooms-4" value="4" class="radio-input" />
+                <label for="bathrooms-4"
+                  class="flex-1 py-1 sm:py-2 font-medium text-center text-gray-500 text-sm dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 sm:text-base lg:text-lg rounded-full cursor-pointer radio-label">4</label>
+
+                <input type="radio" name="bathrooms" id="bathrooms-5" value="5" class="radio-input" />
+                <label for="bathrooms-5"
+                  class="flex-1 py-1 sm:py-2 font-medium text-center text-gray-500 text-sm dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 sm:text-base lg:text-lg rounded-full cursor-pointer radio-label">5</label>
+              </div>
+            </fieldset>
+
+            <!-- Price Range -->
+            <fieldset>
+              <div class="flex justify-between mb-5">
+                <legend class="font-normal text-gray-900 text-md dark:text-gray-100">
+                  Price range
+                </legend>
+                <span class="text-gray-500 text-sm dark:text-gray-400">Avg. price is $1,200</span>
+              </div>
+
+              <!-- Price Chart -->
+              <div class="relative price-range-chart">
+                <div class="price-bar" style="height: 15%"></div>
+                <div class="price-bar" style="height: 18%"></div>
+                <div class="price-bar" style="height: 78%"></div>
+                <div class="price-bar" style="height: 82%"></div>
+                <div class="price-bar" style="height: 88%"></div>
+                <div class="price-bar" style="height: 92%"></div>
+                <div class="price-bar" style="height: 95%"></div>
+                <div class="price-bar" style="height: 98%"></div>
+                <div class="price-bar" style="height: 48%"></div>
+                <div class="price-bar" style="height: 52%"></div>
+                <div class="price-bar" style="height: 58%"></div>
+                <div class="price-bar" style="height: 62%"></div>
+                <div class="price-bar" style="height: 68%"></div>
+                <div class="active price-bar" style="height: 72%"></div>
+                <div class="active price-bar" style="height: 78%"></div>
+                <div class="active price-bar" style="height: 82%"></div>
+                <div class="active price-bar" style="height: 88%"></div>
+                <div class="active price-bar" style="height: 92%"></div>
+                <div class="active price-bar" style="height: 95%"></div>
+                <div class="active price-bar" style="height: 100%"></div>
+                <div class="active price-bar" style="height: 98%"></div>
+                <div class="active price-bar" style="height: 95%"></div>
+                <div class="active price-bar" style="height: 92%"></div>
+                <div class="active price-bar" style="height: 88%"></div>
+                <div class="active price-bar" style="height: 82%"></div>
+                <div class="active price-bar" style="height: 78%"></div>
+                <div class="price-bar" style="height: 82%"></div>
+                <div class="price-bar" style="height: 88%"></div>
+                <div class="price-bar" style="height: 92%"></div>
+                <div class="price-bar" style="height: 95%"></div>
+                <div class="price-bar" style="height: 98%"></div>
+                <div class="price-bar" style="height: 100%"></div>
+                <div class="price-bar" style="height: 98%"></div>
+                <div class="price-bar" style="height: 95%"></div>
+                <div class="price-bar" style="height: 92%"></div>
+                <div class="price-bar" style="height: 28%"></div>
+                <div class="price-bar" style="height: 25%"></div>
+                <div class="price-bar" style="height: 22%"></div>
+                <div class="price-bar" style="height: 18%"></div>
+                <div class="price-bar" style="height: 15%"></div>
+              </div>
+
+              <!-- Price Range Slider -->
+              <div class="relative mt-4">
+                <div class="price-range-container">
+                  <div class="price-range-thumb" style="left: 30%" data-range="min"></div>
+                  <div class="price-range-thumb" style="left: 70%" data-range="max"></div>
+                </div>
+              </div>
+
+              <!-- Price Values -->
+              <div class="relative mt-3">
+                <div class="flex items-center justify-between text-gray-500 text-sm dark:text-gray-400">
+                  <span>$300</span>
+                  <span>$12,000</span>
+                </div>
+                <div class="flex absolute left-0 right-0 top-3 items-center">
+                  <div
+                    class="px-2.5 py-1 text-sm text-white dark:text-black bg-black/90 dark:bg-white/90 rounded-full price-badge"
+                    style="
+                        position: absolute;
+                        left: 30%;
+                        transform: translateX(-50%);
+                      " id="price-min">
+                    $850
+                  </div>
+                  <div
+                    class="px-2.5 py-1 text-sm text-white dark:text-black bg-black/90 dark:bg-white/90 rounded-full price-badge"
+                    style="
+                        position: absolute;
+                        left: 70%;
+                        transform: translateX(-50%);
+                      " id="price-max">
+                    $7,400
+                  </div>
+                </div>
+              </div>
+            </fieldset>
+
+            <!-- More Options -->
+            <fieldset>
+              <legend class="mb-5 font-semibold text-gray-900 text-md dark:text-gray-100">
+                More options
+              </legend>
+              <div class="space-y-4">
+                <div class="flex items-center justify-between">
+                  <label for="fha-eligible"
+                    class="font-normal text-gray-600 text-md dark:text-gray-300 cursor-pointer">FHA eligible
+                    only</label>
+                  <input type="checkbox" id="fha-eligible" class="toggle-input" checked />
+                  <label for="fha-eligible" class="toggle-label"></label>
+                </div>
+                <div class="flex items-center justify-between">
+                  <label for="single-story"
+                    class="font-normal text-gray-600 text-md dark:text-gray-300 cursor-pointer">Single story
+                    only</label>
+                  <input type="checkbox" id="single-story" class="toggle-input" />
+                  <label for="single-story" class="toggle-label"></label>
+                </div>
+              </div>
+            </fieldset>
+
+            <!-- Amenities Section -->
+            <fieldset>
+              <div class="flex items-center justify-between my-5">
+                <legend class="font-semibold text-gray-900 text-lg dark:text-gray-100">
+                  Amenities
+                </legend>
+                <span class="text-gray-500 text-sm dark:text-gray-400">75 available</span>
+              </div>
+
+              <!-- Favorites -->
+              <div class="mb-6">
+                <h4 class="mb-3 font-normal text-gray-900 text-md dark:text-gray-100">
+                  Favorites
+                </h4>
+                <div class="flex flex-wrap gap-2">
+                  <input type="checkbox" id="amenity-wifi" class="amenity-input" />
+                  <label for="amenity-wifi"
+                    class="flex gap-2 items-center px-3 py-2 font-normal text-gray-700 text-sm bg-white hover:bg-gray-50 rounded-full border border-gray-400 cursor-pointer amenity-label">
+                    <span class="flex items-center justify-center p-0.5 w-5 h-5 bg-black rounded-full checkmark">
+                      <svg fill="none" stroke="#fff" viewBox="0 0 24 24" stroke-width="3">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                      </svg>
+                    </span>
+                    <svg class="w-5 h-5 amenity-icon" viewBox="0 0 24 24">
+                      <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
+                        stroke-width="1.5">
+                        <path d="M2 9.483c5.603-5.31 14.397-5.31 20 0" />
+                        <path d="M19 12.9c-3.866-3.867-10.134-3.867-14 0m11 3.257a5.657 5.657 0 0 0-8 0m4 3.093v-.5" />
+                      </g>
+                    </svg>
+                    WiFi
+                  </label>
+
+                  <input type="checkbox" id="amenity-ocean" class="amenity-input" checked />
+                  <label for="amenity-ocean"
+                    class="flex gap-2 items-center px-3 py-2 font-normal text-gray-700 text-sm bg-white hover:bg-gray-50 rounded-full border border-gray-400 cursor-pointer amenity-label">
+                    <span class="flex items-center justify-center p-0.5 w-5 h-5 bg-black rounded-full checkmark">
+                      <svg fill="none" stroke="#fff" viewBox="0 0 24 24" stroke-width="3">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                      </svg>
+                    </span>
+                    <svg class="w-5 h-5 amenity-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                      <path
+                        d="M3 10C5.48276 10 7.34483 7 7.34483 7C7.34483 7 9.2069 10 11.6897 10C14.1724 10 16.6552 7 16.6552 7C16.6552 7 19.1379 10 21 10"
+                        stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                      <path
+                        d="M3 17C5.48276 17 7.34483 14 7.34483 14C7.34483 14 9.2069 17 11.6897 17C14.1724 17 16.6552 14 16.6552 14C16.6552 14 19.1379 17 21 17"
+                        stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                    Ocean View
+                  </label>
+
+                  <input type="checkbox" id="amenity-beach" class="amenity-input" />
+                  <label for="amenity-beach"
+                    class="flex gap-2 items-center px-3 py-2 font-normal text-gray-700 text-sm bg-white hover:bg-gray-50 rounded-full border border-gray-400 cursor-pointer amenity-label">
+                    <span class="flex items-center justify-center p-0.5 w-5 h-5 bg-black rounded-full checkmark">
+                      <svg fill="none" stroke="#fff" viewBox="0 0 24 24" stroke-width="3">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                      </svg>
+                    </span>
+                    <svg class="w-5 h-5 amenity-icon" viewBox="0 0 24 24" fill="currentColor">
+                      <path
+                        d="m19.35 20.077l-6.042-6.004l.707-.708l6.043 6.043l-.708.669ZM5.97 18.838q-1.02-1.25-1.514-2.72q-.494-1.472-.494-2.999q0-1.777.657-3.444q.658-1.667 2.004-2.994Q7.97 5.335 9.64 4.674q1.67-.66 3.41-.66q1.545 0 3.004.497t2.728 1.516L5.969 18.838Zm.122-1.55l1.812-1.811q-.4-.564-.791-1.19t-.692-1.331q-.3-.704-.477-1.494t-.198-1.643q-.91 1.821-.768 3.787q.141 1.965 1.114 3.682Zm2.57-2.519l6.05-6.1q-1.075-.825-2.192-1.299q-1.116-.474-2.114-.632q-.998-.16-1.809.004q-.81.164-1.255.608q-.444.45-.607 1.26q-.164.811-.015 1.812q.15 1.001.623 2.124q.474 1.123 1.319 2.223Zm6.796-6.807L17.28 6.15q-1.748-1.03-3.723-1.146q-1.975-.116-3.796.761q.876.002 1.667.198q.79.197 1.494.494t1.338.688q.633.392 1.197.817Z" />
+                    </svg>
+                    Beach Access
+                  </label>
+
+                  <input type="checkbox" id="amenity-workspace" class="amenity-input" />
+                  <label for="amenity-workspace"
+                    class="flex gap-2 items-center px-3 py-2 font-normal text-gray-700 text-sm bg-white hover:bg-gray-50 rounded-full border border-gray-400 cursor-pointer amenity-label">
+                    <span class="flex items-center justify-center p-0.5 w-5 h-5 bg-black rounded-full checkmark">
+                      <svg fill="none" stroke="#fff" viewBox="0 0 24 24" stroke-width="3">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                      </svg>
+                    </span>
+                    <svg class="w-5 h-5 amenity-icon" viewBox="0 0 24 24" fill="currentColor">
+                      <path
+                        d="M20 18c1.1 0 1.99-.9 1.99-2L22 6c0-1.1-.9-2-2-2H4c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2H0v2h24v-2h-4zM4 6h16v10H4V6z" />
+                    </svg>
+                    Workspace
+                  </label>
+
+                  <input type="checkbox" id="amenity-fitness" class="amenity-input" />
+                  <label for="amenity-fitness"
+                    class="flex gap-2 items-center px-3 py-2 font-normal text-gray-700 text-sm bg-white hover:bg-gray-50 rounded-full border border-gray-400 cursor-pointer amenity-label">
+                    <span class="flex items-center justify-center p-0.5 w-5 h-5 bg-black rounded-full checkmark">
+                      <svg fill="none" stroke="#fff" viewBox="0 0 24 24" stroke-width="3">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                      </svg>
+                    </span>
+                    <svg fill="currentColor" class="w-5 h-5 amenity-icon" viewBox="0 0 24 24">
+                      <path
+                        d="M13.4 21.9L12 20.5l3.55-3.55l-8.5-8.5L3.5 12l-1.4-1.4l1.4-1.45l-1.4-1.4l2.1-2.1L2.8 4.2l1.4-1.4l1.45 1.4l2.1-2.1l1.4 1.4l1.45-1.4L12 3.5L8.45 7.05l8.5 8.5L20.5 12l1.4 1.4l-1.4 1.45l1.4 1.4l-2.1 2.1l1.4 1.45l-1.4 1.4l-1.45-1.4l-2.1 2.1l-1.4-1.4l-1.45 1.4Z" />
+                    </svg>
+                    Fitness
+                  </label>
+
+                  <input type="checkbox" id="amenity-shower" class="amenity-input" checked />
+                  <label for="amenity-shower"
+                    class="flex gap-2 items-center px-3 py-2 font-normal text-gray-700 text-sm bg-white hover:bg-gray-50 rounded-full border border-gray-400 cursor-pointer amenity-label">
+                    <span class="flex items-center justify-center p-0.5 w-5 h-5 bg-black rounded-full checkmark">
+                      <svg fill="none" stroke="#fff" viewBox="0 0 24 24" stroke-width="3">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                      </svg>
+                    </span>
+                    <svg class="w-5 h-5 amenity-icon" fill="currentColor" viewBox="0 0 24 24">
+                      <path
+                        d="M8 18q-.425 0-.713-.288T7 17q0-.425.288-.713T8 16q.425 0 .713.288T9 17q0 .425-.288.713T8 18Zm4 0q-.425 0-.713-.288T11 17q0-.425.288-.713T12 16q.425 0 .713.288T13 17q0 .425-.288.713T12 18Zm4 0q-.425 0-.713-.288T15 17q0-.425.288-.713T16 16q.425 0 .713.288T17 17q0 .425-.288.713T16 18ZM5 14v-2q0-2.65 1.7-4.6T11 5.1V3h2v2.1q2.6.35 4.3 2.3T19 12v2H5Zm3 7q-.425 0-.713-.288T7 20q0-.425.288-.713T8 19q.425 0 .713.288T9 20q0 .425-.288.713T8 21Zm4 0q-.425 0-.713-.288T11 20q0-.425.288-.713T12 19q.425 0 .713.288T13 20q0 .425-.288.713T12 21Zm4 0q-.425 0-.713-.288T15 20q0-.425.288-.713T16 19q.425 0 .713.288T17 20q0 .425-.288.713T16 21Z" />
+                    </svg>
+                    Shower
+                  </label>
+                </div>
+              </div>
+
+              <!-- Features -->
+              <div>
+                <h4 class="mb-3 font-normal text-gray-900 text-md dark:text-gray-100">
+                  Features
+                </h4>
+                <div class="flex flex-wrap gap-2">
+                  <input type="checkbox" id="feature-washer" class="amenity-input" checked />
+                  <label for="feature-washer"
+                    class="flex gap-2 items-center px-3 py-2 font-normal text-gray-700 text-sm bg-white hover:bg-gray-50 rounded-full border border-gray-400 cursor-pointer amenity-label">
+                    <span class="flex items-center justify-center p-0.5 w-5 h-5 bg-black rounded-full checkmark">
+                      <svg fill="none" stroke="#fff" viewBox="0 0 24 24" stroke-width="3">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                      </svg>
+                    </span>
+                    <svg class="w-5 h-5 amenity-icon" fill="currentColor" viewBox="0 0 897 1024">
+                      <path
+                        d="M832.417 1024h-768q-26 0-45-19t-19-45V320q0-26 19-45t45-19h768q27 0 45.5 19t18.5 45v640q0 27-18.5 45.5t-45.5 18.5zm-384-640q-106 0-181 75t-75 181t75 181t181 75t181-75t75-181t-75-181t-181-75zm0 448q-80 0-136-56t-56-136t56-136t136-56t136 56t56 136t-56 136t-136 56zm384-640h-768q-26 0-45-19t-19-45V64q0-26 19-45t45-19h768q27 0 45.5 19t18.5 45v64q0 27-18.5 45.5t-45.5 18.5zm-608-128h-64q-13 0-22.5 9.5t-9.5 22.5t9.5 22.5t22.5 9.5h64q13 0 22.5-9.5t9.5-22.5t-9.5-22.5t-22.5-9.5zm128 0q-13 0-22.5 9.5t-9.5 22.5t9.5 22.5t22.5 9.5t22.5-9.5t9.5-22.5t-9.5-22.5t-22.5-9.5zm128 0q-13 0-22.5 9.5t-9.5 22.5t9.5 22.5t22.5 9.5t22.5-9.5t9.5-22.5t-9.5-22.5t-22.5-9.5z" />
+                    </svg>
+                    Washer
+                  </label>
+
+                  <input type="checkbox" id="feature-ac" class="amenity-input" />
+                  <label for="feature-ac"
+                    class="flex gap-2 items-center px-3 py-2 font-normal text-gray-700 text-sm bg-white hover:bg-gray-50 rounded-full border border-gray-400 cursor-pointer amenity-label">
+                    <span class="flex items-center justify-center p-0.5 w-5 h-5 bg-black rounded-full checkmark">
+                      <svg fill="none" stroke="#fff" viewBox="0 0 24 24" stroke-width="3">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                      </svg>
+                    </span>
+                    <svg class="w-5 h-5 amenity-icon" viewBox="0 0 24 24" fill="currentColor">
+                      <path
+                        d="M22 11h-4.17l3.24-3.24-1.41-1.42L15 11h-2V9l4.66-4.66-1.42-1.41L13 6.17V2h-2v4.17L7.76 2.93 6.34 4.34 11 9v2H9L4.34 6.34 2.93 7.76 6.17 11H2v2h4.17l-3.24 3.24 1.41 1.42L9 13h2v2l-4.66 4.66 1.42 1.41L11 17.83V22h2v-4.17l3.24 3.24 1.42-1.41L13 15v-2h2l4.66 4.66 1.41-1.42L17.83 13H22z" />
+                    </svg>
+                    AC Unit
+                  </label>
+
+                  <input type="checkbox" id="feature-bbq" class="amenity-input" />
+                  <label for="feature-bbq"
+                    class="flex gap-2 items-center px-3 py-2 font-normal text-gray-700 text-sm bg-white hover:bg-gray-50 rounded-full border border-gray-400 cursor-pointer amenity-label">
+                    <span class="flex items-center justify-center p-0.5 w-5 h-5 bg-black rounded-full checkmark">
+                      <svg fill="none" stroke="#fff" viewBox="0 0 24 24" stroke-width="3">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                      </svg>
+                    </span>
+                    <svg class="w-5 h-5 amenity-icon" fill="currentColor" viewBox="0 0 16 16">
+                      <path
+                        d="M7.5 2a.5.5 0 0 0-.434.25l-.865 1.5a1.504 1.504 0 0 0 .334 1.898a1.51 1.51 0 0 0 1.93 0c.555-.465.696-1.27.334-1.898l-.865-1.5A.5.5 0 0 0 7.5 2m-4 5c-.276 0-.503.224-.473.498c.09.798.391 1.561.877 2.207l-.879 2.637c-.21.633.739.949.95.316l.716-2.15q.264.215.559.389a4.5 4.5 0 0 0 1.75.57V12.5c-.01.676 1.01.676 1 0v-1.031a4.5 4.5 0 0 0 2.31-.955l.715 2.144c.211.633 1.16.317.95-.316l-.881-2.643a4.5 4.5 0 0 0 .877-2.201C12 7.224 11.776 7 11.5 7z" />
+                    </svg>
+                    BBQ Grill
+                  </label>
+
+                  <input type="checkbox" id="feature-tv" class="amenity-input" />
+                  <label for="feature-tv"
+                    class="flex gap-2 items-center px-3 py-2 font-normal text-gray-700 text-sm bg-white hover:bg-gray-50 rounded-full border border-gray-400 cursor-pointer amenity-label">
+                    <span class="flex items-center justify-center p-0.5 w-5 h-5 bg-black rounded-full checkmark">
+                      <svg fill="none" stroke="#fff" viewBox="0 0 24 24" stroke-width="3">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                      </svg>
+                    </span>
+                    <svg class="w-5 h-5 amenity-icon" viewBox="0 0 24 24" fill="currentColor">
+                      <path
+                        d="M21 3H3c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h5v2h8v-2h5c1.1 0 1.99-.9 1.99-2L23 5c0-1.1-.9-2-2-2zm0 14H3V5h18v12z" />
+                    </svg>
+                    TV
+                  </label>
+
+                  <input type="checkbox" id="feature-pool" class="amenity-input" />
+                  <label for="feature-pool"
+                    class="flex gap-2 items-center px-3 py-2 font-normal text-gray-700 text-sm bg-white hover:bg-gray-50 rounded-full border border-gray-400 cursor-pointer amenity-label">
+                    <span class="flex items-center justify-center p-0.5 w-5 h-5 bg-black rounded-full checkmark">
+                      <svg fill="none" stroke="#fff" viewBox="0 0 24 24" stroke-width="3">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                      </svg>
+                    </span>
+                    <svg class="w-5 h-5 amenity-icon" fill="currentColor" viewBox="0 0 48 48">
+                      <path
+                        d="M9 10.75a3.25 3.25 0 0 1 6.5 0v13.402c.8.075 1.634.204 2.5.397V21h15.5v8.058a17.217 17.217 0 0 0 2.5-.264V10.75a5.75 5.75 0 0 0-11.5 0v1a1.25 1.25 0 1 0 2.5 0v-1a3.25 3.25 0 0 1 6.5 0v7.75H18v-7.75a5.75 5.75 0 0 0-11.5 0v1a1.25 1.25 0 1 0 2.5 0v-1Zm13.054 20.003c-9.48-4.866-14.726-.355-14.964-.15l-.002.001c-.51.458-1.3.418-1.76-.09a1.238 1.238 0 0 1 .08-1.75c.27-.25 6.689-5.941 17.806-.23c9.928 5.105 17.586.757 17.906.568c.59-.349 1.36-.15 1.71.438c.349.587.16 1.353-.44 1.701c-.23.14-3.9 2.259-9.438 2.259c-3.837-.103-7.472-.983-10.898-2.747ZM7.09 39.603c.238-.205 5.485-4.716 14.964.15c3.426 1.764 7.06 2.644 10.898 2.747c5.538 0 9.207-2.12 9.437-2.259c.6-.348.79-1.114.44-1.702a1.256 1.256 0 0 0-1.71-.437c-.32.189-7.977 4.537-17.905-.567c-11.117-5.712-17.535-.02-17.805.228a1.238 1.238 0 0 0-.08 1.752c.46.507 1.25.547 1.76.09v-.002Z" />
+                    </svg>
+                    Pool
+                  </label>
+
+                  <input type="checkbox" id="feature-oven" class="amenity-input" />
+                  <label for="feature-oven"
+                    class="flex gap-2 items-center px-3 py-2 font-normal text-gray-700 text-sm bg-white hover:bg-gray-50 rounded-full border border-gray-400 cursor-pointer amenity-label">
+                    <span class="flex items-center justify-center p-0.5 w-5 h-5 bg-black rounded-full checkmark">
+                      <svg fill="none" stroke="#fff" viewBox="0 0 24 24" stroke-width="3">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                      </svg>
+                    </span>
+                    <svg fill="currentColor" class="w-5 h-5 amenity-icon" viewBox="0 0 256 256">
+                      <path
+                        d="M208 32H48a16 16 0 0 0-16 16v160a16 16 0 0 0 16 16h160a16 16 0 0 0 16-16V48a16 16 0 0 0-16-16m0 176H48V48h160zM72 76a12 12 0 1 1 12 12a12 12 0 0 1-12-12m44 0a12 12 0 1 1 12 12a12 12 0 0 1-12-12m44 0a12 12 0 1 1 12 12a12 12 0 0 1-12-12m24 28H72a8 8 0 0 0-8 8v72a8 8 0 0 0 8 8h112a8 8 0 0 0 8-8v-72a8 8 0 0 0-8-8m-8 72H80v-56h96Z" />
+                    </svg>
+                    Oven
+                  </label>
+
+                  <input type="checkbox" id="feature-hottub" class="amenity-input" checked />
+                  <label for="feature-hottub"
+                    class="flex gap-2 items-center px-3 py-2 font-normal text-gray-700 text-sm bg-white hover:bg-gray-50 rounded-full border border-gray-400 cursor-pointer amenity-label">
+                    <span class="flex items-center justify-center p-0.5 w-5 h-5 bg-black rounded-full checkmark">
+                      <svg fill="none" stroke="#fff" viewBox="0 0 24 24" stroke-width="3">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                      </svg>
+                    </span>
+                    <svg fill="currentColor" class="w-5 h-5 amenity-icon" viewBox="0 0 32 32">
+                      <path
+                        d="M11.219 4.375C10.39 5.398 10.008 6.273 10 7.125c-.008.852.371 1.512.625 1.938c.254.425.367.64.375.874c.008.235-.07.645-.688 1.438l1.563 1.25c.781-1.008 1.152-1.914 1.125-2.75c-.027-.836-.41-1.434-.656-1.844c-.246-.41-.348-.629-.344-.875c.004-.246.11-.703.781-1.531zm5 0C15.39 5.398 15.008 6.273 15 7.125c-.008.852.371 1.512.625 1.938c.254.425.367.64.375.874c.008.235-.07.645-.688 1.438l1.563 1.25c.781-1.008 1.152-1.914 1.125-2.75c-.027-.836-.41-1.434-.656-1.844c-.246-.41-.348-.629-.344-.875c.004-.246.11-.703.781-1.531zm5 0C20.39 5.398 20.008 6.273 20 7.125c-.008.852.371 1.512.625 1.938c.254.425.367.64.375.874c.008.235-.07.645-.688 1.438l1.563 1.25c.781-1.008 1.152-1.914 1.125-2.75c-.027-.836-.41-1.434-.656-1.844c-.246-.41-.348-.629-.344-.875c.004-.246.11-.703.781-1.531zM3 14v2h1.188l1.53 7.594v.031a3.062 3.062 0 0 0 2 2.219L7 28h2l.656-2h12.688L23 28h2l-.719-2.156c1.047-.32 1.86-1.16 2.094-2.219v-.031L27.813 16H29v-2zm3.219 2h19.593l-1.406 7.219c-.117.433-.484.781-1 .781H8.688c-.536 0-.899-.355-1-.813z" />
+                    </svg>
+                    Hot Tub
+                  </label>
+                </div>
+              </div>
+            </fieldset>
+
+            <!-- Action Buttons -->
+            <div class="flex gap-5 pt-4">
+              <button type="button" id="filters-cancel"
+                class="flex-1 px-4 py-3 font-medium text-gray-900 text-md bg-white hover:bg-gray-50 rounded-full border-2 border-gray-300 transition cursor-pointer">
+                Cancel
+              </button>
+              <button type="submit" id="filters-submit"
+                class="flex-1 px-4 py-3 font-medium text-md text-white bg-gray-900 hover:bg-gray-800 rounded-full transition cursor-pointer">
+                Show 64 results
+              </button>
+            </div>
+          </form>
+        </aside>
+
+        <!-- Right Column: Content -->
+        <div class="space-y-6 min-w-0">
+          <!-- Mobile Filter Button (shown only on mobile/tablet) -->
+          <div class="lg:hidden">
+            <button id="mobile-filters-btn"
+              class="inline-flex gap-2 items-center justify-center px-4 py-2 w-full sm:w-auto font-medium text-gray-700 text-sm dark:text-gray-300 dark:bg-gray-800 rounded-2xl border border-gray-300 dark:border-gray-700 hover:border-gray-400 dark:hover:border-gray-600 transition cursor-pointer">
+              <svg class="w-5 h-5 text-gray-400 dark:text-gray-500" fill="none" stroke="currentColor" stroke-width="2"
+                viewBox="0 0 24.00 24.00" xmlns="http://www.w3.org/2000/svg">
+                <path d="M3 7H21" stroke-width="1.5" stroke-linecap="round" />
+                <path d="M6 12H18" stroke-width="1.5" stroke-linecap="round" />
+                <path d="M10 17H14" stroke-width="1.5" stroke-linecap="round" />
+              </svg>
+              <span>Filters</span>
+              <span class="text-gray-500 text-xs dark:text-gray-400">(3)</span>
+            </button>
+          </div>
+
+          <!-- Navigation Row -->
+          <div class="flex flex-col sm:flex-row gap-4 sm:items-center sm:justify-between">
+            <p class="text-gray-600 text-sm dark:text-gray-400 sm:text-md">
+              Found <span class="font-medium text-gray-900 dark:text-gray-100">100</span> more
+              results based on your search
+            </p>
+
+            <div class="flex gap-3 items-center">
+              <!-- Sort dropdown -->
+              <div class="relative flex-1 sm:flex-initial">
+                <button id="sort-dropdown" aria-expanded="false"
+                  class="inline-flex gap-2 items-center justify-center px-4 py-2 w-full sm:w-auto font-medium text-gray-700 text-sm dark:text-gray-300 dark:bg-gray-800 rounded-2xl border border-gray-300 dark:border-gray-700 hover:border-gray-400 dark:hover:border-gray-600 transition cursor-pointer">
+                  <svg class="w-5 h-5 text-gray-400 dark:text-gray-500" fill="none" stroke="currentColor"
+                    stroke-width="2" viewBox="0 0 24.00 24.00" fill="none" xmlns="http://www.w3.org/2000/svg"
+                    transform="matrix(1, 0, 0, 1, 0, 0)">
+                    <path d="M3 7H21" stroke-width="1.5" stroke-linecap="round" />
+                    <path d="M6 12H18" stroke-width="1.5" stroke-linecap="round" />
+                    <path d="M10 17H14" stroke-width="1.5" stroke-linecap="round" />
+                  </svg>
+                  <span id="sort-label">Latest</span>
+                  <svg id="sort-chevron" class="w-4 h-4 text-gray-600 dark:text-gray-400 transition-transform"
+                    fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="m19 9-7 7-7-7" />
+                  </svg>
+                </button>
+                <div id="sort-menu"
+                  class="hidden overflow-hidden absolute right-0 z-50 mt-2 w-56 bg-white dark:bg-gray-800 rounded-xl border border-gray-200 dark:border-gray-700 shadow-lg">
+                </div>
+              </div>
+
+              <!-- View toggle button (hidden on mobile) -->
+              <button id="view-toggle"
+                class="hidden 2xl:inline-flex gap-2 items-center p-2 font-medium text-gray-700 text-sm dark:text-gray-300 dark:bg-gray-800 rounded-2xl border border-gray-300 dark:border-gray-700 hover:border-gray-400 dark:hover:border-gray-600 transition cursor-pointer">
+                <svg id="view-icon" class="w-5 h-5 text-gray-600 dark:text-gray-400" fill="none" stroke="currentColor"
+                  stroke-width="2" viewBox="0 0 24 24">
+                  <rect x="3" y="3" width="7" height="7" rx="1" />
+                  <rect x="14" y="3" width="7" height="7" rx="1" />
+                  <rect x="3" y="14" width="7" height="7" rx="1" />
+                  <rect x="14" y="14" width="7" height="7" rx="1" />
+                </svg>
+                <span id="view-label">Card view</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Category Tabs -->
+          <div class="flex overflow-x-auto gap-2 items-center pb-2">
+            <!-- National Parks (Active) -->
+            <button
+              class="flex-shrink-0 inline-flex gap-1.5 sm:gap-2 items-center px-3 py-2 sm:px-4 text-gray-900 text-sm dark:text-gray-100 sm:text-base whitespace-nowrap border-b-3 border-gray-900 dark:border-gray-100 hover:border-gray-700 dark:hover:border-gray-300 transition cursor-pointer">
+              <svg class="w-5 sm:w-6 h-5 sm:h-6" viewBox="0 0 24 24" fill="currentColor">
+                <path
+                  d="M12.988 21h-1.976v-4H4.885l4-6H6.923L12 3.73L17.077 11h-1.962l4 6h-6.127v4ZM6.75 16h4h-1.9h6.3h-1.9h4h-10.5Zm0 0h10.5l-4-6h1.9L12 5.5L8.85 10h1.9l-4 6Z" />
+              </svg>
+              <span>National Parks</span>
+              <span class="ml-1 sm:ml-2 font-medium text-gray-600 text-xs dark:text-gray-400 sm:text-sm">2</span>
+            </button>
+
+            <!-- Castles -->
+            <button
+              class="flex-shrink-0 inline-flex gap-1.5 sm:gap-2 items-center px-3 py-2 sm:px-5 text-gray-700 text-sm dark:text-gray-300 sm:text-base whitespace-nowrap border-b-3 border-gray-200 dark:border-gray-700 hover:border-gray-300 dark:hover:border-gray-500 transition cursor-pointer">
+              <svg class="w-5 sm:w-6 h-5 sm:h-6" viewBox="0 0 24 24" fill="currentColor">
+                <path
+                  d="M1.5 20.5v-11h1v2h3v-8h1v2h3v-2h1v2h3v-2h1v2h3v-2h1v8h3v-2h1v11h-8V18q0-1.056-.722-1.778T12 15.5q-1.056 0-1.778.722T9.5 18v2.5h-8Zm1-1h6V18q0-1.458 1.021-2.479T12 14.5q1.458 0 2.479 1.021T15.5 18v1.5h6v-7h-4v-6h-11v6h-4v7Zm7-8h1V9.308h-1V11.5Zm4 0h1V9.308h-1V11.5ZM12 13Z" />
+              </svg>
+              <span>Castles</span>
+              <span class="ml-1 sm:ml-2 font-medium text-gray-600 text-xs dark:text-gray-400 sm:text-sm">9</span>
+            </button>
+
+            <!-- Beach -->
+            <button
+              class="flex-shrink-0 inline-flex gap-1.5 sm:gap-2 items-center px-3 py-2 sm:px-5 text-gray-700 text-sm dark:text-gray-300 sm:text-base whitespace-nowrap border-b-3 border-gray-200 dark:border-gray-700 hover:border-gray-300 dark:hover:border-gray-500 transition cursor-pointer">
+              <svg class="w-5 sm:w-6 h-5 sm:h-6" viewBox="0 0 24 24" fill="currentColor">
+                <path
+                  d="m19.35 20.077l-6.042-6.004l.707-.708l6.043 6.043l-.708.669ZM5.97 18.838q-1.02-1.25-1.514-2.72q-.494-1.472-.494-2.999q0-1.777.657-3.444q.658-1.667 2.004-2.994Q7.97 5.335 9.64 4.674q1.67-.66 3.41-.66q1.545 0 3.004.497t2.728 1.516L5.969 18.838Zm.122-1.55l1.812-1.811q-.4-.564-.791-1.19t-.692-1.331q-.3-.704-.477-1.494t-.198-1.643q-.91 1.821-.768 3.787q.141 1.965 1.114 3.682Zm2.57-2.519l6.05-6.1q-1.075-.825-2.192-1.299q-1.116-.474-2.114-.632q-.998-.16-1.809.004q-.81.164-1.255.608q-.444.45-.607 1.26q-.164.811-.015 1.812q.15 1.001.623 2.124q.474 1.123 1.319 2.223Zm6.796-6.807L17.28 6.15q-1.748-1.03-3.723-1.146q-1.975-.116-3.796.761q.876.002 1.667.198q.79.197 1.494.494t1.338.688q.633.392 1.197.817Z" />
+              </svg>
+              <span>Beach</span>
+              <span class="ml-1 sm:ml-2 font-medium text-gray-600 text-xs dark:text-gray-400 sm:text-sm">11</span>
+            </button>
+
+            <!-- Rooms -->
+            <button
+              class="flex-shrink-0 inline-flex gap-1.5 sm:gap-2 items-center px-3 py-2 sm:px-5 text-gray-700 text-sm dark:text-gray-300 sm:text-base whitespace-nowrap border-b-3 border-gray-200 dark:border-gray-700 hover:border-gray-300 dark:hover:border-gray-500 transition cursor-pointer">
+              <svg class="w-5 sm:w-6 h-5 sm:h-6" viewBox="0 0 24 24" fill="currentColor">
+                <path
+                  d="M3 18v-5q0-.444.256-.946T4 11.3V9q0-.846.577-1.423Q5.154 7 6 7h4.5q.517 0 .883.213q.365.212.617.587q.252-.375.617-.587Q12.983 7 13.5 7H18q.846 0 1.423.577Q20 8.154 20 9v2.3q.488.252.744.754T21 13v5h-1v-2H4v2H3Zm9.5-7H19V9q0-.425-.288-.713T18 8h-4.5q-.425 0-.713.288T12.5 9v2ZM5 11h6.5V9q0-.425-.288-.713T10.5 8H6q-.425 0-.713.288T5 9v2Zm-1 4h16v-2q0-.425-.288-.713T19 12H5q-.425 0-.713.288T4 13v2Zm16 0H4h16Z" />
+              </svg>
+              <span>Rooms</span>
+              <span class="ml-1 sm:ml-2 font-medium text-gray-600 text-xs sm:text-sm">11</span>
+            </button>
+
+            <!-- Tropical -->
+            <button
+              class="flex-shrink-0 inline-flex gap-1.5 sm:gap-2 items-center px-3 py-2 sm:px-5 text-gray-700 text-sm sm:text-base whitespace-nowrap border-b-3 border-gray-200 hover:border-gray-300 transition cursor-pointer">
+              <svg class="w-5 sm:w-6 h-5 sm:h-6" viewBox="0 0 256 256" fill="currentColor">
+                <path
+                  d="M237.79 53.23a66.86 66.86 0 0 0-97.74 0a72.21 72.21 0 0 0-12.05 17a72.21 72.21 0 0 0-12-17a66.86 66.86 0 0 0-97.74 0a8 8 0 0 0 2.6 12.85L77 90.55a71.42 71.42 0 0 0-43.36 33.21a70.64 70.64 0 0 0-7.2 54.32A8 8 0 0 0 39 182.36l81-61.68V224a8 8 0 0 0 16 0V120.68l81 61.68a8 8 0 0 0 12.57-4.28a70.64 70.64 0 0 0-7.2-54.32A71.42 71.42 0 0 0 179 90.55l56.22-24.47a8 8 0 0 0 2.6-12.85ZM67.08 48a51.13 51.13 0 0 1 37.28 16.26a56.53 56.53 0 0 1 14.26 26.93L39 56.53A50.5 50.5 0 0 1 67.08 48ZM40 161.5a54.82 54.82 0 0 1 7.47-29.7a55.55 55.55 0 0 1 34-25.89A56.52 56.52 0 0 1 96.1 104a55.82 55.82 0 0 1 16.23 2.41Zm168.5-29.7a54.82 54.82 0 0 1 7.5 29.7l-72.3-55.1a56.3 56.3 0 0 1 64.83 25.4Zm-71.12-40.61a56.53 56.53 0 0 1 14.26-26.93A51.13 51.13 0 0 1 188.92 48A50.5 50.5 0 0 1 217 56.53Z" />
+              </svg>
+              <span>Tropical</span>
+              <span class="ml-1 sm:ml-2 font-medium text-gray-600 text-xs sm:text-sm">6</span>
+            </button>
+          </div>
+
+          <!-- Cards Grid (Card View) -->
+          <div id="card-view" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-2 gap-6">
+            <!-- Cards will be rendered dynamically by JS -->
+          </div>
+
+          <!-- Cards Grid (List View) - Hidden by default -->
+          <div id="list-view" class="hidden space-y-4">
+            <!-- List items will be rendered dynamically by JS -->
+          </div>
+
+          <!-- Pagination -->
+          <nav class="mt-12 sm:mt-16 lg:mt-20" aria-label="Pagination">
+            <!-- Mobile Pagination (< 640px) -->
+            <div class="flex sm:hidden gap-3 items-center justify-between">
+              <!-- Previous Button -->
+              <button
+                class="flex gap-1.5 sm:gap-2 items-center px-3 py-2 sm:px-4 sm:py-2.5 font-medium text-gray-700 text-xs dark:text-gray-300 disabled:hover:text-gray-700 hover:text-white dark:disabled:hover:text-gray-300 dark:hover:text-gray-900 sm:text-sm bg-white dark:bg-gray-800 disabled:hover:bg-white hover:bg-gray-900 dark:disabled:hover:bg-gray-800 dark:hover:bg-gray-100 rounded-full border border-gray-300 dark:border-gray-600 disabled:hover:border-gray-300 hover:border-gray-900 dark:disabled:hover:border-gray-600 dark:hover:border-gray-100 disabled:opacity-40 transition-all duration-200 cursor-pointer disabled:cursor-not-allowed"
+                disabled aria-label="Previous page">
+                <svg class="w-3.5 sm:w-4 h-3.5 sm:h-4" fill="none" stroke="currentColor" stroke-width="2"
+                  viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+                </svg>
+                <span class="hidden xs:inline">Prev</span>
+              </button>
+
+              <!-- Current Page Info -->
+              <span class="font-medium text-gray-700 text-xs dark:text-gray-300 sm:text-sm whitespace-nowrap">
+                <span class="font-semibold text-gray-900 dark:text-gray-100">1</span>/<span
+                  class="font-semibold text-gray-900 dark:text-gray-100">10</span>
+              </span>
+
+              <!-- Next Button -->
+              <button
+                class="flex gap-1.5 sm:gap-2 items-center px-3 py-2 sm:px-4 sm:py-2.5 font-medium text-gray-700 text-xs dark:text-gray-300 hover:text-white dark:hover:text-gray-900 sm:text-sm bg-white dark:bg-gray-800 hover:bg-gray-900 dark:hover:bg-gray-100 rounded-full border border-gray-300 dark:border-gray-600 hover:border-gray-900 dark:hover:border-gray-100 transition-all duration-200 cursor-pointer"
+                aria-label="Next page">
+                <span class="hidden xs:inline">Next</span>
+                <svg class="w-3.5 sm:w-4 h-3.5 sm:h-4" fill="none" stroke="currentColor" stroke-width="2"
+                  viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                </svg>
+              </button>
+            </div>
+
+            <!-- Desktop Pagination (≥ 640px) -->
+            <div class="hidden sm:flex items-center justify-center">
+              <div class="flex gap-2 items-center">
+                <!-- Previous Button -->
+                <button
+                  class="flex items-center justify-center w-10 h-10 text-gray-700 dark:text-gray-300 disabled:hover:text-gray-700 hover:text-white dark:disabled:hover:text-gray-300 dark:hover:text-gray-900 bg-white dark:bg-gray-800 disabled:hover:bg-white hover:bg-gray-900 dark:disabled:hover:bg-gray-800 dark:hover:bg-gray-100 rounded-full border border-gray-300 dark:border-gray-600 disabled:hover:border-gray-300 hover:border-gray-900 dark:disabled:hover:border-gray-600 dark:hover:border-gray-100 disabled:opacity-40 transition-all duration-200 cursor-pointer disabled:cursor-not-allowed"
+                  disabled aria-label="Previous page">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+                  </svg>
+                </button>
+
+                <!-- Page Numbers -->
+                <div class="flex gap-2 items-center">
+                  <!-- Page 1 - Active -->
+                  <button
+                    class="flex items-center justify-center px-4 min-w-[40px] h-10 font-semibold text-sm text-white dark:text-gray-900 bg-gray-900 dark:bg-gray-100 rounded-full transition-all duration-200 cursor-pointer"
+                    aria-current="page" aria-label="Page 1, current page">
+                    1
+                  </button>
+
+                  <!-- Page 2 -->
+                  <button
+                    class="flex items-center justify-center px-4 min-w-[40px] h-10 font-semibold text-gray-700 text-sm dark:text-gray-300 hover:text-white dark:hover:text-gray-900 bg-white dark:bg-gray-800 hover:bg-gray-900 dark:hover:bg-gray-100 rounded-full border border-gray-300 dark:border-gray-600 hover:border-gray-900 dark:hover:border-gray-100 transition-all duration-200 cursor-pointer"
+                    aria-label="Go to page 2">
+                    2
+                  </button>
+
+                  <!-- Page 3 -->
+                  <button
+                    class="flex items-center justify-center px-4 min-w-[40px] h-10 font-semibold text-gray-700 text-sm dark:text-gray-300 hover:text-white dark:hover:text-gray-900 bg-white dark:bg-gray-800 hover:bg-gray-900 dark:hover:bg-gray-100 rounded-full border border-gray-300 dark:border-gray-600 hover:border-gray-900 dark:hover:border-gray-100 transition-all duration-200 cursor-pointer"
+                    aria-label="Go to page 3">
+                    3
+                  </button>
+
+                  <!-- Ellipsis -->
+                  <span
+                    class="flex items-center justify-center px-2 min-w-[40px] h-10 font-semibold text-gray-500 text-sm dark:text-gray-400"
+                    aria-hidden="true">
+                    ...
+                  </span>
+
+                  <!-- Page 8 -->
+                  <button
+                    class="flex items-center justify-center px-4 min-w-[40px] h-10 font-semibold text-gray-700 text-sm dark:text-gray-300 hover:text-white dark:hover:text-gray-900 bg-white dark:bg-gray-800 hover:bg-gray-900 dark:hover:bg-gray-100 rounded-full border border-gray-300 dark:border-gray-600 hover:border-gray-900 dark:hover:border-gray-100 transition-all duration-200 cursor-pointer"
+                    aria-label="Go to page 8">
+                    8
+                  </button>
+
+                  <!-- Page 9 -->
+                  <button
+                    class="flex items-center justify-center px-4 min-w-[40px] h-10 font-semibold text-gray-700 text-sm dark:text-gray-300 hover:text-white dark:hover:text-gray-900 bg-white dark:bg-gray-800 hover:bg-gray-900 dark:hover:bg-gray-100 rounded-full border border-gray-300 dark:border-gray-600 hover:border-gray-900 dark:hover:border-gray-100 transition-all duration-200 cursor-pointer"
+                    aria-label="Go to page 9">
+                    9
+                  </button>
+
+                  <!-- Page 10 -->
+                  <button
+                    class="flex items-center justify-center px-4 min-w-[40px] h-10 font-semibold text-gray-700 text-sm dark:text-gray-300 hover:text-white dark:hover:text-gray-900 bg-white dark:bg-gray-800 hover:bg-gray-900 dark:hover:bg-gray-100 rounded-full border border-gray-300 dark:border-gray-600 hover:border-gray-900 dark:hover:border-gray-100 transition-all duration-200 cursor-pointer"
+                    aria-label="Go to page 10">
+                    10
+                  </button>
+                </div>
+
+                <!-- Next Button -->
+                <button
+                  class="flex items-center justify-center w-10 h-10 text-gray-700 dark:text-gray-300 hover:text-white dark:hover:text-gray-900 bg-white dark:bg-gray-800 hover:bg-gray-900 dark:hover:bg-gray-100 rounded-full border border-gray-300 dark:border-gray-600 hover:border-gray-900 dark:hover:border-gray-100 transition-all duration-200 cursor-pointer"
+                  aria-label="Next page">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </nav>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer Section -->
+  <section class="relative space-y-12 w-full bg-cover"
+    style="background-image: url(./assets/pages/catalogue/images/footer-bg.jpg)">
+
+    <div class="absolute inset-0 left-0 top-0 z-0 w-full h-full pointer-events-none">
+      <!-- Fade to white -->
+      <div class="absolute inset-0 left-0 top-0 z-0 w-full h-full pointer-events-none" style="
+                background-image: linear-gradient(
+                  to top,
+                  rgba(255, 255, 255, 0) 60%,
+                  rgba(255, 255, 255, 0.2) 70%,
+                  rgba(255, 255, 255, 0.75) 80%,
+                  rgba(255, 255, 255, 1) 100%
+                );
+              "></div>
+
+      <!-- Fade to dark -->
+      <div class="absolute inset-0 left-0 top-0 z-0 w-full h-full pointer-events-none" style="
+                background-image: linear-gradient(
+                  to bottom,
+                  rgba(0, 0, 0, 0) 40%,
+                  rgba(0, 0, 0, 0.3) 60%,
+                  rgba(0, 0, 0, 0.4) 80%,
+                  rgba(0, 0, 0, 0.5) 100%
+                );
+              "></div>
+    </div>
+
+
+    <!-- Let's Just Travel Around The World -->
+    <div
+      class="flex relative items-center justify-center px-4 py-12 sm:px-6 sm:py-16 lg:px-14 lg:py-20 xl:px-20 min-h-[60vh] sm:min-h-[70vh] lg:min-h-[80vh]">
+      <div class="w-full text-center">
+        <!-- BEGIN YOUR JOURNEY -->
+        <div class="flex gap-2 sm:gap-3 items-center justify-center md:justify-start mb-6 sm:mb-8 lg:mb-16">
+          <div class="w-8 sm:w-12 lg:w-16 h-[1px] bg-gray-400"></div>
+          <p class="font-normal text-gray-500 text-xs sm:text-sm lg:text-lg whitespace-nowrap uppercase">
+            Begin your journey
+          </p>
+          <div class="block sm:hidden w-8 sm:w-12 lg:w-16 h-[1px] bg-gray-400"></div>
+        </div>
+
+        <!-- Main Heading -->
+        <h2
+          class="px-4 mb-6 sm:mb-8 lg:mb-10 font-medium text-3xl text-gray-900 sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl 2xl:text-8xl leading-tight">
+          Let's Just Get Travel<br />
+          <span class="inline-flex flex-wrap gap-0 items-center justify-center">
+            <span>Ar</span><img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=400&h=300&fit=crop"
+              alt="o"
+              class="inline-block object-center object-cover relative top-0.5 sm:top-1 lg:top-2 mx-0.5 sm:mx-1 w-20 sm:w-25 md:w-35 lg:w-45 xl:w-70 h-6 sm:h-8 md:h-10 lg:h-12 xl:h-14 rounded-full" /><span>und
+              The World</span>
+          </span>
+        </h2>
+
+        <!-- Description -->
+        <p
+          class="px-4 mb-8 mx-auto sm:mb-10 lg:mb-12 max-w-2xl text-gray-600 text-sm sm:text-base lg:text-lg leading-relaxed">
+          Ready to turn your travel dreams into reality? Get in touch with us
+          today and let's start planning your next adventure.
+        </p>
+
+        <!-- CTA Button -->
+        <button
+          class="inline-block px-6 py-3 sm:px-8 sm:py-3.5 lg:px-10 lg:py-4 font-normal text-sm text-white sm:text-base lg:text-lg bg-black hover:bg-gray-800 rounded-full transition-all duration-200 cursor-pointer">
+          Join the Trip
+        </button>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="relative">
+      <!-- Content -->
+      <div
+        class="flex relative z-10 flex-col gap-8 sm:gap-12 lg:gap-15 justify-between px-4 py-8 sm:px-6 sm:py-12 lg:px-14 xl:px-20">
+        <!-- Top Section: Contact + Navigation -->
+        <div class="flex flex-col lg:flex-row gap-6 sm:gap-8 lg:items-start lg:justify-between">
+          <!-- Left: Contact Info -->
+          <div class="text-center lg:text-left">
+            <p class="mb-2 font-light text-lg text-white/80 dark:text-gray-300 sm:text-xl md:text-2xl lg:text-3xl">Get
+              in touch with us</p>
+            <a href="mailto:connect@dolanadoh.travel"
+              class="font-light text-white text-xl dark:text-gray-200 sm:text-2xl md:text-3xl break-all hover:underline">
+              connect@dolanadoh.travel
+            </a>
+          </div>
+
+          <!-- Right: Navigation -->
+          <nav
+            class="flex flex-wrap gap-4 sm:gap-6 lg:gap-12 items-center justify-center font-light text-sm text-white dark:text-gray-200 sm:text-base lg:text-lg">
+            <a href="#" class="hover:underline transition">Home</a>
+            <a href="#" class="hover:underline transition">About Us</a>
+            <a href="#" class="hover:underline transition">Destinations</a>
+            <a href="#" class="hover:underline transition">Reviews</a>
+            <a href="#" class="hover:underline transition">Blog</a>
+          </nav>
+        </div>
+
+        <!-- Center Section: Large Logo + Contact Details -->
+        <div class="flex flex-col lg:flex-row gap-6 sm:gap-8 lg:items-center lg:justify-between">
+          <!-- Large Logo Text (Centered in available space) -->
+          <div class="flex-1 text-center lg:text-left">
+            <h2
+              class="font-semibold text-5xl text-white dark:text-gray-100 sm:text-6xl md:text-7xl lg:text-[8rem] xl:text-[10rem] 2xl:text-[12rem] leading-none tracking-tight">
+              Tripsquick
+            </h2>
+          </div>
+
+          <!-- Right: Address + Phone -->
+          <div
+            class="font-light text-center text-sm text-white/95 dark:text-gray-300 sm:text-base lg:text-lg lg:text-right">
+            <p class="mb-1">8502 Preston Rd.</p>
+            <p class="mb-3 sm:mb-4">Inglewood, Maine 98380</p>
+            <p>(603) 555-0123</p>
+          </div>
+        </div>
+
+        <!-- Bottom Section: Copyright + Links -->
+        <div class="pt-4 sm:pt-6 border-t border-white/40 dark:border-gray-700">
+          <div
+            class="flex flex-col sm:flex-row gap-4 sm:items-center sm:justify-between font-light text-center text-white/95 text-xs dark:text-gray-300 sm:text-left sm:text-sm lg:text-base">
+            <!-- Left: Copyright -->
+            <p>Copyright©2024 Dolanadoh. All rights reserved.</p>
+
+            <!-- Right: Terms & Privacy -->
+            <div class="flex flex-wrap gap-4 sm:gap-6 lg:gap-8 items-center justify-center">
+              <a href="#" class="hover:underline transition">Terms of Service</a>
+              <a href="#" class="hover:underline transition">Privacy Policy</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </section>
+
+  <script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.1/Sortable.min.js"></script>
+  <script type="module" src="./script-catalogue.js"></script>
+</body>
+
+</html>

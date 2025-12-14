@@ -1,0 +1,304 @@
+/* Custom Form Styles for Filters */
+
+/* Property Type Radio Buttons */
+.radio-input {
+  display: none;
+}
+
+.radio-input:checked + .radio-label {
+  background-color: #fff;
+  color: #000;
+  box-shadow: 0px 1px 4px rgba(0, 0, 0, 0.2);
+}
+.radio-input:checked + .radio-label svg path {
+  fill: #000;
+}
+
+/* Dark mode for radio buttons */
+.dark .radio-input:checked + .radio-label {
+  background-color: #f3f4f6;
+  color: #000;
+  box-shadow: 0px 1px 4px rgba(255, 255, 255, 0.2);
+}
+.dark .radio-input:checked + .radio-label svg path {
+  fill: #000;
+}
+
+/* Override dark mode for mobile filters - always light */
+#mobile-filters-sheet .radio-input:checked + .radio-label {
+  background-color: #fff;
+  color: #000;
+  box-shadow: 0px 1px 4px rgba(0, 0, 0, 0.2);
+}
+#mobile-filters-sheet .radio-input:checked + .radio-label svg path {
+  fill: #000;
+}
+
+/* Toggle Switch */
+.toggle-input {
+  display: none;
+}
+
+.toggle-label {
+  position: relative;
+  display: inline-block;
+  width: 2.75rem;
+  height: 1.5rem;
+  background-color: #d1d5db;
+  border-radius: 9999px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.toggle-label::after {
+  content: "";
+  position: absolute;
+  top: 0.125rem;
+  left: 0.125rem;
+  width: 1.25rem;
+  height: 1.25rem;
+  background-color: #ffffff;
+  border-radius: 50%;
+  transition: transform 0.3s ease;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.toggle-input:checked + .toggle-label {
+  background-color: #111827;
+}
+
+.toggle-input:checked + .toggle-label::after {
+  transform: translateX(1.25rem);
+}
+
+/* Dark mode for toggle */
+.dark .toggle-label {
+  background-color: #4b5563;
+}
+.dark .toggle-input:checked + .toggle-label {
+  background-color: #f3f4f6;
+}
+.dark .toggle-label::after {
+  background-color: #1f2937;
+}
+.dark .toggle-input:checked + .toggle-label::after {
+  background-color: #111827;
+}
+
+/* Override dark mode for mobile filters toggle - always light */
+#mobile-filters-sheet .toggle-label {
+  background-color: #d1d5db;
+}
+#mobile-filters-sheet .toggle-input:checked + .toggle-label {
+  background-color: #111827;
+}
+#mobile-filters-sheet .toggle-label::after {
+  background-color: #ffffff;
+}
+#mobile-filters-sheet .toggle-input:checked + .toggle-label::after {
+  background-color: #ffffff;
+}
+
+/* Amenity Checkbox Buttons */
+.amenity-input {
+  display: none;
+}
+
+/* Checkmark icon - hidden by default, shown when checked */
+.amenity-label .checkmark {
+  display: none;
+}
+.amenity-label .checkmark svg {
+  stroke: #fff;
+}
+.amenity-input:checked + .amenity-label .amenity-icon {
+  display: none;
+}
+.amenity-input:checked + .amenity-label .checkmark {
+  display: flex;
+}
+
+/* Active state styling */
+.amenity-input:checked + .amenity-label {
+  background-color: #f9fafb;
+  border-color: #111827;
+}
+
+/* Dark mode for amenities */
+.dark .amenity-label {
+  background-color: #1f2937;
+  border-color: #374151;
+  color: #d1d5db;
+}
+.dark .amenity-label:hover {
+  background-color: #374151;
+}
+.dark .amenity-input:checked + .amenity-label {
+  background-color: #374151;
+  border-color: #f3f4f6;
+}
+.dark .amenity-label .checkmark {
+  background-color: #f3f4f6;
+}
+.dark .amenity-label .checkmark svg {
+  stroke: #000;
+}
+.dark .amenity-label .amenity-icon {
+  color: #d1d5db;
+}
+
+/* Override dark mode for mobile filters amenities - always light */
+#mobile-filters-sheet .amenity-label {
+  background-color: #fff;
+  border-color: #9ca3af;
+  color: #374151;
+}
+#mobile-filters-sheet .amenity-label:hover {
+  background-color: #f9fafb;
+}
+#mobile-filters-sheet .amenity-input:checked + .amenity-label {
+  background-color: #f9fafb;
+  border-color: #111827;
+}
+#mobile-filters-sheet .amenity-label .checkmark {
+  background-color: #111827;
+}
+#mobile-filters-sheet .amenity-label .checkmark svg {
+  stroke: #fff;
+}
+#mobile-filters-sheet .amenity-label .amenity-icon {
+  color: #374151;
+}
+
+/* Price Range Slider Container */
+.price-range-chart {
+  position: relative;
+  width: 100%;
+  height: 80px;
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+}
+
+.price-bar {
+  flex: 1;
+  background-color: #e5e7eb;
+  border-radius: 10px 10px 0 0;
+  transition: background-color 0.2s ease;
+  min-width: 4px;
+}
+
+.price-bar.active {
+  background-color: #111827;
+}
+
+/* Dark mode for price bars */
+.dark .price-bar {
+  background-color: #374151;
+}
+.dark .price-bar.active {
+  background-color: #fff;
+}
+
+/* Override dark mode for mobile filters price bars - always light */
+#mobile-filters-sheet .price-bar {
+  background-color: #e5e7eb;
+}
+#mobile-filters-sheet .price-bar.active {
+  background-color: #111827;
+}
+
+/* Range Slider Track */
+.price-range-container {
+  position: relative;
+  width: 100%;
+  height: 4px;
+  background-color: #e5e7eb;
+  border-radius: 2px;
+  margin: 1rem 0;
+  cursor: pointer;
+}
+
+.price-range-thumb {
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 0.875rem;
+  height: 0.875rem;
+  background-color: #111827;
+  border: none;
+  border-radius: 50%;
+  cursor: grab;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  z-index: 2;
+  transition: all 0.2s ease;
+}
+
+/* Dark mode for range thumb */
+@media (prefers-color-scheme: dark) {
+  .dark .price-range-thumb {
+    background-color: #f3f4f6;
+    box-shadow: 0 2px 4px rgba(255, 255, 255, 0.1);
+  }
+}
+
+/* Override dark mode for mobile filters range thumb - always light */
+#mobile-filters-sheet .price-range-thumb {
+  background-color: #111827;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.price-range-thumb:hover {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  transform: translate(-50%, -50%) scale(1.15);
+}
+
+.price-range-thumb:active {
+  cursor: grabbing;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.4);
+}
+
+/* Swipe-to-close styles */
+.swipe-handle {
+  position: relative;
+  width: 100%;
+  height: 33px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: pan-y;
+}
+
+.swipe-handle:active {
+  cursor: grabbing;
+}
+
+/* Smooth transitions for modal sheets */
+.modal-sheet-transition {
+  transition: transform 0.3s cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+/* Prevent scroll during swipe */
+body.swiping {
+  overflow: hidden;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Override dark mode for mobile language sheet - always light */
+#lang-sheet-mobile {
+  background-color: #ffffff !important;
+  color: #111827 !important;
+}
+
+#lang-sheet-mobile h3,
+#lang-sheet-mobile .font-semibold {
+  color: #111827 !important;
+}
+
+#lang-sheet-mobile .swipe-handle div,
+#lang-sheet-mobile div[class*="bg-gray-300"] {
+  background-color: #d1d5db !important;
+}

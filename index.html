@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>Tripsquick</title>
+    <link href="./styles.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
+        rel="stylesheet">
+
+    <script>
+        (function () {
+            try {
+                var storageKey = "tripsquick-theme";
+                var storedTheme = localStorage.getItem(storageKey);
+                var systemPrefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+                if (storedTheme === "dark" || (!storedTheme && systemPrefersDark)) {
+                    document.documentElement.classList.add("dark");
+                }
+            } catch (error) {
+            }
+        })();
+    </script>
+
+</head>
+
+<body class="text-gray-900 dark:text-gray-100 font-inter bg-white dark:bg-[#05070d] overflow-x-hidden">
+    <!-- Navbar -->
+    <header id="header"
+        class="sticky top-0 z-50 bg-white/80 dark:bg-[#05070d]/80 backdrop-blur transition-all duration-300 px-0 sm:px-6 md:px-8 lg:px-12 py-4 dark:text-gray-100">
+        <div class="flex items-center justify-between px-2 sm:px-6 lg:px-10">
+            <!-- Logo -->
+            <div class="flex items-center">
+                <img src="./assets/common/logos/logo.svg" alt="Logo" class="w-32 sm:w-36 lg:w-44" />
+            </div>
+
+            <!-- Desktop Navigation -->
+            <nav class="hidden lg:flex items-center gap-12">
+                <div class="flex gap-7 text-lg font-medium uppercase text-gray-400 dark:text-gray-400">
+                    <a href="#" class="text-black dark:text-white font-bold transition-colors">Home</a>
+                    <a href="#"
+                        class="hover:text-black dark:text-gray-300 dark:hover:text-white transition-colors">About Us</a>
+                    <a href="#"
+                        class="hover:text-black dark:text-gray-300 dark:hover:text-white transition-colors">Destination</a>
+                    <a href="#"
+                        class="hover:text-black dark:text-gray-300 dark:hover:text-white transition-colors">Reviews</a>
+                    <a href="#"
+                        class="hover:text-black dark:text-gray-300 dark:hover:text-white transition-colors">Blog</a>
+                </div>
+            </nav>
+
+            <!-- Desktop Action Buttons -->
+            <div class="hidden lg:flex items-center gap-6 text-gray-900 dark:text-gray-100">
+                <button data-theme-toggle type="button"
+                    class="flex h-10 w-10 items-center justify-center rounded-full transition-transform hover:scale-110 focus:outline-none focus-visible:ring-2 focus-visible:ring-black/10 dark:focus-visible:ring-white/20"
+                    aria-label="Toggle color theme">
+                    <svg class="w-6 h-6 dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"></path>
+                    </svg>
+                    <svg class="hidden w-6 h-6 dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <path d="M12 1v2"></path>
+                        <path d="M12 21v2"></path>
+                        <path d="M4.22 4.22l1.42 1.42"></path>
+                        <path d="M18.36 18.36l1.42 1.42"></path>
+                        <path d="M1 12h2"></path>
+                        <path d="M21 12h2"></path>
+                        <path d="M4.22 19.78 5.64 18.36"></path>
+                        <path d="M18.36 5.64 19.78 4.22"></path>
+                    </svg>
+                </button>
+                <button id="favorites-btn-mobile"
+                    class="relative transition-opacity duration-200 hover:opacity-70 cursor-pointer"
+                    aria-label="Favorites">
+                    <svg id="heart-icon-mobile" class="w-5 h-5 sm:w-6 sm:h-6" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                        aria-hidden="true">
+                        <path
+                            d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+                    </svg>
+                    <span id="favorites-count-mobile"
+                        class="absolute -top-1 -right-1 hidden min-w-[18px] h-[18px] bg-black text-white text-[10px] sm:text-xs font-medium rounded-full flex items-center justify-center px-1">0</span>
+                </button>
+                <button class="transition-transform hover:scale-110 focus:outline-none" aria-label="Language">
+                    <!-- <img src="./assets/icons/lang-icon.png" class="w-6 h-6" alt="Language"> -->
+                    <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="9"></circle>
+                        <path d="M2.05 12h19.9"></path>
+                        <path d="M12 2.05a15.9 15.9 0 0 1 0 19.9"></path>
+                        <path d="M12 2.05a15.9 15.9 0 0 0 0 19.9"></path>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Mobile Actions + Burger -->
+            <div class="flex items-center gap-4 lg:hidden text-gray-900 dark:text-gray-100">
+                <!-- Mobile Action Buttons -->
+                <button class="transition-transform hover:scale-110 focus:outline-none" aria-label="Search">
+                    <!-- <img src="./assets/icons/search-icon.png" class="w-5 h-5 sm:w-6 sm:h-6" alt="Search"> -->
+                    <svg class="w-5 h-5 sm:w-6 sm:h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="11" cy="11" r="7"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                </button>
+                <button class="transition-transform hover:scale-110 focus:outline-none" aria-label="Cart">
+                    <!-- <img src="./assets/icons/cart-icon.png" class="w-5 h-5 sm:w-6 sm:h-6" alt="Cart"> -->
+                    <svg class="w-5 h-5 sm:w-6 sm:h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M6 6h15l-1.5 7.5a2 2 0 0 1-2 1.5H8.5a2 2 0 0 1-2-1.5L5 3H3"></path>
+                        <circle cx="9" cy="20" r="1"></circle>
+                        <circle cx="18" cy="20" r="1"></circle>
+                    </svg>
+                </button>
+                <button data-theme-toggle type="button" class="transition-transform hover:scale-110 focus:outline-none"
+                    aria-label="Toggle color theme">
+                    <svg class="w-5 h-5 sm:w-6 sm:h-6 dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"></path>
+                    </svg>
+                    <svg class="hidden w-5 h-5 sm:w-6 sm:h-6 dark:block" viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                        aria-hidden="true">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <path d="M12 1v2"></path>
+                        <path d="M12 21v2"></path>
+                        <path d="M4.22 4.22l1.42 1.42"></path>
+                        <path d="M18.36 18.36l1.42 1.42"></path>
+                        <path d="M1 12h2"></path>
+                        <path d="M21 12h2"></path>
+                        <path d="M4.22 19.78 5.64 18.36"></path>
+                        <path d="M18.36 5.64 19.78 4.22"></path>
+                    </svg>
+                </button>
+
+                <!-- Burger Menu Button -->
+                <button id="burger-btn"
+                    class="flex w-8 h-8 sm:w-9 sm:h-9 flex-col items-center justify-center focus:outline-none"
+                    aria-label="Toggle menu" aria-expanded="false">
+                    <span
+                        class="burger-line h-0.5 w-6 rounded-full bg-gray-900 dark:bg-gray-100 transition-all duration-300 ease-in-out"></span>
+                    <span
+                        class="burger-line mt-1.5 h-0.5 w-6 rounded-full bg-gray-900 dark:bg-gray-100 transition-all duration-300 ease-in-out"></span>
+                    <span
+                        class="burger-line mt-1.5 h-0.5 w-6 rounded-full bg-gray-900 dark:bg-gray-100 transition-all duration-300 ease-in-out"></span>
+                </button>
+            </div>
+        </div>
+
+    </header>
+
+    <!-- Mobile Menu Overlay (moved outside header to cover whole viewport) -->
+    <div id="mobile-menu"
+        class="fixed inset-0 z-50 lg:hidden bg-black/50 backdrop-blur-sm opacity-0 invisible pointer-events-none transition-all duration-300 ease-in-out">
+        <!-- Mobile Menu Panel -->
+        <div
+            class="mobile-menu-panel absolute top-0 right-0 h-full w-full max-w-none translate-x-full bg-white/90 dark:bg-[#05070d]/95 shadow-2xl transition-transform duration-300 ease-in-out">
+            <div class="flex flex-col h-full text-gray-900 dark:text-gray-100">
+                <!-- Mobile Menu Header -->
+                <div class="flex items-center justify-between border-b border-gray-100 dark:border-white/10 px-6 py-4">
+                    <!-- <img src="./assets/images/logo.png" alt="Logo" class="w-32" /> -->
+                    <img src="./assets/common/logos/logo.svg" alt="Logo" class="w-32" />
+                    <button id="close-menu"
+                        class="flex h-12 w-12 items-center justify-center rounded-full transition-colors hover:bg-gray-100 dark:hover:bg-white/10"
+                        aria-label="Close menu">
+                        <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- Mobile Menu Navigation -->
+                <nav class="mobile-menu flex-1 px-6 py-8">
+                    <ul class="space-y-6">
+                        <li>
+                            <a href="#"
+                                class="block text-xl font-bold text-black dark:text-white py-2 border-b border-gray-100 dark:border-white/10">
+                                Home
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#"
+                                class="block text-xl font-medium text-gray-600 dark:text-gray-300 hover:text-black dark:hover:text-white py-2 transition-colors">
+                                About Us
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#"
+                                class="block text-xl font-medium text-gray-600 dark:text-gray-300 hover:text-black dark:hover:text-white py-2 transition-colors">
+                                Destination
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#"
+                                class="block text-xl font-medium text-gray-600 dark:text-gray-300 hover:text-black dark:hover:text-white py-2 transition-colors">
+                                Reviews
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#"
+                                class="block text-xl font-medium text-gray-600 dark:text-gray-300 hover:text-black dark:hover:text-white py-2 transition-colors">
+                                Blog
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
+
+                <!-- Mobile Menu Footer -->
+                <div class="border-t border-gray-100 dark:border-white/10 p-6">
+                    <div class="flex items-center justify-center gap-8">
+                        <button class="transition-transform hover:scale-110 focus:outline-none" aria-label="Language">
+                            <!-- <img src="./assets/icons/lang-icon.png" class="w-7 h-7" alt="Language"> -->
+                            <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <circle cx="12" cy="12" r="9"></circle>
+                                <path d="M2.05 12h19.9"></path>
+                                <path d="M12 2.05a15.9 15.9 0 0 1 0 19.9"></path>
+                                <path d="M12 2.05a15.9 15.9 0 0 0 0 19.9"></path>
+                            </svg>
+                        </button>
+                        <button data-theme-toggle type="button"
+                            class="transition-transform hover:scale-110 focus:outline-none"
+                            aria-label="Toggle color theme">
+                            <svg class="w-7 h-7 dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"></path>
+                            </svg>
+                            <svg class="hidden w-7 h-7 dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <circle cx="12" cy="12" r="5"></circle>
+                                <path d="M12 1v2"></path>
+                                <path d="M12 21v2"></path>
+                                <path d="M4.22 4.22l1.42 1.42"></path>
+                                <path d="M18.36 18.36l1.42 1.42"></path>
+                                <path d="M1 12h2"></path>
+                                <path d="M21 12h2"></path>
+                                <path d="M4.22 19.78 5.64 18.36"></path>
+                                <path d="M18.36 5.64 19.78 4.22"></path>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="relative px-0 lg:px-6">
+        <div id="hero"
+            class="relative mx-auto h-[85vh] sm:h-[90vh] lg:h-[90vh] min-h-[600px] sm:min-h-[650px] lg:min-h-[640px] max-h-[800px] lg:max-h-none">
+            <!-- SVG Mask (Desktop only) -->
+            <div class="hero-svg absolute inset-0 w-full h-full hidden lg:block">
+                <svg class="absolute inset-0 w-full h-full" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                    <defs>
+                        <mask id="heroMask" maskUnits="userSpaceOnUse">
+                            <rect width="100%" height="100%" fill="black" />
+                            <path id="heroMaskPath" fill="white" />
+                        </mask>
+                    </defs>
+                    <image href="./assets/pages/home/images/hero-bg.webp" width="100%" height="100%"
+                        preserveAspectRatio="xMidYMid slice" mask="url(#heroMask)" />
+                </svg>
+                <div class="pointer-events-none absolute inset-0 bg-black/20"
+                    style="mask:url(#heroMask);-webkit-mask:url(#heroMask);"></div>
+            </div>
+
+            <!-- Fallback Background (Mobile) -->
+            <div class="hero-bg absolute inset-0 bg-black/15 bg-cover bg-center lg:hidden"
+                style="background-image:url('./assets/pages/home/images/hero-bg.webp')"></div>
+            <div class="pointer-events-none w-full h-full absolute inset-0 bg-black/15 lg:hidden"></div>
+
+            <!-- Content Container -->
+            <div
+                class="hero-container absolute inset-0 flex flex-col lg:flex-row items-center gap-0 sm:gap-8 lg:gap-0 py-4 lg:py-0">
+                <!-- Left content -->
+                <div
+                    class="hero-content flex sm:flex-1 flex-col px-4 sm:px-8 md:px-10 lg:pl-10 lg:pr-8 xl:pl-16 xl:pr-12 pt-4 text-center lg:text-left lg:pt-0">
+                    <h1
+                        class="text-white font-medium leading-[1.05] text-5xl md:text-6xl lg:text-7xl xl:text-[92px] tracking-tight max-w-none lg:max-w-[740px] mx-auto lg:mx-0">
+                        Refreshing exploration of the world
+                    </h1>
+                    <p
+                        class="text-white/90 mt-4 sm:mt-6 lg:mt-8 text-base sm:text-lg lg:text-xl xl:text-2xl font-regular max-w-md sm:max-w-lg lg:max-w-[520px] mx-auto lg:mx-0">
+                        Journey beyond the ordinary adventure trip
+                    </p>
+                </div>
+
+                <!-- Right form -->
+                <div
+                    class="hero-form flex w-full items-start justify-center px-4 sm:px-8 md:px-10 lg:w-[40%] lg:justify-end lg:pr-6 xl:pr-12 mt-6 lg:mt-0">
+                    <div
+                        class="bg-white dark:bg-gray-900/90 dark:text-gray-100 rounded-[20px] sm:rounded-[24px] lg:rounded-[32px] shadow-2xl p-4 sm:p-5 lg:p-6 xl:p-8 w-full max-w-[400px] lg:max-w-[460px]">
+                        <form class="flex flex-col" novalidate>
+                            <div class="flex items-center mb-4 sm:mb-5 lg:mb-7">
+                                <div class="flex w-full bg-gray-100 dark:bg-gray-800 rounded-full p-1">
+                                    <button type="button"
+                                        class="flex-1 rounded-full bg-white dark:bg-gray-700 shadow font-medium text-gray-900 dark:text-gray-100 py-2 sm:py-2.5 lg:py-3 text-sm sm:text-base lg:text-lg min-h-[40px] sm:min-h-[44px] lg:min-h-[48px]">Holiday</button>
+                                    <button type="button"
+                                        class="flex-1 rounded-full font-medium text-gray-500 dark:text-gray-300 hover:text-gray-700 dark:hover:text-gray-100 py-2 sm:py-2.5 lg:py-3 text-sm sm:text-base lg:text-lg">Flight</button>
+                                    <button type="button"
+                                        class="flex-1 rounded-full font-medium text-gray-500 dark:text-gray-300 hover:text-gray-700 dark:hover:text-gray-100 py-2 sm:py-2.5 lg:py-3 text-sm sm:text-base lg:text-lg">Hotels</button>
+                                </div>
+                            </div>
+                            <div class="mb-4 sm:mb-5 lg:mb-6">
+                                <label
+                                    class="block mb-2 font-semibold text-sm lg:text-base tracking-wide text-gray-900 dark:text-gray-200">Destination</label>
+                                <div class="relative">
+                                    <span
+                                        class="absolute left-3 sm:left-4 top-1/2 -translate-y-1/2 text-gray-400 dark:text-gray-300">
+                                        <svg class="w-4 h-4 lg:w-5 lg:h-5" fill="none" stroke="currentColor"
+                                            stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true">
+                                            <path stroke-linecap="round" stroke-linejoin="round"
+                                                d="M12 21c4.97 0 9-4.03 9-9s-4.03-9-9-9-9 4.03-9 9 4.03 9 9 9Zm0 0c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m-7.5 9h15" />
+                                        </svg>
+                                    </span>
+                                    <input type="text" value="Komodo Island-Nusa Tenggara Timur (NTT)"
+                                        class="w-full rounded-full border border-gray-300 dark:border-gray-700 pl-9 sm:pl-10 lg:pl-12 pr-4 py-2.5 sm:py-3 lg:py-3.5 text-xs sm:text-sm lg:text-sm font-medium placeholder-gray-400 dark:placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-black/10 dark:focus:ring-white/10 focus:border-gray-400 dark:focus:border-gray-600 bg-white dark:bg-gray-800 dark:text-gray-100" />
+                                </div>
+                            </div>
+                            <div class="mb-5 sm:mb-6 lg:mb-8" data-people-dd>
+                                <label
+                                    class="block mb-2 font-semibold text-sm lg:text-base tracking-wide text-gray-900 dark:text-gray-200">People</label>
+                                <div class="relative">
+                                    <button type="button" aria-haspopup="listbox" aria-expanded="false"
+                                        class="w-full rounded-full border border-gray-300 dark:border-gray-700 pl-9 sm:pl-10 lg:pl-12 pr-10 py-2.5 sm:py-3 lg:py-3.5 text-left text-xs sm:text-sm lg:text-sm font-medium focus:outline-none focus:ring-2 focus:ring-black/10 dark:focus:ring-white/10 focus:border-gray-400 dark:focus:border-gray-600 flex items-center gap-2 bg-white dark:bg-gray-800 dark:text-gray-100"
+                                        data-trigger>
+                                        <span
+                                            class="absolute left-3 sm:left-4 top-1/2 -translate-y-1/2 text-gray-400 dark:text-gray-300">
+                                            <svg class="w-4 h-4 lg:w-5 lg:h-5" fill="none" stroke="currentColor"
+                                                stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true">
+                                                <path stroke-linecap="round" stroke-linejoin="round"
+                                                    d="M16 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM6 21a6 6 0 1 1 12 0" />
+                                            </svg>
+                                        </span>
+                                        <span class="truncate select-label">4 People</span>
+                                        <svg class="ml-auto h-3 w-3 lg:h-4 lg:w-4 text-gray-500 dark:text-gray-300 transition-transform duration-200"
+                                            data-chevron fill="none" stroke="currentColor" stroke-width="2"
+                                            viewBox="0 0 24 24" aria-hidden="true">
+                                            <path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6" />
+                                        </svg>
+                                    </button>
+                                    <div data-menu
+                                        class="hidden absolute left-0 top-[calc(100%+8px)] z-20 w-full rounded-xl lg:rounded-2xl border border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-900 shadow-lg p-2 origin-top animate-[fadeIn_.15s_ease]">
+                                        <ul class="max-h-60 overflow-auto overscroll-contain py-1" role="listbox">
+                                            <li><button type="button" role="option" data-value="1 Person"
+                                                    class="w-full text-left px-3 lg:px-4 py-2 rounded-full text-xs sm:text-sm font-medium hover:bg-gray-100 dark:hover:bg-gray-800 focus:bg-gray-100 dark:focus:bg-gray-800 focus:outline-none dark:text-gray-100">1
+                                                    Person</button></li>
+                                            <li><button type="button" role="option" data-value="2 People"
+                                                    class="w-full text-left px-3 lg:px-4 py-2 rounded-full text-xs sm:text-sm font-medium hover:bg-gray-100 dark:hover:bg-gray-800 focus:bg-gray-100 dark:focus:bg-gray-800 focus:outline-none dark:text-gray-100">2
+                                                    People</button></li>
+                                            <li><button type="button" role="option" data-value="3 People"
+                                                    class="w-full text-left px-3 lg:px-4 py-2 rounded-full text-xs sm:text-sm font-medium hover:bg-gray-100 dark:hover:bg-gray-800 focus:bg-gray-100 dark:focus:bg-gray-800 focus:outline-none dark:text-gray-100">3
+                                                    People</button></li>
+                                            <li><button type="button" role="option" data-value="4 People"
+                                                    aria-selected="true"
+                                                    class="w-full text-left px-3 lg:px-4 py-2 rounded-full text-xs sm:text-sm font-medium bg-black dark:bg-white text-white dark:text-black hover:bg-black dark:hover:bg-white focus:bg-black dark:focus:bg-white focus:outline-none">4
+                                                    People</button></li>
+                                            <li><button type="button" role="option" data-value="5 People"
+                                                    class="w-full text-left px-3 lg:px-4 py-2 rounded-full text-xs sm:text-sm font-medium hover:bg-gray-100 dark:hover:bg-gray-800 focus:bg-gray-100 dark:focus:bg-gray-800 focus:outline-none dark:text-gray-100">5
+                                                    People</button></li>
+                                        </ul>
+                                    </div>
+                                    <input type="hidden" name="people" value="4 People" />
+                                </div>
+                            </div>
+                            <button type="submit"
+                                class="w-full rounded-full bg-black text-white dark:bg-white dark:text-gray-900 py-2.5 sm:py-3 lg:py-3.5 font-light text-sm sm:text-base lg:text-lg tracking-wide hover:bg-black/90 dark:hover:bg-white/80 transition min-h-[44px] lg:min-h-[48px]">Explore</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section: Make your move  -->
+    <section
+        class="section-padding bg-[#fafafa] dark:bg-[#0b1220] px-4 sm:px-6 md:px-8 lg:px-12 py-16 sm:py-20 md:py-24 lg:py-28 ">
+        <div class="mx-auto text-center max-w-7xl">
+            <h2
+                class=" move-section-title font-regular leading-[1.1] sm:leading-[1.08] md:leading-[1.05] text-3xl
+            sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl tracking-tight text-black dark:text-white inline-block mx-auto">
+                <span class="inline">Make your move and discover</span>
+                <span
+                    class="inline-block align-middle mx-2 sm:mx-3 md:mx-4 my-1 sm:my-2 w-28 h-10 sm:w-36 sm:h-12 md:w-44 md:h-16 lg:w-52 lg:h-20 xl:w-56 xl:h-24 2xl:w-64 2xl:h-28 rounded-full overflow-hidden shadow-lg">
+                    <img src="./assets/pages/home/images/move-mountain-image.webp" alt="Mountain"
+                        class="w-full h-full object-cover" />
+                </span>
+                <span class="inline">the world</span>
+                <span
+                    class="inline-block align-middle mx-2 sm:mx-3 md:mx-4 w-28 h-10 sm:w-36 sm:h-12 md:w-44 md:h-16 lg:w-52 lg:h-20 xl:w-56 xl:h-24 2xl:w-64 2xl:h-28 rounded-full overflow-hidden shadow-lg">
+                    <img src="./assets/pages/home/images/move-sea-image.webp" alt="Coast"
+                        class="w-full h-full object-cover" />
+                </span>
+                <span class="inline">that's waiting for you.</span>
+            </h2>
+            <p
+                class="mt-8 sm:mt-10 md:mt-12 lg:mt-14 xl:mt-16 text-gray-400 dark:text-gray-300 mx-auto text-sm sm:text-base md:text-lg lg:text-xl xl:text-2xl font-medium leading-relaxed px-4 sm:px-0">
+                Traveling changes you. You see new places, meet new people, and become a new version of yourself.
+            </p>
+        </div>
+    </section>
+
+    <!-- Section: Traveling makes you rich (redesigned) -->
+    <section class="bg-white dark:bg-[#050b16] px-4 sm:px-6 md:px-8 lg:px-12 py-16 sm:py-20 md:py-24 lg:py-28 xl:py-32">
+        <div
+            class="grid grid-cols-1 lg:grid-cols-2 gap-8 sm:gap-12 md:gap-16 lg:gap-20 xl:gap-24 items-center lg:items-start w-full max-w-7xl mx-auto">
+            <div class="w-full order-2 lg:order-1">
+                <img src="./assets/pages/home/images/numbers-image.webp" alt="Travel moment"
+                    class="w-full h-auto rounded-2xl sm:rounded-3xl lg:rounded-[32px] object-cover aspect-[4/3] sm:aspect-[5/4] md:aspect-[6/5] lg:aspect-[5/6] xl:aspect-[4/5] shadow-lg" />
+            </div>
+            <div class="flex flex-col w-full order-1 lg:order-2 text-center lg:text-left">
+                <h2
+                    class="rich-section-title font-regular leading-[1.1] sm:leading-[1.08] md:leading-[1.05] text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl tracking-tight text-black dark:text-white">
+                    Traveling makes you rich in
+                    stories, experiences, and memories</h2>
+                <p
+                    class="mt-4 sm:mt-6 md:mt-8 lg:mt-10 text-gray-400 dark:text-gray-300 text-base sm:text-lg md:text-xl lg:text-xl xl:text-2xl leading-relaxed max-w-xl mx-auto lg:mx-0 font-medium px-4 sm:px-0">
+                    Each step
+                    of the journey brings unique stories to tell, valuable lessons from various experiences.</p>
+                <div
+                    class="rich-section-stats mt-6 sm:mt-8 md:mt-10 lg:mt-12 xl:mt-14 divide-y divide-gray-200 dark:divide-gray-700">
+                    <div
+                        class="flex items-center justify-between py-4 sm:py-5 md:py-6 first:pt-0 px-2 sm:px-4 md:px-0 -mx-2 sm:-mx-4 md:mx-0">
+                        <p
+                            class="text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-regular leading-none text-black dark:text-white">
+                            95%</p>
+                        <span
+                            class="text-gray-600 dark:text-gray-300 text-left text-sm sm:text-base md:text-lg lg:text-xl xl:text-2xl font-medium leading-snug ml-4">Customer<br />Satisfaction</span>
+                    </div>
+                    <div
+                        class="flex items-center justify-between py-4 sm:py-5 md:py-6 px-2 sm:px-4 md:px-0 -mx-2 sm:-mx-4 md:mx-0 ">
+                        <p
+                            class="text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-regular leading-none text-black dark:text-white">
+                            80+</p>
+                        <span
+                            class="text-gray-600 dark:text-gray-300 text-left text-sm sm:text-base md:text-lg lg:text-xl xl:text-2xl font-medium leading-snug ml-4">Popular<br />Destinations</span>
+                    </div>
+                    <div
+                        class="flex items-center justify-between py-4 sm:py-5 md:py-6 last:pb-0 px-2 sm:px-4 md:px-0 -mx-2 sm:-mx-4 md:mx-0">
+                        <p
+                            class="text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-regular leading-none text-black dark:text-white">
+                            250+</p>
+                        <span
+                            class="text-gray-600 dark:text-gray-300 text-left text-sm sm:text-base md:text-lg lg:text-xl xl:text-2xl font-medium leading-snug ml-4">Experienced<br />Guide</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section: Experience our destination -->
+    <section class="bg-white dark:bg-[#050b16] px-4 sm:px-6 md:px-8 lg:px-12 py-16 sm:py-20 md:py-24 lg:py-28 xl:py-32">
+        <div class="mx-auto">
+            <h2
+                class="text-center font-regular leading-[1.1] sm:leading-[1.08] md:leading-[1.05] text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl tracking-tight text-black dark:text-white mb-8 sm:mb-10 md:mb-12 lg:mb-14 xl:mb-16">
+                Experience Our Destination
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-10 gap-4 sm:gap-5 md:gap-6">
+                <!-- Card 1 - 40% -->
+                <a href="/destination/mountain-bromo"
+                    class="group relative col-span-1 md:col-span-4 h-56 sm:h-60 md:h-64 lg:h-72 xl:h-80 overflow-hidden rounded-2xl sm:rounded-3xl lg:rounded-[22px] xl:rounded-[28px] shadow-lg transition-all duration-300 hover:shadow-xl block">
+                    <img src="./assets/pages/home/images/mountain-bromo.webp" alt="Mountain Bromo"
+                        class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500" />
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent"></div>
+                    <div
+                        class="absolute bottom-3 sm:bottom-4 md:bottom-5 lg:bottom-6 left-4 sm:left-5 md:left-6 right-4 sm:right-5 md:right-6 text-white">
+                        <h3 class="text-lg sm:text-xl md:text-2xl lg:text-3xl xl:text-4xl font-regular leading-tight">
+                            Mountain Bromo</h3>
+                        <p
+                            class="mt-1 sm:mt-1.5 md:mt-2 flex items-center gap-1 sm:gap-1.5 text-sm sm:text-base md:text-lg lg:text-xl text-white/90">
+                            <svg class="w-3 h-3 sm:w-3.5 sm:h-3.5 md:w-4 md:h-4" fill="currentColor" viewBox="0 0 20 20"
+                                aria-hidden="true">
+                                <path
+                                    d="M10 2a6 6 0 0 0-6 6c0 4.418 6 10 6 10s6-5.582 6-10a6 6 0 0 0-6-6Zm0 8.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5Z" />
+                            </svg>
+                            Indonesia
+                        </p>
+                    </div>
+                </a>
+                <!-- Card 2 - 60% -->
+                <a href="/destination/mountains-kauai"
+                    class="group relative col-span-1 md:col-span-6 h-56 sm:h-60 md:h-64 lg:h-72 xl:h-80 overflow-hidden rounded-2xl sm:rounded-3xl lg:rounded-[22px] xl:rounded-[28px] shadow-lg transition-all duration-300 hover:shadow-xl block">
+                    <img src="./assets/pages/home/images/mountains-kauai.webp" alt="Mountains Kauai"
+                        class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent"></div>
+                    <div
+                        class="absolute bottom-3 sm:bottom-4 md:bottom-5 lg:bottom-6 left-4 sm:left-5 md:left-6 right-4 sm:right-5 md:right-6 text-white">
+                        <h3 class="text-lg sm:text-xl md:text-2xl lg:text-3xl xl:text-4xl font-regular leading-tight">
+                            Mountains Kauai</h3>
+                        <p
+                            class="mt-1 sm:mt-1.5 md:mt-2 flex items-center gap-1 sm:gap-1.5 text-sm sm:text-base md:text-lg lg:text-xl text-white/90">
+                            <svg class="w-3 h-3 sm:w-3.5 sm:h-3.5 md:w-4 md:h-4" fill="currentColor" viewBox="0 0 20 20"
+                                aria-hidden="true">
+                                <path
+                                    d="M10 2a6 6 0 0 0-6 6c0 4.418 6 10 6 10s6-5.582 6-10a6 6 0 0 0-6-6Zm0 8.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5Z" />
+                            </svg>
+                            Hawaii
+                        </p>
+                    </div>
+                </a>
+                <!-- Card 3 (wide) - 100% -->
+                <a href="/destination/azores-archipelago"
+                    class="group relative col-span-1 md:col-span-10 h-64 sm:h-72 md:h-80 lg:h-96 xl:h-[450px] overflow-hidden rounded-2xl sm:rounded-3xl lg:rounded-[22px] xl:rounded-[28px] shadow-lg transition-all duration-300 hover:shadow-xl block">
+                    <img src="./assets/pages/home/images/azores-archipelago.webp" alt="Azores archipelago"
+                        class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent"></div>
+                    <div
+                        class="absolute bottom-4 sm:bottom-5 md:bottom-6 lg:bottom-7 xl:bottom-8 left-5 sm:left-6 md:left-7 lg:left-8 xl:left-10 right-5 sm:right-6 md:right-7 lg:right-8 xl:right-10 text-white">
+                        <h3 class="text-lg sm:text-xl md:text-2xl lg:text-3xl xl:text-4xl font-regular leading-tight">
+                            Azores archipelago</h3>
+                        <p
+                            class="mt-1 sm:mt-1.5 md:mt-2 flex items-center gap-1 sm:gap-1.5 text-sm sm:text-base md:text-lg lg:text-xl text-white/90">
+                            <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 md:w-5 md:h-5 lg:w-6 lg:h-6" fill="currentColor"
+                                viewBox="0 0 20 20" aria-hidden="true">
+                                <path
+                                    d="M10 2a6 6 0 0 0-6 6c0 4.418 6 10 6 10s6-5.582 6-10a6 6 0 0 0-6-6Zm0 8.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5Z" />
+                            </svg>
+                            Portugal
+                        </p>
+                    </div>
+                </a>
+                <!-- Card 4 - 60% -->
+                <a href="/destination/mountain-fuji"
+                    class="group relative col-span-1 md:col-span-6 h-56 sm:h-60 md:h-64 lg:h-72 xl:h-80 overflow-hidden rounded-2xl sm:rounded-3xl lg:rounded-[22px] xl:rounded-[28px] shadow-lg transition-all duration-300 hover:shadow-xl block">
+                    <img src="./assets/pages/home/images/mountain-fuji.webp" alt="Mountain Fuji"
+                        class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent"></div>
+                    <div
+                        class="absolute bottom-3 sm:bottom-4 md:bottom-5 lg:bottom-6 left-4 sm:left-5 md:left-6 right-4 sm:right-5 md:right-6 text-white">
+                        <h3 class="text-lg sm:text-xl md:text-2xl lg:text-3xl xl:text-4xl font-regular leading-tight">
+                            Mountain Fuji</h3>
+                        <p
+                            class="mt-1 sm:mt-1.5 md:mt-2 flex items-center gap-1 sm:gap-1.5 text-sm sm:text-base md:text-lg lg:text-xl text-white/90">
+                            <svg class="w-3 h-3 sm:w-3.5 sm:h-3.5 md:w-4 md:h-4" fill="currentColor" viewBox="0 0 20 20"
+                                aria-hidden="true">
+                                <path
+                                    d="M10 2a6 6 0 0 0-6 6c0 4.418 6 10 6 10s6-5.582 6-10a6 6 0 0 0-6-6Zm0 8.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5Z" />
+                            </svg>
+                            Japan
+                        </p>
+                    </div>
+                </a>
+                <!-- Card 5 - 40% -->
+                <a href="/destination/raja-ampat"
+                    class="group relative col-span-1 md:col-span-4 h-56 sm:h-60 md:h-64 lg:h-72 xl:h-80 overflow-hidden rounded-2xl sm:rounded-3xl lg:rounded-[22px] xl:rounded-[28px] shadow-lg transition-all duration-300 hover:shadow-xl block">
+                    <img src="./assets/pages/home/images/raja-ampat.webp" alt="Raja Ampat"
+                        class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent"></div>
+                    <div
+                        class="absolute bottom-3 sm:bottom-4 md:bottom-5 lg:bottom-6 left-4 sm:left-5 md:left-6 right-4 sm:right-5 md:right-6 text-white">
+                        <h3 class="text-lg sm:text-xl md:text-2xl lg:text-3xl xl:text-4xl font-regular leading-tight">
+                            Raja Ampat</h3>
+                        <p
+                            class="mt-1 sm:mt-1.5 md:mt-2 flex items-center gap-1 sm:gap-1.5 text-sm sm:text-base md:text-lg lg:text-xl text-white/90">
+                            <svg class="w-3 h-3 sm:w-3.5 sm:h-3.5 md:w-4 md:h-4" fill="currentColor" viewBox="0 0 20 20"
+                                aria-hidden="true">
+                                <path
+                                    d="M10 2a6 6 0 0 0-6 6c0 4.418 6 10 6 10s6-5.582 6-10a6 6 0 0 0-6-6Zm0 8.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5Z" />
+                            </svg>
+                            Indonesia
+                        </p>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section: Good travel experience (masked columns) -->
+
+    <section class="bg-white dark:bg-[#050b16] px-6 md:px-12 py-28">
+        <div class="max-w-7xl mx-auto">
+            <div class="mb-20 text-center">
+                <h2
+                    class="text-center font-regular leading-[1.1] sm:leading-[1.08] md:leading-[1.05] text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl tracking-tight text-black dark:text-white mb-2 sm:mb-4 md:mb-6 lg:mb-8 xl:mb-10">
+                    Get a good travel experience
+                </h2>
+                <p
+                    class="mt-2 sm:mt-4 md:mt-6 lg:mt-8 xl:mt-10 text-gray-400 dark:text-gray-300 mx-auto text-sm sm:text-base md:text-lg lg:text-xl xl:text-2xl font-medium leading-relaxed px-4 sm:px-0">
+                    A
+                    good travel experience is not just about the places visited,<br class="hidden md:block" /> but also
+                    the stories and lessons brought back home.</p>
+            </div>
+
+            <div class="grid grid-cols-1 2xl:grid-cols-2 gap-10">
+                <!-- Column Left -->
+                <a href="/services/tourguide" id="exp-left"
+                    class="relative h-[430px] overflow-hidden rounded-2xl sm:rounded-3xl md:rounded-[46px] block group">
+                    <!-- SVG Masked Background -->
+                    <div class="absolute inset-0">
+                        <svg class="absolute inset-0 h-full w-full" preserveAspectRatio="xMidYMid slice"
+                            aria-hidden="true">
+                            <defs>
+                                <mask id="expMaskLeft" maskUnits="userSpaceOnUse">
+                                    <rect width="100%" height="100%" fill="black"></rect>
+                                    <path id="expMaskLeftPath" fill="white"></path>
+                                </mask>
+                            </defs>
+                            <image href="./assets/pages/home/images/couple.webp" width="100%" height="100%"
+                                preserveAspectRatio="xMidYMid slice" mask="url(#expMaskLeft)" />
+                        </svg>
+                        <div class="pointer-events-none absolute inset-0"
+                            style="mask:url(#expMaskLeft);-webkit-mask:url(#expMaskLeft);"></div>
+                    </div>
+                    <!-- Mobile fallback image -->
+                    <img class="hidden absolute inset-0 h-full w-full object-cover"
+                        src="./assets/pages/home/images/couple.webp" alt="Couple exploring" />
+
+                    <!-- Overlay Card -->
+                    <div
+                        class="absolute top-1/2 -translate-y-1/2 right-6 max-sm:mx-auto max-sm:left-0 max-sm:right-0 xl:right-8 min-w-[250px] w-[45%] max-w-[440px] rounded-[46px] bg-white dark:bg-gray-900/90 shadow-xl px-4 md:px-6 lg:px-8 py-4 lg:py-6 text-center">
+                        <h3 class="text-[28px] leading-tight font-medium text-black dark:text-white">
+                            Tourguide<br />Professional</h3>
+                        <p class="mt-5 text-gray-400 dark:text-gray-300 text-lg leading-relaxed font-medium">With
+                            in-depth knowledge of
+                            the destination, culture, history and local attractions</p>
+                        <span
+                            class="mt-6 inline-flex items-center gap-2 text-lg font-regular text-black dark:text-white">Learn
+                            More <span class="text-xl leading-none">→</span></span>
+                    </div>
+                </a>
+
+                <!-- Column Right -->
+                <a href="/services/travel-group" id="exp-right"
+                    class="relative h-[430px] overflow-hidden rounded-2xl sm:rounded-3xl md:rounded-[46px] block group">
+                    <!-- SVG Masked Background -->
+                    <div class="absolute inset-0">
+                        <svg class="absolute inset-0 h-full w-full" preserveAspectRatio="xMidYMid slice"
+                            aria-hidden="true">
+                            <defs>
+                                <mask id="expMaskRight" maskUnits="userSpaceOnUse">
+                                    <rect width="100%" height="100%" fill="black"></rect>
+                                    <path id="expMaskRightPath" fill="white"></path>
+                                </mask>
+                            </defs>
+                            <image href="./assets/pages/home/images/group.webp" width="100%" height="100%"
+                                preserveAspectRatio="xMidYMid slice" mask="url(#expMaskRight)" />
+                        </svg>
+                        <div class="pointer-events-none absolute inset-0"
+                            style="mask:url(#expMaskRight);-webkit-mask:url(#expMaskRight);"></div>
+                    </div>
+                    <!-- Mobile fallback image -->
+                    <img class="hidden absolute inset-0 h-full w-full object-cover object-top"
+                        src="./assets/pages/home/images/group.webp" alt="Group in park" />
+
+                    <!-- Overlay Card -->
+                    <div
+                        class="absolute top-1/2 -translate-y-1/2 max-sm:mx-auto max-sm:left-0 max-sm:right-0 left-6 xl:left-8 2xl:left-auto 2xl:right-8 min-w-[250px] w-[45%] max-w-[440px] rounded-[46px] bg-white dark:bg-gray-900/90 shadow-xl px-4 md:px-6 lg:px-8 py-4 lg:py-6 text-center">
+                        <h3 class="text-[28px] leading-tight font-medium text-black dark:text-white">Solid
+                            Travel<br />Group</h3>
+                        <p class="mt-5 text-gray-400 dark:text-gray-300 text-lg leading-relaxed font-medium">Create an
+                            atmosphere of
+                            togetherness, mutual support, and sharing of exciting moments</p>
+                        <span
+                            class="mt-6 inline-flex items-center gap-2 text-lg font-regular text-black dark:text-white">Learn
+                            More <span class="text-xl leading-none">→</span></span>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer
+        class="bg-[#171717] dark:bg-black text-white pt-16 sm:pt-20 lg:pt-24 pb-10 sm:pb-12 lg:pb-14 px-4 sm:px-6 md:px-8 lg:px-12">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-10 lg:gap-14">
+                <div class="col-span-2 lg:col-span-2">
+                    <img src="./assets/common/logos/logo-light.svg" alt="Logo" class="w-32 sm:w-36 lg:w-44" />
+                    <p class="mt-6 text-gray-400 dark:text-gray-300 leading-relaxed text-sm font-medium max-w-sm">Solid
+                        Travel Group is a
+                        travel community of individuals with a passion for exploration and cooperation.</p>
+                </div>
+                <div>
+                    <h4 class="uppercase tracking-wide text-xs font-semibold text-gray-500 dark:text-gray-400 mb-4">Tour
+                    </h4>
+                    <ul class="space-y-2 text-sm font-medium text-gray-300 dark:text-gray-400">
+                        <li><a href="#" class="hover:text-gray-100 dark:hover:text-white transition-colors">Australia
+                                Special</a></li>
+                        <li><a href="#" class="hover:text-gray-100 dark:hover:text-white transition-colors">Africa</a>
+                        </li>
+                        <li><a href="#" class="hover:text-gray-100 dark:hover:text-white transition-colors">America</a>
+                        </li>
+                        <li><a href="#" class="hover:text-gray-100 dark:hover:text-white transition-colors">Asia</a>
+                        </li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="uppercase tracking-wide text-xs font-semibold text-gray-500 dark:text-gray-400 mb-4">
+                        Company</h4>
+                    <ul class="space-y-2 text-sm font-medium text-gray-300 dark:text-gray-400">
+                        <li><a href="#" class="hover:text-gray-100 dark:hover:text-white transition-colors">About</a>
+                        </li>
+                        <li><a href="#" class="hover:text-gray-100 dark:hover:text-white transition-colors">Press</a>
+                        </li>
+                        <li><a href="#" class="hover:text-gray-100 dark:hover:text-white transition-colors">Careers</a>
+                        </li>
+                        <li><a href="#" class="hover:text-gray-100 dark:hover:text-white transition-colors">Contact</a>
+                        </li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="uppercase tracking-wide text-xs font-semibold text-gray-500 dark:text-gray-400 mb-4">
+                        Products</h4>
+                    <ul class="space-y-2 text-sm font-medium text-gray-300 dark:text-gray-400">
+                        <li><a href="#" class="hover:text-gray-100 dark:hover:text-white transition-colors">Package</a>
+                        </li>
+                        <li><a href="#" class="hover:text-gray-100 dark:hover:text-white transition-colors">Cruise</a>
+                        </li>
+                        <li><a href="#" class="hover:text-gray-100 dark:hover:text-white transition-colors">Car Hire</a>
+                        </li>
+                        <li><a href="#" class="hover:text-gray-100 dark:hover:text-white transition-colors">Passport</a>
+                        </li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="uppercase tracking-wide text-xs font-semibold text-gray-500 dark:text-gray-400 mb-4">
+                        Connect</h4>
+                    <ul class="space-y-2 text-sm font-medium text-gray-300 dark:text-gray-400">
+                        <li><a href="#"
+                                class="hover:text-gray-100 dark:hover:text-white transition-colors">Instagram</a></li>
+                        <li><a href="#" class="hover:text-gray-100 dark:hover:text-white transition-colors">LinkedIn</a>
+                        </li>
+                        <li><a href="#" class="hover:text-gray-100 dark:hover:text-white transition-colors">Twitter</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="mt-12 sm:mt-14 lg:mt-16 h-px w-full bg-white/10 dark:bg-white/5"></div>
+            <div class="mt-6 sm:mt-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 sm:gap-6">
+                <p class="text-xs sm:text-sm text-gray-400 dark:text-gray-500">©2025 tripsquick. All rights reserved.
+                </p>
+                <div class="flex items-center gap-6 sm:gap-8 lg:gap-10">
+                    <a href="#"
+                        class="text-sm text-white dark:text-gray-300 hover:text-white/80 dark:hover:text-white transition-colors">Terms</a>
+                    <a href="#"
+                        class="text-sm text-white dark:text-gray-300 hover:text-white/80 dark:hover:text-white transition-colors">Privacy</a>
+                </div>
+            </div>
+            <script type="module" src="./script-home.js"></script>
+</body>
+
+</html>
