@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Widget -- 2</title>
+    <link href="./styles.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
+        rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script defer type="module" src="./script-widget.js"></script>
+</head>
+
+<body>
+    <!-- 2.png Section -->
+    <section id="widget-hero-v2" class="bg-gray-50 dark:bg-[#05070d] px-0 lg:px-6">
+        <div class="w-full">
+            <div
+                class="relative overflow-hidden rounded-[56px] bg-gray-900 min-h-[520px] sm:min-h-[560px] lg:min-h-[620px]">
+                <img src="./assets/pages/home/images/hero-bg.webp" alt="Hero background"
+                    class="absolute inset-0 h-full w-full object-cover" />
+                <div class="absolute inset-0 bg-gradient-to-r from-black/70 via-black/35 to-black/0"></div>
+
+                <div class="h-screen relative px-4 sm:px-8 md:px-10 xl:px-16 py-12 sm:py-14 lg:py-16">
+                    <div class="max-w-[920px] pt-16">
+                        <span
+                            class="inline-flex items-center rounded-full border border-white/25 bg-white/10 px-4 py-2 text-sm font-regular tracking-wide text-white/90 backdrop-blur-sm">
+                            PREMIUM TRAVEL MANAGEMENT
+                        </span>
+
+                        <h2
+                            class="mt-10 text-white font-medium tracking-tight text-5xl sm:text-6xl lg:text-7xl xl:text-8xl">
+                            Adventures Begin
+                            <span class="block">With Smarter Planning</span>
+                        </h2>
+
+                        <p class="mt-10 max-w-[720px] text-lg sm:text-2xl text-white/85 leading-relaxed">
+                            From business retreats to family getaways, Travara handles every detail — flights, stays,
+                            schedules, and support — so you travel without stress.
+                        </p>
+
+                        <a href="#"
+                            class="mt-12 inline-flex items-center gap-3 rounded-full bg-white px-6 py-3 text-sm sm:text-base font-medium text-gray-900 shadow-sm transition-colors hover:bg-white/90">
+                            Plan Your Trip
+                            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M5 12h14" />
+                                <path d="M12 5l7 7-7 7" />
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Bottom-right card -->
+                <div
+                    class="absolute bottom-0 right-0 h-[200px] w-[340px] sm:h-[240px] sm:w-[420px] lg:h-[280px] lg:w-[520px]">
+                    <svg class="absolute inset-0 h-full w-full text-gray-50 dark:text-[#05070d]" viewBox="0 0 520 280"
+                        preserveAspectRatio="none" aria-hidden="true">
+                        <defs>
+                            <mask id="widgetHeroCutoutMask" maskUnits="userSpaceOnUse">
+                                <rect width="520" height="280" fill="black" />
+                                <rect x="0" y="0" width="520" height="280" rx="56" fill="white" />
+                                <circle cx="0" cy="0" r="112" fill="black" />
+                                <circle cx="160" cy="0" r="92" fill="black" />
+                            </mask>
+                        </defs>
+                        <rect width="520" height="280" fill="currentColor" mask="url(#widgetHeroCutoutMask)" />
+                    </svg>
+                    <div class="relative h-full w-full p-6 sm:p-8">
+                        <a href="#"
+                            class="inline-flex items-center gap-2 text-lg sm:text-xl font-semibold text-gray-900 dark:text-gray-100 underline underline-offset-4">
+                            Discover More
+                            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M5 12h14" />
+                                <path d="M12 5l7 7-7 7" />
+                            </svg>
+                        </a>
+
+                        <div class="mt-6 flex items-center gap-4">
+                            <div class="flex -space-x-3">
+                                <img src="./assets/pages/home/images/mountain-fuji.webp" alt=""
+                                    class="h-11 w-11 rounded-full object-cover ring-2 ring-gray-50 dark:ring-[#05070d]" />
+                                <img src="./assets/pages/home/images/raja-ampat.webp" alt=""
+                                    class="h-11 w-11 rounded-full object-cover ring-2 ring-gray-50 dark:ring-[#05070d]" />
+                                <img src="./assets/pages/home/images/mountain-bromo.webp" alt=""
+                                    class="h-11 w-11 rounded-full object-cover ring-2 ring-gray-50 dark:ring-[#05070d]" />
+                            </div>
+
+                            <div class="min-w-0">
+                                <p class="text-base sm:text-lg font-semibold text-gray-900 dark:text-gray-100">Top
+                                    Destinations</p>
+                                <p class="mt-1 text-sm sm:text-base text-gray-600 dark:text-gray-400">
+                                    Explore the world — one unforgettable journey at a time.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</body>
+
+</html>

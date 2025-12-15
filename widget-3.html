@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Widget -- 3</title>
+    <link href="./styles.css" rel="stylesheet" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
+        rel="stylesheet" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script defer type="module" src="./script-widget.js"></script>
+</head>
+
+<body>
+    <!-- 3.png Section -->
+    <section class="relative px-4 sm:px-6 lg:px-6">
+        <div class="w-full">
+            <div class="relative overflow-hidden rounded-3xl p-4 sm:rounded-[56px] sm:p-8 lg:p-12" data-bg-container>
+                <img src="./assets/pages/product/images/footer-bg.webp" alt="Hero background" data-bg-image
+                    class="absolute inset-0 h-full w-full object-cover" />
+
+                <div
+                    class="relative grid gap-8 rounded-3xl bg-white/60 p-6 backdrop-blur-lg dark:bg-white/10 sm:rounded-[56px] sm:p-8 lg:grid-cols-2 lg:gap-14">
+                    <!-- Mobile image -->
+                    <div
+                        class="overflow-hidden rounded-3xl bg-white/40 ring-1 ring-black/10 dark:bg-white/5 dark:ring-white/15 lg:hidden">
+                        <img src="./assets/pages/product/images/footer-bg.webp" alt="Travel preview"
+                            class="aspect-[4/3] w-full object-cover sm:aspect-[16/10]" loading="lazy" />
+                    </div>
+
+                    <!-- Desktop masked window -->
+                    <div class="hidden lg:block">
+                        <div class="relative h-full w-full overflow-hidden rounded-[56px] ring-1 ring-black/10 dark:ring-white/15"
+                            data-bg-window>
+                            <img alt="" aria-hidden="true" data-bg-clone
+                                class="pointer-events-none absolute left-0 top-0 block max-w-none select-none" />
+                        </div>
+                    </div>
+
+                    <div class="lg:my-4 max-w-[560px] lg:max-w-none">
+                        <h2
+                            class="text-3xl font-semibold leading-tight tracking-tight text-gray-900 dark:text-gray-100 sm:text-5xl lg:text-6xl">
+                            You’ll never travel
+                            <span class="block">without our trip</span>
+                            <span class="block">planner again</span>
+                        </h2>
+
+                        <p
+                            class="mt-6 max-w-[520px] text-base leading-relaxed text-gray-800 dark:text-gray-200 sm:mt-10 sm:text-lg">
+                            Effortlessly design and manage travel itineraries to make every journey
+                            unforgettable.
+                        </p>
+
+                        <div class="mt-10 flex flex-col items-start gap-4 sm:mt-16 sm:flex-row sm:items-center">
+                            <a href="#"
+                                class="inline-flex h-12 items-center justify-center rounded-full bg-[#1C2E3A] px-6 text-sm font-medium text-white shadow-sm transition-opacity hover:opacity-90 sm:text-base">
+                                Start Planning
+                            </a>
+
+                            <a href="#"
+                                class="inline-flex h-12 items-center justify-center gap-3 rounded-full border border-black/10 bg-white/65 px-6 text-sm font-medium text-gray-900 transition-colors hover:bg-white/75 dark:border-white/15 dark:bg-white/10 dark:text-gray-100 dark:hover:bg-white/15 sm:text-base">
+                                <span
+                                    class="flex h-8 w-8 items-center justify-center rounded-full border border-black/10 bg-white/80 dark:border-white/15 dark:bg-white/10">
+                                    <svg class="h-4 w-4 text-gray-900 dark:text-gray-100" viewBox="0 0 24 24"
+                                        fill="currentColor" aria-hidden="true">
+                                        <path d="M8 5v14l11-7z" />
+                                    </svg>
+                                </span>
+                                Watch Our Story
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</body>
+
+</html>

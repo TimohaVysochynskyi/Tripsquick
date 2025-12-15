@@ -1,0 +1,890 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Widget -- 1</title>
+    <link href="./styles.css" rel="stylesheet" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
+        rel="stylesheet" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script defer type="module" src="./script-widget.js"></script>
+</head>
+
+<body>
+    <!-- 1.png Sections -->
+
+    <!-- Trending Destinations -->
+    <section id="widget-trending" class="relative bg-white py-12 dark:bg-[#05070d] sm:py-14 lg:py-16">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-6 2xl:px-0">
+            <h2 class="text-3xl font-semibold text-gray-900 dark:text-gray-100 sm:text-4xl lg:text-5xl">
+                Trending Destinations
+            </h2>
+
+            <!-- Category chips + slider controls -->
+            <div class="mt-8 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
+                <div data-chips class="flex flex-wrap gap-3">
+                    <button data-chip type="button"
+                        class="inline-flex items-center gap-2 rounded-full border border-gray-900 bg-gray-900 px-5 py-2.5 text-sm font-medium text-white transition-colors dark:border-white dark:bg-white dark:text-gray-900 sm:text-base">
+                        <svg class="h-5 w-5 sm:h-6 sm:w-6" viewBox="0 0 24 24" fill="currentColor">
+                            <path
+                                d="M12.988 21h-1.976v-4H4.885l4-6H6.923L12 3.73L17.077 11h-1.962l4 6h-6.127v4ZM6.75 16h4h-1.9h6.3h-1.9h4h-10.5Zm0 0h10.5l-4-6h1.9L12 5.5L8.85 10h1.9l-4 6Z" />
+                        </svg>
+                        National Parks
+                    </button>
+
+                    <button data-chip type="button"
+                        class="inline-flex items-center gap-2 rounded-full border border-gray-300 bg-white px-5 py-2.5 text-sm font-medium text-gray-900 transition-colors hover:bg-gray-100 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-100 dark:hover:bg-gray-700 sm:text-base">
+                        <svg class="h-5 w-5 sm:h-6 sm:w-6" viewBox="0 0 24 24" fill="currentColor">
+                            <path
+                                d="M3 18v-5q0-.444.256-.946T4 11.3V9q0-.846.577-1.423Q5.154 7 6 7h4.5q.517 0 .883.213q.365.212.617.587q.252-.375.617-.587Q12.983 7 13.5 7H18q.846 0 1.423.577Q20 8.154 20 9v2.3q.488.252.744.754T21 13v5h-1v-2H4v2H3Zm9.5-7H19V9q0-.425-.288-.713T18 8h-4.5q-.425 0-.713.288T12.5 9v2ZM5 11h6.5V9q0-.425-.288-.713T10.5 8H6q-.425 0-.713.288T5 9v2Zm-1 4h16v-2q0-.425-.288-.713T19 12H5q-.425 0-.713.288T4 13v2Zm16 0H4h16Z" />
+                        </svg>
+                        Rooms
+                    </button>
+
+                    <button data-chip type="button"
+                        class="inline-flex items-center gap-2 rounded-full border border-gray-300 bg-white px-5 py-2.5 text-sm font-medium text-gray-900 transition-colors hover:bg-gray-100 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-100 dark:hover:bg-gray-700 sm:text-base">
+                        <svg class="h-5 w-5 sm:h-6 sm:w-6" viewBox="0 0 24 24" fill="currentColor">
+                            <path
+                                d="m19.35 20.077l-6.042-6.004l.707-.708l6.043 6.043l-.708.669ZM5.97 18.838q-1.02-1.25-1.514-2.72q-.494-1.472-.494-2.999q0-1.777.657-3.444q.658-1.667 2.004-2.994Q7.97 5.335 9.64 4.674q1.67-.66 3.41-.66q1.545 0 3.004.497t2.728 1.516L5.969 18.838Zm.122-1.55l1.812-1.811q-.4-.564-.791-1.19t-.692-1.331q-.3-.704-.477-1.494t-.198-1.643q-.91 1.821-.768 3.787q.141 1.965 1.114 3.682Zm2.57-2.519l6.05-6.1q-1.075-.825-2.192-1.299q-1.116-.474-2.114-.632q-.998-.16-1.809.004q-.81.164-1.255.608q-.444.45-.607 1.26q-.164.811-.015 1.812q.15 1.001.623 2.124q.474 1.123 1.319 2.223Zm6.796-6.807L17.28 6.15q-1.748-1.03-3.723-1.146q-1.975-.116-3.796.761q.876.002 1.667.198q.79.197 1.494.494t1.338.688q.633.392 1.197.817Z" />
+                        </svg>
+                        Beaches
+                    </button>
+
+                    <button data-chip type="button"
+                        class="inline-flex items-center gap-2 rounded-full border border-gray-300 bg-white px-5 py-2.5 text-sm font-medium text-gray-900 transition-colors hover:bg-gray-100 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-100 dark:hover:bg-gray-700 sm:text-base">
+                        <svg class="h-5 w-5 sm:h-6 sm:w-6" viewBox="0 0 256 256" fill="currentColor">
+                            <path
+                                d="M237.79 53.23a66.86 66.86 0 0 0-97.74 0a72.21 72.21 0 0 0-12.05 17a72.21 72.21 0 0 0-12-17a66.86 66.86 0 0 0-97.74 0a8 8 0 0 0 2.6 12.85L77 90.55a71.42 71.42 0 0 0-43.36 33.21a70.64 70.64 0 0 0-7.2 54.32A8 8 0 0 0 39 182.36l81-61.68V224a8 8 0 0 0 16 0V120.68l81 61.68a8 8 0 0 0 12.57-4.28a70.64 70.64 0 0 0-7.2-54.32A71.42 71.42 0 0 0 179 90.55l56.22-24.47a8 8 0 0 0 2.6-12.85ZM67.08 48a51.13 51.13 0 0 1 37.28 16.26a56.53 56.53 0 0 1 14.26 26.93L39 56.53A50.5 50.5 0 0 1 67.08 48ZM40 161.5a54.82 54.82 0 0 1 7.47-29.7a55.55 55.55 0 0 1 34-25.89A56.52 56.52 0 0 1 96.1 104a55.82 55.82 0 0 1 16.23 2.41Zm168.5-29.7a54.82 54.82 0 0 1 7.5 29.7l-72.3-55.1a56.3 56.3 0 0 1 64.83 25.4Zm-71.12-40.61a56.53 56.53 0 0 1 14.26-26.93A51.13 51.13 0 0 1 188.92 48A50.5 50.5 0 0 1 217 56.53Z" />
+                        </svg>
+                        Tropical
+                    </button>
+                </div>
+
+                <!-- Navigation Buttons -->
+                <div class="flex items-center gap-2 self-end sm:self-auto">
+                    <button type="button" data-carousel-prev
+                        class="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-gray-300 bg-white transition-colors hover:bg-gray-100 dark:border-gray-700 dark:bg-gray-800 dark:hover:bg-gray-700"
+                        aria-label="Previous">
+                        <svg class="h-5 w-5 text-gray-900 dark:text-gray-100" fill="none" stroke="currentColor"
+                            viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+                        </svg>
+                    </button>
+                    <button type="button" data-carousel-next
+                        class="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-gray-300 bg-white transition-colors hover:bg-gray-100 dark:border-gray-700 dark:bg-gray-800 dark:hover:bg-gray-700"
+                        aria-label="Next">
+                        <svg class="h-5 w-5 text-gray-900 dark:text-gray-100" fill="none" stroke="currentColor"
+                            viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Full-width carousel -->
+        <div data-bleed-carousel data-carousel-max-width="1280"
+            class="scrollbar-hide mt-7 flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-smooth pb-4 sm:gap-4 md:gap-5 lg:gap-6 lg:overflow-x-hidden">
+            <div data-carousel-spacer="left" class="flex-shrink-0 snap-start" style="width: 1rem"></div>
+
+            <article data-carousel-card
+                class="group relative flex-shrink-0 snap-start overflow-hidden rounded-2xl bg-gray-900 shadow-xl sm:rounded-3xl">
+                <img src="./assets/pages/home/images/raja-ampat.webp" alt="Bali, Indonesia"
+                    class="h-[420px] w-[280px] object-cover sm:h-[520px] sm:w-[340px] lg:h-[620px] lg:w-[400px]" />
+                <div
+                    class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/50 to-transparent p-4 sm:p-5 lg:p-6">
+                    <h3 class="text-lg font-semibold text-white sm:text-xl lg:text-2xl">Bali, Indonesia</h3>
+                    <p class="mt-1 text-sm text-white/85 sm:text-base">
+                        From <span class="font-semibold text-white">$26</span>/night
+                    </p>
+                    <p class="mt-1 text-xs text-white/70 sm:text-sm">Beaches, nature, and calm vibes.</p>
+                </div>
+            </article>
+
+            <article data-carousel-card
+                class="group relative flex-shrink-0 snap-start overflow-hidden rounded-2xl bg-gray-900 shadow-xl sm:rounded-3xl">
+                <img src="./assets/pages/home/images/mountains-kauai.webp" alt="Kyoto, Japan"
+                    class="h-[420px] w-[280px] object-cover sm:h-[520px] sm:w-[340px] lg:h-[620px] lg:w-[400px]" />
+                <div
+                    class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/50 to-transparent p-4 sm:p-5 lg:p-6">
+                    <h3 class="text-lg font-semibold text-white sm:text-xl lg:text-2xl">Kyoto, Japan</h3>
+                    <p class="mt-1 text-sm text-white/85 sm:text-base">
+                        From <span class="font-semibold text-white">$190</span>/night
+                    </p>
+                    <p class="mt-1 text-xs text-white/70 sm:text-sm">Cherry blossoms and temples.</p>
+                </div>
+            </article>
+            <article data-carousel-card
+                class="group relative flex-shrink-0 snap-start overflow-hidden rounded-2xl bg-gray-900 shadow-xl sm:rounded-3xl">
+                <img src="./assets/pages/home/images/mountain-fuji.webp" alt="Paris, France"
+                    class="h-[420px] w-[280px] object-cover sm:h-[520px] sm:w-[340px] lg:h-[620px] lg:w-[400px]" />
+                <div
+                    class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/50 to-transparent p-4 sm:p-5 lg:p-6">
+                    <h3 class="text-lg font-semibold text-white sm:text-xl lg:text-2xl">Paris, France</h3>
+                    <p class="mt-1 text-sm text-white/85 sm:text-base">
+                        From <span class="font-semibold text-white">$128</span>/night
+                    </p>
+                    <p class="mt-1 text-xs text-white/70 sm:text-sm">Romantic escapes, art, and cafés.</p>
+                </div>
+            </article>
+
+            <article data-carousel-card
+                class="group relative flex-shrink-0 snap-start overflow-hidden rounded-2xl bg-gray-900 shadow-xl sm:rounded-3xl">
+                <img src="./assets/pages/home/images/azores-archipelago.webp" alt="Santorini, Greece"
+                    class="h-[420px] w-[280px] object-cover sm:h-[520px] sm:w-[340px] lg:h-[620px] lg:w-[400px]" />
+                <div
+                    class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/50 to-transparent p-4 sm:p-5 lg:p-6">
+                    <h3 class="text-lg font-semibold text-white sm:text-xl lg:text-2xl">
+                        Santorini, Greece
+                    </h3>
+                    <p class="mt-1 text-sm text-white/85 sm:text-base">
+                        From <span class="font-semibold text-white">$225</span>/night
+                    </p>
+                    <p class="mt-1 text-xs text-white/70 sm:text-sm">Sunsets, sea views, and serenity.</p>
+                </div>
+            </article>
+
+            <article data-carousel-card
+                class="group relative flex-shrink-0 snap-start overflow-hidden rounded-2xl bg-gray-900 shadow-xl sm:rounded-3xl">
+                <img src="./assets/pages/home/images/raja-ampat.webp" alt="Bali, Indonesia"
+                    class="h-[420px] w-[280px] object-cover sm:h-[520px] sm:w-[340px] lg:h-[620px] lg:w-[400px]" />
+                <div
+                    class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/50 to-transparent p-4 sm:p-5 lg:p-6">
+                    <h3 class="text-lg font-semibold text-white sm:text-xl lg:text-2xl">Bali, Indonesia</h3>
+                    <p class="mt-1 text-sm text-white/85 sm:text-base">
+                        From <span class="font-semibold text-white">$26</span>/night
+                    </p>
+                    <p class="mt-1 text-xs text-white/70 sm:text-sm">Beaches, nature, and calm vibes.</p>
+                </div>
+            </article>
+
+            <article data-carousel-card
+                class="group relative flex-shrink-0 snap-start overflow-hidden rounded-2xl bg-gray-900 shadow-xl sm:rounded-3xl">
+                <img src="./assets/pages/home/images/mountains-kauai.webp" alt="Kyoto, Japan"
+                    class="h-[420px] w-[280px] object-cover sm:h-[520px] sm:w-[340px] lg:h-[620px] lg:w-[400px]" />
+                <div
+                    class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/50 to-transparent p-4 sm:p-5 lg:p-6">
+                    <h3 class="text-lg font-semibold text-white sm:text-xl lg:text-2xl">Kyoto, Japan</h3>
+                    <p class="mt-1 text-sm text-white/85 sm:text-base">
+                        From <span class="font-semibold text-white">$190</span>/night
+                    </p>
+                    <p class="mt-1 text-xs text-white/70 sm:text-sm">Cherry blossoms and temples.</p>
+                </div>
+            </article>
+
+            <div data-carousel-spacer="right" class="flex-shrink-0" style="width: 1rem"></div>
+        </div>
+    </section>
+
+    <!-- Deals for the Weekend -->
+    <section id="widget-deals" class="bg-gray-50  py-12 dark:bg-[#05070d] sm:py-14 lg:py-16">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-6 2xl:px-0">
+            <div class="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
+                <h2 class="text-3xl font-semibold text-gray-900 dark:text-gray-100 sm:text-4xl lg:text-5xl">
+                    Deals for the Weekend
+                </h2>
+
+                <div class="flex items-center gap-2 self-end sm:self-auto">
+                    <button type="button" data-carousel-prev
+                        class="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-gray-300 bg-white transition-colors hover:bg-gray-100 dark:border-gray-700 dark:bg-gray-800 dark:hover:bg-gray-700"
+                        aria-label="Previous">
+                        <svg class="h-5 w-5 text-gray-900 dark:text-gray-100" fill="none" stroke="currentColor"
+                            viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+                        </svg>
+                    </button>
+                    <button type="button" data-carousel-next
+                        class="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-gray-300 bg-white transition-colors hover:bg-gray-100 dark:border-gray-700 dark:bg-gray-800 dark:hover:bg-gray-700"
+                        aria-label="Next">
+                        <svg class="h-5 w-5 text-gray-900 dark:text-gray-100" fill="none" stroke="currentColor"
+                            viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div data-bleed-carousel data-carousel-max-width="1280"
+            class="scrollbar-hide mt-8 flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-smooth pb-4 sm:gap-4 md:gap-5 lg:gap-6 lg:overflow-x-hidden">
+            <div data-carousel-spacer="left" class="flex-shrink-0 snap-start" style="width: 1rem"></div>
+
+            <a href="#" data-carousel-card
+                class="group relative w-[300px] flex-shrink-0 snap-start overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-lg dark:border-gray-700 dark:bg-gray-800 dark:shadow-gray-900/50 sm:w-[340px] lg:w-[380px]">
+                <div class="relative">
+                    <img src="./assets/pages/home/images/mountain-bromo.webp" alt="Marbella Resort"
+                        class="h-[190px] w-full object-cover sm:h-[210px] lg:h-[230px]" />
+
+                    <div
+                        class="absolute bottom-3 left-3 inline-flex items-center gap-1 rounded-full bg-white/90 px-2 py-1 text-xs font-medium text-gray-900 shadow dark:bg-gray-900/70 dark:text-gray-100 dark:shadow-none">
+                        <span class="font-semibold">4.6</span>
+                        <span class="text-gray-600 dark:text-gray-200">Very Good</span>
+                        <span class="text-gray-500 dark:text-gray-300">142 reviews</span>
+                    </div>
+
+                    <button type="button"
+                        class="absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-full bg-white/90 text-gray-900 shadow transition hover:opacity-80 dark:bg-gray-900/70 dark:text-gray-100 dark:shadow-none"
+                        aria-label="Add to favorites">
+                        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path
+                                d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+                        </svg>
+                    </button>
+                </div>
+
+                <div class="p-5">
+                    <h3 class="text-base font-bold text-gray-900 dark:text-gray-100 sm:text-xl">
+                        Seaside Serenity Villa
+                    </h3>
+                    <p class="mt-1 text-sm text-gray-600 dark:text-gray-300 sm:text-base">
+                        Amalfi Coast, Italy
+                    </p>
+
+                    <div class="mt-3 flex items-center gap-2">
+                        <span
+                            class="inline-flex items-center rounded-full bg-gray-900 px-3 py-1 text-sm font-medium text-white dark:bg-white dark:text-gray-900">Getaway
+                            Deal</span>
+                    </div>
+
+                    <div class="mt-4 flex items-start justify-end gap-2">
+                        <p class="text-xs text-gray-500 dark:text-gray-400 sm:text-sm">per night</p>
+                        <span class="text-sm text-gray-400 line-through sm:text-base">$250</span>
+                        <span class="text-lg font-semibold text-gray-900 dark:text-gray-100 sm:text-xl">$175</span>
+                    </div>
+                </div>
+            </a>
+            <a href="#" data-carousel-card
+                class="group relative w-[300px] flex-shrink-0 snap-start overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-lg dark:border-gray-700 dark:bg-gray-800 dark:shadow-gray-900/50 sm:w-[340px] lg:w-[380px]">
+                <div class="relative">
+                    <img src="./assets/pages/home/images/hero-bg.webp" alt="Santorini Sunset Suites"
+                        class="h-[190px] w-full object-cover sm:h-[210px] lg:h-[230px]" />
+
+                    <div
+                        class="absolute bottom-3 left-3 inline-flex items-center gap-1 rounded-full bg-white/90 px-2 py-1 text-xs font-medium text-gray-900 shadow dark:bg-gray-900/70 dark:text-gray-100 dark:shadow-none">
+                        <span class="font-semibold">4.0</span>
+                        <span class="text-gray-600 dark:text-gray-200">Very Good</span>
+                        <span class="text-gray-500 dark:text-gray-300">160 reviews</span>
+                    </div>
+
+                    <button type="button"
+                        class="absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-full bg-white/90 text-gray-900 shadow transition hover:opacity-80 dark:bg-gray-900/70 dark:text-gray-100 dark:shadow-none"
+                        aria-label="Add to favorites">
+                        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path
+                                d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+                        </svg>
+                    </button>
+                </div>
+
+                <div class="p-5">
+                    <h3 class="text-base font-bold text-gray-900 dark:text-gray-100 sm:text-xl">
+                        Seaside Serenity Villa
+                    </h3>
+                    <p class="mt-1 text-sm text-gray-600 dark:text-gray-300 sm:text-base">
+                        Amalfi Coast, Italy
+                    </p>
+
+                    <div class="mt-3 flex items-center gap-2">
+                        <span
+                            class="inline-flex items-center rounded-full bg-gray-900 px-3 py-1 text-sm font-medium text-white dark:bg-white dark:text-gray-900">Getaway
+                            Deal</span>
+                    </div>
+
+                    <div class="mt-4 flex items-start justify-end gap-2">
+                        <p class="text-xs text-gray-500 dark:text-gray-400 sm:text-sm">per night</p>
+                        <span class="text-sm text-gray-400 line-through sm:text-base">$250</span>
+                        <span class="text-lg font-semibold text-gray-900 dark:text-gray-100 sm:text-xl">$175</span>
+                    </div>
+                </div>
+            </a>
+            <a href="#" data-carousel-card
+                class="group relative w-[300px] flex-shrink-0 snap-start overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-lg dark:border-gray-700 dark:bg-gray-800 dark:shadow-gray-900/50 sm:w-[340px] lg:w-[380px]">
+                <div class="relative">
+                    <img src="./assets/pages/home/images/couple.webp" alt="Seaside Serenity Villa"
+                        class="h-[190px] w-full object-cover sm:h-[210px] lg:h-[230px]" />
+
+                    <div
+                        class="absolute bottom-3 left-3 inline-flex items-center gap-1 rounded-full bg-white/90 px-2 py-1 text-xs font-medium text-gray-900 shadow dark:bg-gray-900/70 dark:text-gray-100 dark:shadow-none">
+                        <span class="font-semibold">4.0</span>
+                        <span class="text-gray-600 dark:text-gray-200">Very Good</span>
+                        <span class="text-gray-500 dark:text-gray-300">160 reviews</span>
+                    </div>
+
+                    <button type="button"
+                        class="absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-full bg-white/90 text-gray-900 shadow transition hover:opacity-80 dark:bg-gray-900/70 dark:text-gray-100 dark:shadow-none"
+                        aria-label="Add to favorites">
+                        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path
+                                d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+                        </svg>
+                    </button>
+                </div>
+
+                <div class="p-5">
+                    <h3 class="text-base font-bold text-gray-900 dark:text-gray-100 sm:text-xl">
+                        Seaside Serenity Villa
+                    </h3>
+                    <p class="mt-1 text-sm text-gray-600 dark:text-gray-300 sm:text-base">
+                        Amalfi Coast, Italy
+                    </p>
+
+                    <div class="mt-3 flex items-center gap-2">
+                        <span
+                            class="inline-flex items-center rounded-full bg-gray-900 px-3 py-1 text-sm font-medium text-white dark:bg-white dark:text-gray-900">Getaway
+                            Deal</span>
+                    </div>
+
+                    <div class="mt-4 flex items-start justify-end gap-2">
+                        <p class="text-xs text-gray-500 dark:text-gray-400 sm:text-sm">per night</p>
+                        <span class="text-sm text-gray-400 line-through sm:text-base">$250</span>
+                        <span class="text-lg font-semibold text-gray-900 dark:text-gray-100 sm:text-xl">$175</span>
+                    </div>
+                </div>
+            </a>
+            <a href="#" data-carousel-card
+                class="group relative w-[300px] flex-shrink-0 snap-start overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-lg dark:border-gray-700 dark:bg-gray-800 dark:shadow-gray-900/50 sm:w-[340px] lg:w-[380px]">
+                <div class="relative">
+                    <img src="./assets/pages/home/images/couple.webp" alt="Seaside Serenity Villa"
+                        class="h-[190px] w-full object-cover sm:h-[210px] lg:h-[230px]" />
+
+                    <div
+                        class="absolute bottom-3 left-3 inline-flex items-center gap-1 rounded-full bg-white/90 px-2 py-1 text-xs font-medium text-gray-900 shadow dark:bg-gray-900/70 dark:text-gray-100 dark:shadow-none">
+                        <span class="font-semibold">4.0</span>
+                        <span class="text-gray-600 dark:text-gray-200">Very Good</span>
+                        <span class="text-gray-500 dark:text-gray-300">160 reviews</span>
+                    </div>
+
+                    <button type="button"
+                        class="absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-full bg-white/90 text-gray-900 shadow transition hover:opacity-80 dark:bg-gray-900/70 dark:text-gray-100 dark:shadow-none"
+                        aria-label="Add to favorites">
+                        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path
+                                d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+                        </svg>
+                    </button>
+                </div>
+
+                <div class="p-5">
+                    <h3 class="text-base font-bold text-gray-900 dark:text-gray-100 sm:text-xl">
+                        Seaside Serenity Villa
+                    </h3>
+                    <p class="mt-1 text-sm text-gray-600 dark:text-gray-300 sm:text-base">
+                        Amalfi Coast, Italy
+                    </p>
+
+                    <div class="mt-3 flex items-center gap-2">
+                        <span
+                            class="inline-flex items-center rounded-full bg-gray-900 px-3 py-1 text-sm font-medium text-white dark:bg-white dark:text-gray-900">Getaway
+                            Deal</span>
+                    </div>
+
+                    <div class="mt-4 flex items-start justify-end gap-2">
+                        <p class="text-xs text-gray-500 dark:text-gray-400 sm:text-sm">per night</p>
+                        <span class="text-sm text-gray-400 line-through sm:text-base">$250</span>
+                        <span class="text-lg font-semibold text-gray-900 dark:text-gray-100 sm:text-xl">$175</span>
+                    </div>
+                </div>
+            </a>
+            <a href="#" data-carousel-card
+                class="group relative w-[300px] flex-shrink-0 snap-start overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-lg dark:border-gray-700 dark:bg-gray-800 dark:shadow-gray-900/50 sm:w-[340px] lg:w-[380px]">
+                <div class="relative">
+                    <img src="./assets/pages/home/images/couple.webp" alt="Seaside Serenity Villa"
+                        class="h-[190px] w-full object-cover sm:h-[210px] lg:h-[230px]" />
+
+                    <div
+                        class="absolute bottom-3 left-3 inline-flex items-center gap-1 rounded-full bg-white/90 px-2 py-1 text-xs font-medium text-gray-900 shadow dark:bg-gray-900/70 dark:text-gray-100 dark:shadow-none">
+                        <span class="font-semibold">4.0</span>
+                        <span class="text-gray-600 dark:text-gray-200">Very Good</span>
+                        <span class="text-gray-500 dark:text-gray-300">160 reviews</span>
+                    </div>
+
+                    <button type="button"
+                        class="absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-full bg-white/90 text-gray-900 shadow transition hover:opacity-80 dark:bg-gray-900/70 dark:text-gray-100 dark:shadow-none"
+                        aria-label="Add to favorites">
+                        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path
+                                d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+                        </svg>
+                    </button>
+                </div>
+
+                <div class="p-5">
+                    <h3 class="text-base font-bold text-gray-900 dark:text-gray-100 sm:text-xl">
+                        Seaside Serenity Villa
+                    </h3>
+                    <p class="mt-1 text-sm text-gray-600 dark:text-gray-300 sm:text-base">
+                        Amalfi Coast, Italy
+                    </p>
+
+                    <div class="mt-3 flex items-center gap-2">
+                        <span
+                            class="inline-flex items-center rounded-full bg-gray-900 px-3 py-1 text-sm font-medium text-white dark:bg-white dark:text-gray-900">Getaway
+                            Deal</span>
+                    </div>
+
+                    <div class="mt-4 flex items-start justify-end gap-2">
+                        <p class="text-xs text-gray-500 dark:text-gray-400 sm:text-sm">per night</p>
+                        <span class="text-sm text-gray-400 line-through sm:text-base">$250</span>
+                        <span class="text-lg font-semibold text-gray-900 dark:text-gray-100 sm:text-xl">$175</span>
+                    </div>
+                </div>
+            </a>
+            <a href="#" data-carousel-card
+                class="group relative w-[300px] flex-shrink-0 snap-start overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-lg dark:border-gray-700 dark:bg-gray-800 dark:shadow-gray-900/50 sm:w-[340px] lg:w-[380px]">
+                <div class="relative">
+                    <img src="./assets/pages/home/images/group.webp" alt="Tropical Bungalow"
+                        class="h-[190px] w-full object-cover sm:h-[210px] lg:h-[230px]" />
+
+                    <div
+                        class="absolute bottom-3 left-3 inline-flex items-center gap-1 rounded-full bg-white/90 px-2 py-1 text-xs font-medium text-gray-900 shadow dark:bg-gray-900/70 dark:text-gray-100 dark:shadow-none">
+                        <span class="font-semibold">3.8</span>
+                        <span class="text-gray-600 dark:text-gray-200">Good</span>
+                        <span class="text-gray-500 dark:text-gray-300">210 reviews</span>
+                    </div>
+
+                    <button type="button"
+                        class="absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-full bg-white/90 text-gray-900 shadow transition hover:opacity-80 dark:bg-gray-900/70 dark:text-gray-100 dark:shadow-none"
+                        aria-label="Add to favorites">
+                        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path
+                                d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+                        </svg>
+                    </button>
+                </div>
+
+                <div class="p-5">
+                    <h3 class="text-base font-bold text-gray-900 dark:text-gray-100 sm:text-xl">
+                        Seaside Serenity Villa
+                    </h3>
+                    <p class="mt-1 text-sm text-gray-600 dark:text-gray-300 sm:text-base">
+                        Amalfi Coast, Italy
+                    </p>
+
+                    <div class="mt-3 flex items-center gap-2">
+                        <span
+                            class="inline-flex items-center rounded-full bg-gray-900 px-3 py-1 text-sm font-medium text-white dark:bg-white dark:text-gray-900">Getaway
+                            Deal</span>
+                    </div>
+
+                    <div class="mt-4 flex items-start justify-end gap-2">
+                        <p class="text-xs text-gray-500 dark:text-gray-400 sm:text-sm">per night</p>
+                        <span class="text-sm text-gray-400 line-through sm:text-base">$250</span>
+                        <span class="text-lg font-semibold text-gray-900 dark:text-gray-100 sm:text-xl">$175</span>
+                    </div>
+                </div>
+            </a>
+
+            <a href="#" data-carousel-card
+                class="group relative w-[300px] flex-shrink-0 snap-start overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-lg dark:border-gray-700 dark:bg-gray-800 dark:shadow-gray-900/50 sm:w-[340px] lg:w-[380px]">
+                <div class="relative">
+                    <img src="./assets/pages/home/images/hero-bg.webp" alt="Santorini Sunset Suites"
+                        class="h-[190px] w-full object-cover sm:h-[210px] lg:h-[230px]" />
+
+                    <div
+                        class="absolute bottom-3 left-3 inline-flex items-center gap-1 rounded-full bg-white/90 px-2 py-1 text-xs font-medium text-gray-900 shadow dark:bg-gray-900/70 dark:text-gray-100 dark:shadow-none">
+                        <span class="font-semibold">4.9</span>
+                        <span class="text-gray-600 dark:text-gray-200">Very Good</span>
+                        <span class="text-gray-500 dark:text-gray-300">185 reviews</span>
+                    </div>
+
+                    <button type="button"
+                        class="absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-full bg-white/90 text-gray-900 shadow transition hover:opacity-80 dark:bg-gray-900/70 dark:text-gray-100 dark:shadow-none"
+                        aria-label="Add to favorites">
+                        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path
+                                d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+                        </svg>
+                    </button>
+                </div>
+
+                <div class="p-5">
+                    <h3 class="text-base font-bold text-gray-900 dark:text-gray-100 sm:text-xl">
+                        Seaside Serenity Villa
+                    </h3>
+                    <p class="mt-1 text-sm text-gray-600 dark:text-gray-300 sm:text-base">
+                        Amalfi Coast, Italy
+                    </p>
+
+                    <div class="mt-3 flex items-center gap-2">
+                        <span
+                            class="inline-flex items-center rounded-full bg-gray-900 px-3 py-1 text-sm font-medium text-white dark:bg-white dark:text-gray-900">Getaway
+                            Deal</span>
+                    </div>
+
+                    <div class="mt-4 flex items-start justify-end gap-2">
+                        <p class="text-xs text-gray-500 dark:text-gray-400 sm:text-sm">per night</p>
+                        <span class="text-sm text-gray-400 line-through sm:text-base">$250</span>
+                        <span class="text-lg font-semibold text-gray-900 dark:text-gray-100 sm:text-xl">$175</span>
+                    </div>
+                </div>
+            </a>
+
+            <a href="#" data-carousel-card
+                class="group relative w-[300px] flex-shrink-0 snap-start overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-lg dark:border-gray-700 dark:bg-gray-800 dark:shadow-gray-900/50 sm:w-[340px] lg:w-[380px]">
+                <div class="relative">
+                    <img src="./assets/pages/home/images/mountain-bromo.webp" alt="Marbella Resort"
+                        class="h-[190px] w-full object-cover sm:h-[210px] lg:h-[230px]" />
+
+                    <div
+                        class="absolute bottom-3 left-3 inline-flex items-center gap-1 rounded-full bg-white/90 px-2 py-1 text-xs font-medium text-gray-900 shadow dark:bg-gray-900/70 dark:text-gray-100 dark:shadow-none">
+                        <span class="font-semibold">4.6</span>
+                        <span class="text-gray-600 dark:text-gray-200">Very Good</span>
+                        <span class="text-gray-500 dark:text-gray-300">142 reviews</span>
+                    </div>
+
+                    <button type="button"
+                        class="absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-full bg-white/90 text-gray-900 shadow transition hover:opacity-80 dark:bg-gray-900/70 dark:text-gray-100 dark:shadow-none"
+                        aria-label="Add to favorites">
+                        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path
+                                d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+                        </svg>
+                    </button>
+                </div>
+
+                <div class="p-5">
+                    <h3 class="text-base font-bold text-gray-900 dark:text-gray-100 sm:text-xl">
+                        Seaside Serenity Villa
+                    </h3>
+                    <p class="mt-1 text-sm text-gray-600 dark:text-gray-300 sm:text-base">
+                        Amalfi Coast, Italy
+                    </p>
+
+                    <div class="mt-3 flex items-center gap-2">
+                        <span
+                            class="inline-flex items-center rounded-full bg-gray-900 px-3 py-1 text-sm font-medium text-white dark:bg-white dark:text-gray-900">Getaway
+                            Deal</span>
+                    </div>
+
+                    <div class="mt-4 flex items-start justify-end gap-2">
+                        <p class="text-xs text-gray-500 dark:text-gray-400 sm:text-sm">per night</p>
+                        <span class="text-sm text-gray-400 line-through sm:text-base">$250</span>
+                        <span class="text-lg font-semibold text-gray-900 dark:text-gray-100 sm:text-xl">$175</span>
+                    </div>
+                </div>
+            </a>
+
+            <div data-carousel-spacer="right" class="flex-shrink-0" style="width: 1rem"></div>
+        </div>
+    </section>
+
+    <!-- Travel more, spend less (Features) -->
+    <section id="widget-features" class="bg-white py-12 dark:bg-[#05070d] sm:py-14 lg:py-16">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-6 2xl:px-0">
+            <h2 class="text-3xl font-semibold text-gray-900 dark:text-gray-100 sm:text-4xl lg:text-5xl">
+                Travel more, spend less
+            </h2>
+
+            <div class="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 md:gap-6 lg:grid-cols-4">
+                <div
+                    class="rounded-2xl border border-gray-200 bg-white px-5 py-5 shadow-sm transition-colors dark:border-white/10 dark:bg-[#0a0e1a]">
+                    <p class="text-base font-semibold text-gray-900 dark:text-gray-100 sm:text-lg">
+                        10% discounts on stays
+                    </p>
+                    <p class="mt-3 text-sm text-gray-700 dark:text-gray-300 sm:text-base">
+                        Enjoy discounts at participating properties worldwide.
+                    </p>
+                </div>
+
+                <div
+                    class="rounded-2xl border border-gray-200 bg-white px-5 py-5 shadow-sm transition-colors dark:border-white/10 dark:bg-[#0a0e1a]">
+                    <p class="text-base font-semibold text-gray-900 dark:text-gray-100 sm:text-lg">
+                        Travel off season
+                    </p>
+                    <p class="mt-3 text-sm text-gray-700 dark:text-gray-300 sm:text-base">
+                        Avoid peak times and enjoy lower rates and fewer crowds.
+                    </p>
+                </div>
+
+                <div
+                    class="rounded-2xl border border-gray-200 bg-white px-5 py-5 shadow-sm transition-colors dark:border-white/10 dark:bg-[#0a0e1a]">
+                    <p class="text-base font-semibold text-gray-900 dark:text-gray-100 sm:text-lg">
+                        Exclusive deals
+                    </p>
+                    <p class="mt-3 text-sm text-gray-700 dark:text-gray-300 sm:text-base">
+                        Member-only savings on selected stays and experiences.
+                    </p>
+                </div>
+
+                <div
+                    class="rounded-2xl border border-gray-200 bg-white px-5 py-5 shadow-sm transition-colors dark:border-white/10 dark:bg-[#0a0e1a]">
+                    <p class="text-base font-semibold text-gray-900 dark:text-gray-100 sm:text-lg">
+                        Weekend Special
+                    </p>
+                    <p class="mt-3 text-sm text-gray-700 dark:text-gray-300 sm:text-base">
+                        Save up to 12% on selected weekend stays.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Top Sights to See (Grid) -->
+    <section id="widget-sights" class="bg-white py-12 dark:bg-[#05070d] sm:py-14 lg:py-16">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-6 2xl:px-0">
+            <h2 class="text-3xl font-semibold text-gray-900 dark:text-gray-100 sm:text-4xl lg:text-5xl">
+                Top Sights to See
+            </h2>
+
+            <div class="mt-7 grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 md:gap-6 lg:grid-cols-6">
+                <!-- Row 1 (2 cards) -->
+                <a href="#"
+                    class="group relative overflow-hidden rounded-2xl bg-gray-900 shadow-lg transition-all duration-300 hover:shadow-xl sm:rounded-3xl lg:col-span-3">
+                    <img src="./assets/pages/home/images/mountain-bromo.webp" alt="Sassnitz"
+                        class="h-[200px] w-full object-cover transition-transform duration-500 group-hover:scale-105 sm:h-[240px] lg:h-[260px]" />
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/50 via-black/10 to-transparent"></div>
+                    <div class="absolute left-4 top-4 flex items-center gap-2 text-white">
+                        <span class="text-lg font-semibold sm:text-xl">Sassnitz</span>
+                        <!-- Finland flag -->
+                        <svg class="h-4 w-6 rounded-[3px] ring-1 ring-white/20" viewBox="0 0 28 20" aria-hidden="true">
+                            <rect width="28" height="20" fill="#ffffff" />
+                            <rect x="8" width="4" height="20" fill="#1f3f8a" />
+                            <rect y="8" width="28" height="4" fill="#1f3f8a" />
+                        </svg>
+                    </div>
+                </a>
+
+                <a href="#"
+                    class="group relative overflow-hidden rounded-2xl bg-gray-900 shadow-lg transition-all duration-300 hover:shadow-xl sm:rounded-3xl lg:col-span-3">
+                    <img src="./assets/pages/home/images/mountains-kauai.webp" alt="Binz"
+                        class="h-[200px] w-full object-cover transition-transform duration-500 group-hover:scale-105 sm:h-[240px] lg:h-[260px]" />
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent"></div>
+                    <div class="absolute left-4 top-4 flex items-center gap-2 text-white">
+                        <span class="text-lg font-semibold sm:text-xl">Binz</span>
+                        <!-- Switzerland flag -->
+                        <svg class="h-4 w-6 rounded-[3px] ring-1 ring-white/20" viewBox="0 0 28 20" aria-hidden="true">
+                            <rect width="28" height="20" fill="#d52b1e" />
+                            <rect x="12" y="4" width="4" height="12" fill="#ffffff" />
+                            <rect x="8" y="8" width="12" height="4" fill="#ffffff" />
+                        </svg>
+                    </div>
+                </a>
+
+                <!-- Row 2 (3 cards) -->
+                <a href="#"
+                    class="group relative overflow-hidden rounded-2xl bg-gray-900 shadow-lg transition-all duration-300 hover:shadow-xl sm:rounded-3xl lg:col-span-2">
+                    <img src="./assets/pages/home/images/hero-bg.webp" alt="Sagard"
+                        class="h-[170px] w-full object-cover transition-transform duration-500 group-hover:scale-105 sm:h-[200px] lg:h-[220px]" />
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent"></div>
+                    <div class="absolute left-4 top-4 flex items-center gap-2 text-white">
+                        <span class="text-lg font-semibold sm:text-xl">Sagard</span>
+                        <!-- France flag -->
+                        <svg class="h-4 w-6 rounded-[3px] ring-1 ring-white/20" viewBox="0 0 28 20" aria-hidden="true">
+                            <rect width="28" height="20" fill="#ffffff" />
+                            <rect width="9.33" height="20" fill="#0055a4" />
+                            <rect x="18.66" width="9.34" height="20" fill="#ef4135" />
+                        </svg>
+                    </div>
+                </a>
+
+                <a href="#"
+                    class="group relative overflow-hidden rounded-2xl bg-gray-900 shadow-lg transition-all duration-300 hover:shadow-xl sm:rounded-3xl lg:col-span-2">
+                    <img src="./assets/pages/home/images/azores-archipelago.webp" alt="Bergen"
+                        class="h-[170px] w-full object-cover transition-transform duration-500 group-hover:scale-105 sm:h-[200px] lg:h-[220px]" />
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent"></div>
+                    <div class="absolute left-4 top-4 flex items-center gap-2 text-white">
+                        <span class="text-lg font-semibold sm:text-xl">Bergen</span>
+                        <!-- UK flag -->
+                        <svg class="h-4 w-6 rounded-[3px] ring-1 ring-white/20" viewBox="0 0 28 20" aria-hidden="true">
+                            <rect width="28" height="20" fill="#012169" />
+                            <path d="M0 0 L12 0 L28 11 L28 20 L16 20 L0 9 Z" fill="#ffffff" opacity="0.9" />
+                            <path d="M28 0 L16 0 L0 11 L0 20 L12 20 L28 9 Z" fill="#ffffff" opacity="0.9" />
+                            <rect x="12" width="4" height="20" fill="#ffffff" />
+                            <rect y="8" width="28" height="4" fill="#ffffff" />
+                            <rect x="13" width="2" height="20" fill="#c8102e" />
+                            <rect y="9" width="28" height="2" fill="#c8102e" />
+                        </svg>
+                    </div>
+                </a>
+
+                <a href="#"
+                    class="group relative overflow-hidden rounded-2xl bg-gray-900 shadow-lg transition-all duration-300 hover:shadow-xl sm:rounded-3xl lg:col-span-2">
+                    <img src="./assets/pages/home/images/couple.webp" alt="Freedom"
+                        class="h-[170px] w-full object-cover transition-transform duration-500 group-hover:scale-105 sm:h-[200px] lg:h-[220px]" />
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent"></div>
+                    <div class="absolute left-4 top-4 flex items-center gap-2 text-white">
+                        <span class="text-lg font-semibold sm:text-xl">Freedom</span>
+                        <!-- USA flag -->
+                        <svg class="h-4 w-6 rounded-[3px] ring-1 ring-white/20" viewBox="0 0 28 20" aria-hidden="true">
+                            <rect width="28" height="20" fill="#ffffff" />
+                            <rect y="0" width="28" height="2" fill="#b22234" />
+                            <rect y="4" width="28" height="2" fill="#b22234" />
+                            <rect y="8" width="28" height="2" fill="#b22234" />
+                            <rect y="12" width="28" height="2" fill="#b22234" />
+                            <rect y="16" width="28" height="2" fill="#b22234" />
+                            <rect width="12" height="10" fill="#3c3b6e" />
+                        </svg>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Top Things to Do in Barcelona -->
+    <section id="widget-barcelona" class="bg-white py-12 dark:bg-[#05070d] sm:py-14 lg:py-16">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-6 2xl:px-0">
+            <h2 class="text-3xl font-semibold text-gray-900 dark:text-gray-100 sm:text-4xl lg:text-5xl">
+                Top Things to Do in Barcelona
+            </h2>
+
+            <div class="mt-8 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
+                <div data-chips class="flex flex-wrap gap-3">
+                    <button data-chip type="button"
+                        class="inline-flex items-center gap-2 rounded-full border border-gray-900 bg-gray-900 px-5 py-2.5 text-sm font-medium text-white transition-colors dark:border-white dark:bg-white dark:text-gray-900 sm:text-base">
+                        <svg class="h-5 w-5 sm:h-6 sm:w-6" viewBox="0 0 24 24" fill="currentColor">
+                            <path
+                                d="M12.988 21h-1.976v-4H4.885l4-6H6.923L12 3.73L17.077 11h-1.962l4 6h-6.127v4ZM6.75 16h4h-1.9h6.3h-1.9h4h-10.5Zm0 0h10.5l-4-6h1.9L12 5.5L8.85 10h1.9l-4 6Z" />
+                        </svg>
+                        National Parks
+                    </button>
+
+                    <button data-chip type="button"
+                        class="inline-flex items-center gap-2 rounded-full border border-gray-300 bg-white px-5 py-2.5 text-sm font-medium text-gray-900 transition-colors hover:bg-gray-100 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-100 dark:hover:bg-gray-700 sm:text-base">
+                        <svg class="h-5 w-5 sm:h-6 sm:w-6" viewBox="0 0 24 24" fill="currentColor">
+                            <path
+                                d="M3 18v-5q0-.444.256-.946T4 11.3V9q0-.846.577-1.423Q5.154 7 6 7h4.5q.517 0 .883.213q.365.212.617.587q.252-.375.617-.587Q12.983 7 13.5 7H18q.846 0 1.423.577Q20 8.154 20 9v2.3q.488.252.744.754T21 13v5h-1v-2H4v2H3Zm9.5-7H19V9q0-.425-.288-.713T18 8h-4.5q-.425 0-.713.288T12.5 9v2ZM5 11h6.5V9q0-.425-.288-.713T10.5 8H6q-.425 0-.713.288T5 9v2Zm-1 4h16v-2q0-.425-.288-.713T19 12H5q-.425 0-.713.288T4 13v2Zm16 0H4h16Z" />
+                        </svg>
+                        Rooms
+                    </button>
+
+                    <button data-chip type="button"
+                        class="inline-flex items-center gap-2 rounded-full border border-gray-300 bg-white px-5 py-2.5 text-sm font-medium text-gray-900 transition-colors hover:bg-gray-100 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-100 dark:hover:bg-gray-700 sm:text-base">
+                        <svg class="h-5 w-5 sm:h-6 sm:w-6" viewBox="0 0 24 24" fill="currentColor">
+                            <path
+                                d="m19.35 20.077l-6.042-6.004l.707-.708l6.043 6.043l-.708.669ZM5.97 18.838q-1.02-1.25-1.514-2.72q-.494-1.472-.494-2.999q0-1.777.657-3.444q.658-1.667 2.004-2.994Q7.97 5.335 9.64 4.674q1.67-.66 3.41-.66q1.545 0 3.004.497t2.728 1.516L5.969 18.838Zm.122-1.55l1.812-1.811q-.4-.564-.791-1.19t-.692-1.331q-.3-.704-.477-1.494t-.198-1.643q-.91 1.821-.768 3.787q.141 1.965 1.114 3.682Zm2.57-2.519l6.05-6.1q-1.075-.825-2.192-1.299q-1.116-.474-2.114-.632q-.998-.16-1.809.004q-.81.164-1.255.608q-.444.45-.607 1.26q-.164.811-.015 1.812q.15 1.001.623 2.124q.474 1.123 1.319 2.223Zm6.796-6.807L17.28 6.15q-1.748-1.03-3.723-1.146q-1.975-.116-3.796.761q.876.002 1.667.198q.79.197 1.494.494t1.338.688q.633.392 1.197.817Z" />
+                        </svg>
+                        Beaches
+                    </button>
+
+                    <button data-chip type="button"
+                        class="inline-flex items-center gap-2 rounded-full border border-gray-300 bg-white px-5 py-2.5 text-sm font-medium text-gray-900 transition-colors hover:bg-gray-100 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-100 dark:hover:bg-gray-700 sm:text-base">
+                        <svg class="h-5 w-5 sm:h-6 sm:w-6" viewBox="0 0 256 256" fill="currentColor">
+                            <path
+                                d="M237.79 53.23a66.86 66.86 0 0 0-97.74 0a72.21 72.21 0 0 0-12.05 17a72.21 72.21 0 0 0-12-17a66.86 66.86 0 0 0-97.74 0a8 8 0 0 0 2.6 12.85L77 90.55a71.42 71.42 0 0 0-43.36 33.21a70.64 70.64 0 0 0-7.2 54.32A8 8 0 0 0 39 182.36l81-61.68V224a8 8 0 0 0 16 0V120.68l81 61.68a8 8 0 0 0 12.57-4.28a70.64 70.64 0 0 0-7.2-54.32A71.42 71.42 0 0 0 179 90.55l56.22-24.47a8 8 0 0 0 2.6-12.85ZM67.08 48a51.13 51.13 0 0 1 37.28 16.26a56.53 56.53 0 0 1 14.26 26.93L39 56.53A50.5 50.5 0 0 1 67.08 48ZM40 161.5a54.82 54.82 0 0 1 7.47-29.7a55.55 55.55 0 0 1 34-25.89A56.52 56.52 0 0 1 96.1 104a55.82 55.82 0 0 1 16.23 2.41Zm168.5-29.7a54.82 54.82 0 0 1 7.5 29.7l-72.3-55.1a56.3 56.3 0 0 1 64.83 25.4Zm-71.12-40.61a56.53 56.53 0 0 1 14.26-26.93A51.13 51.13 0 0 1 188.92 48A50.5 50.5 0 0 1 217 56.53Z" />
+                        </svg>
+                        Tropical
+                    </button>
+                </div>
+
+                <div class="flex items-center gap-2 self-end sm:self-auto">
+                    <button type="button" data-carousel-prev
+                        class="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-gray-300 bg-white transition-colors hover:bg-gray-100 dark:border-gray-700 dark:bg-gray-800 dark:hover:bg-gray-700"
+                        aria-label="Previous">
+                        <svg class="h-5 w-5 text-gray-900 dark:text-gray-100" fill="none" stroke="currentColor"
+                            viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+                        </svg>
+                    </button>
+                    <button type="button" data-carousel-next
+                        class="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full border border-gray-300 bg-white transition-colors hover:bg-gray-100 dark:border-gray-700 dark:bg-gray-800 dark:hover:bg-gray-700"
+                        aria-label="Next">
+                        <svg class="h-5 w-5 text-gray-900 dark:text-gray-100" fill="none" stroke="currentColor"
+                            viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div data-bleed-carousel data-carousel-max-width="1280"
+            class="scrollbar-hide mt-7 flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-smooth pb-4 sm:gap-4 md:gap-5 lg:gap-6 lg:overflow-x-hidden">
+            <div data-carousel-spacer="left" class="flex-shrink-0 snap-start" style="width: 1rem"></div>
+
+            <a href="#" data-carousel-card class="group w-[220px] flex-shrink-0 snap-start sm:w-[240px] lg:w-[260px]">
+                <div
+                    class="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm transition-all duration-300 hover:shadow-lg dark:border-white/10 dark:bg-[#0a0e1a]">
+                    <img src="./assets/pages/home/images/mountain-fuji.webp" alt="Sagrada Familia"
+                        class="h-[120px] w-full object-cover transition-transform duration-500 group-hover:scale-105 sm:h-[130px] lg:h-[140px]" />
+                    <div class="p-3">
+                        <p class="text-sm font-semibold text-gray-900 dark:text-gray-100 sm:text-base">
+                            Sagrada Familia
+                        </p>
+                    </div>
+                </div>
+            </a>
+
+            <a href="#" data-carousel-card class="group w-[220px] flex-shrink-0 snap-start sm:w-[240px] lg:w-[260px]">
+                <div
+                    class="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm transition-all duration-300 hover:shadow-lg dark:border-white/10 dark:bg-[#0a0e1a]">
+                    <img src="./assets/pages/home/images/azores-archipelago.webp" alt="Park Güell"
+                        class="h-[120px] w-full object-cover transition-transform duration-500 group-hover:scale-105 sm:h-[130px] lg:h-[140px]" />
+                    <div class="p-3">
+                        <p class="text-sm font-semibold text-gray-900 dark:text-gray-100 sm:text-base">
+                            Park Güell
+                        </p>
+                    </div>
+                </div>
+            </a>
+
+            <a href="#" data-carousel-card class="group w-[220px] flex-shrink-0 snap-start sm:w-[240px] lg:w-[260px]">
+                <div
+                    class="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm transition-all duration-300 hover:shadow-lg dark:border-white/10 dark:bg-[#0a0e1a]">
+                    <img src="./assets/pages/home/images/raja-ampat.webp" alt="Casa Milà"
+                        class="h-[120px] w-full object-cover transition-transform duration-500 group-hover:scale-105 sm:h-[130px] lg:h-[140px]" />
+                    <div class="p-3">
+                        <p class="text-sm font-semibold text-gray-900 dark:text-gray-100 sm:text-base">
+                            Casa Milà
+                        </p>
+                    </div>
+                </div>
+            </a>
+
+            <a href="#" data-carousel-card class="group w-[220px] flex-shrink-0 snap-start sm:w-[240px] lg:w-[260px]">
+                <div
+                    class="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm transition-all duration-300 hover:shadow-lg dark:border-white/10 dark:bg-[#0a0e1a]">
+                    <img src="./assets/pages/home/images/mountain-bromo.webp" alt="Sacred Heart Temple"
+                        class="h-[120px] w-full object-cover transition-transform duration-500 group-hover:scale-105 sm:h-[130px] lg:h-[140px]" />
+                    <div class="p-3">
+                        <p class="text-sm font-semibold text-gray-900 dark:text-gray-100 sm:text-base">
+                            Sacred Heart Temple
+                        </p>
+                    </div>
+                </div>
+            </a>
+
+            <a href="#" data-carousel-card class="group w-[220px] flex-shrink-0 snap-start sm:w-[240px] lg:w-[260px]">
+                <div
+                    class="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm transition-all duration-300 hover:shadow-lg dark:border-white/10 dark:bg-[#0a0e1a]">
+                    <img src="./assets/pages/home/images/mountains-kauai.webp" alt="Arc de Triomf"
+                        class="h-[120px] w-full object-cover transition-transform duration-500 group-hover:scale-105 sm:h-[130px] lg:h-[140px]" />
+                    <div class="p-3">
+                        <p class="text-sm font-semibold text-gray-900 dark:text-gray-100 sm:text-base">
+                            Arc de Triomf
+                        </p>
+                    </div>
+                </div>
+            </a>
+
+            <a href="#" data-carousel-card class="group w-[220px] flex-shrink-0 snap-start sm:w-[240px] lg:w-[260px]">
+                <div
+                    class="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm transition-all duration-300 hover:shadow-lg dark:border-white/10 dark:bg-[#0a0e1a]">
+                    <img src="./assets/pages/home/images/couple.webp" alt="Casa Batlló"
+                        class="h-[120px] w-full object-cover transition-transform duration-500 group-hover:scale-105 sm:h-[130px] lg:h-[140px]" />
+                    <div class="p-3">
+                        <p class="text-sm font-semibold text-gray-900 dark:text-gray-100 sm:text-base">
+                            Casa Batlló
+                        </p>
+                    </div>
+                </div>
+            </a>
+
+            <div data-carousel-spacer="right" class="flex-shrink-0" style="width: 1rem"></div>
+        </div>
+    </section>
+</body>
+
+</html>
