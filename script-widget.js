@@ -1,10 +1,8 @@
 import { initHeader } from "./modules/shared/header.js";
-import {
-  initMobileNav,
-  initLanguageSelector,
-} from "./modules/shared/navigation.js";
+import { initMobileNav, initLanguageSelector } from "./modules/shared/navigation.js";
 import { initThemeToggle } from "./modules/shared/theme-toggle.js";
 import { initWidgetCarousels } from "./modules/pages/widget/carousels.js";
+import { initWidget6Monthly } from "./modules/pages/widget/widget-6-monthly.js";
 
 const initHeroVideo = () => {
   const video = document.querySelector("[data-hero-video]");
@@ -99,10 +97,7 @@ const initMaskedBackgroundWindows = () => {
       const imageWidth = bgImage.naturalWidth;
       const imageHeight = bgImage.naturalHeight;
 
-      const scale = Math.max(
-        outerRect.width / imageWidth,
-        outerRect.height / imageHeight
-      );
+      const scale = Math.max(outerRect.width / imageWidth, outerRect.height / imageHeight);
 
       const renderedWidth = imageWidth * scale;
       const renderedHeight = imageHeight * scale;
@@ -154,6 +149,9 @@ const App = (() => {
 
     // Widget carousels (full-bleed sliders)
     initWidgetCarousels();
+
+    // Widget-6: Monthly recommend slider
+    initWidget6Monthly();
   };
 
   return { init };
