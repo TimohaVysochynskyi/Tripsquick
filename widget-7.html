@@ -1,0 +1,590 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Widget -- 7</title>
+    <link href="./styles.css" rel="stylesheet" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
+        rel="stylesheet" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script defer type="module" src="./script-widget.js"></script>
+
+    <script>
+        (function () {
+            try {
+                var storageKey = "tripsquick-theme";
+                var storedTheme = localStorage.getItem(storageKey);
+                var systemPrefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+                if (storedTheme === "dark" || (!storedTheme && systemPrefersDark)) {
+                    document.documentElement.classList.add("dark");
+                }
+            } catch (error) { }
+        })();
+    </script>
+</head>
+
+<body class="overflow-x-hidden bg-white font-inter text-gray-900 dark:bg-[#05070d] dark:text-gray-100">
+    <!-- 7.png Sections -->
+
+    <!-- Date Range Picker Overlay -->
+    <div id="date-picker-overlay"
+        class="fixed inset-0 invisible z-50 bg-black/50 dark:bg-black/70 opacity-0 backdrop-blur-sm transition-all duration-300 ease-in-out pointer-events-none">
+        <div id="date-picker-popup"
+            class="absolute left-1/2 top-1/2 px-4 max-w-md w-full opacity-0 transition-all duration-300 ease-out scale-95 -translate-x-1/2 -translate-y-1/2">
+            <div class="p-4 sm:p-6 md:p-8 w-full bg-white dark:bg-[#0a0e1a] rounded-xl sm:rounded-2xl shadow-2xl">
+                <div class="flex items-center justify-between mb-4 sm:mb-6">
+                    <h3 class="font-semibold text-gray-900 text-lg dark:text-gray-100 sm:text-xl md:text-2xl">
+                        Select Date Range
+                    </h3>
+                    <button id="date-picker-close"
+                        class="flex flex-shrink-0 items-center justify-center w-8 h-8 text-gray-900 dark:text-gray-100 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-full hover:opacity-70 transition-all duration-200 cursor-pointer"
+                        aria-label="Close date picker">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                        </svg>
+                    </button>
+                </div>
+                <!-- Calendar Navigation -->
+                <div class="flex items-center justify-between mb-3 sm:mb-4">
+                    <button id="prev-month"
+                        class="flex items-center justify-center w-8 sm:w-9 h-8 sm:h-9 text-gray-900 dark:text-gray-100 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-full hover:opacity-70 transition-all duration-200 cursor-pointer"
+                        aria-label="Previous month">
+                        <svg class="w-4 sm:w-5 h-4 sm:h-5" fill="none" stroke="currentColor" stroke-width="2"
+                            viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+                        </svg>
+                    </button>
+                    <span id="calendar-month-year"
+                        class="font-semibold text-base text-gray-900 dark:text-gray-100 sm:text-lg">May
+                        2025</span>
+                    <button id="next-month"
+                        class="flex items-center justify-center w-8 sm:w-9 h-8 sm:h-9 text-gray-900 dark:text-gray-100 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-full hover:opacity-70 transition-all duration-200 cursor-pointer"
+                        aria-label="Next month">
+                        <svg class="w-4 sm:w-5 h-4 sm:h-5" fill="none" stroke="currentColor" stroke-width="2"
+                            viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- Calendar Grid -->
+                <div class="mb-4 sm:mb-6">
+                    <!-- Day Headers -->
+                    <div class="grid grid-cols-7 gap-0.5 sm:gap-1 mb-1 sm:mb-2">
+                        <div class="py-1 sm:py-2 font-semibold text-center text-gray-500 text-xs dark:text-gray-400">Su
+                        </div>
+                        <div class="py-1 sm:py-2 font-semibold text-center text-gray-500 text-xs dark:text-gray-400">Mo
+                        </div>
+                        <div class="py-1 sm:py-2 font-semibold text-center text-gray-500 text-xs dark:text-gray-400">Tu
+                        </div>
+                        <div class="py-1 sm:py-2 font-semibold text-center text-gray-500 text-xs dark:text-gray-400">We
+                        </div>
+                        <div class="py-1 sm:py-2 font-semibold text-center text-gray-500 text-xs dark:text-gray-400">Th
+                        </div>
+                        <div class="py-1 sm:py-2 font-semibold text-center text-gray-500 text-xs dark:text-gray-400">Fr
+                        </div>
+                        <div class="py-1 sm:py-2 font-semibold text-center text-gray-500 text-xs dark:text-gray-400">Sa
+                        </div>
+                    </div>
+                    <!-- Calendar Days -->
+                    <div id="calendar-days" class="grid grid-cols-7 gap-0.5 sm:gap-1"></div>
+                </div>
+
+                <!-- Selected Range Display -->
+                <div class="p-3 sm:p-4 mb-3 sm:mb-4 bg-gray-50 dark:bg-gray-800/50 rounded-lg sm:rounded-xl">
+                    <p class="mb-1 text-gray-600 text-xs dark:text-gray-400 sm:text-sm">Selected Range:</p>
+                    <p id="range-display"
+                        class="font-semibold text-gray-900 text-sm dark:text-gray-100 sm:text-base md:text-lg">
+                        May 15 - 22, 2025
+                    </p>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="flex gap-2 sm:gap-3">
+                    <button id="date-picker-cancel"
+                        class="flex-1 px-4 py-2.5 sm:px-6 sm:py-3 font-medium text-gray-700 text-sm dark:text-gray-300 sm:text-base bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 rounded-full transition-all duration-200 cursor-pointer">
+                        Cancel
+                    </button>
+                    <button id="date-picker-apply"
+                        class="flex-1 px-4 py-2.5 sm:px-6 sm:py-3 font-medium text-sm text-white dark:text-gray-900 sm:text-base bg-gray-900 dark:bg-white hover:bg-gray-800 dark:hover:bg-gray-100 rounded-full transition-all duration-200 cursor-pointer">
+                        Apply
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Section: Dotted map text -->
+    <section
+        class="relative overflow-hidden bg-gray-50 dark:bg-white/5 sm:px-8 md:px-10 xl:px-16 py-8 sm:py-10 md:py-12">
+        <div class="absolute inset-0 ">
+            <img class="w-full h-full object-cover opacity-10" src="./assets/pages/widget/images/world_map.svg"
+                alt="Dotted map SVG">
+        </div>
+
+        <p
+            class="max-w-7xl mx-auto relative text-lg font-medium leading-loose text-gray-800 dark:text-gray-200 sm:text-xl lg:text-2xl">
+            The beauty of Bromo Mountain lies in its stunning landscapes, ranging from vast volcanic craters to
+            picturesque savannahs and lush forests. The mountain is surrounded by a sea of sand, which gives it
+            a surreal, otherworldly quality that is truly breathtaking.
+        </p>
+    </section>
+
+    <!-- Section: Villas & hotels selection -->
+    <section id="widget7-villas" class="bg-white px-4 py-12 dark:bg-[#05070d] sm:px-6 sm:py-16 md:px-8 lg:px-12">
+        <div class="mx-auto w-full max-w-7xl">
+            <div class="mx-auto max-w-4xl text-center">
+                <h2
+                    class="text-4xl font-semibold tracking-tight text-gray-900 dark:text-gray-100 sm:text-5xl lg:text-6xl">
+                    A Selection Of Exceptional
+                    <span class="block">Villas And Hotels</span>
+                </h2>
+
+                <!-- Search form (pattern borrowed from catalogue hero, adapted to design) -->
+                <form class="mt-7 flex flex-col items-stretch justify-center gap-3 sm:items-center">
+                    <div
+                        class="inline-flex w-full max-w-3xl flex-col gap-2 rounded-2xl sm:flex-row sm:items-center sm:rounded-full">
+
+                        <!-- Date -->
+                        <div class="relative w-full sm:w-[220px]">
+                            <button type="button" id="date-picker-btn" aria-haspopup="dialog" aria-expanded="false"
+                                class="flex w-full items-center gap-2 rounded-full border border-gray-200 bg-white px-4 py-3 text-left text-sm font-medium text-gray-900 shadow-sm transition-colors hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-black/10 dark:border-white/10 dark:bg-white/5 dark:text-gray-100 dark:hover:bg-white/10 dark:focus:ring-white/10">
+                                <span class="text-gray-400 dark:text-gray-500">
+                                    <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                                        aria-hidden="true">
+                                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2" stroke-width="2"></rect>
+                                        <line x1="16" y1="2" x2="16" y2="6" stroke-width="2" stroke-linecap="round">
+                                        </line>
+                                        <line x1="8" y1="2" x2="8" y2="6" stroke-width="2" stroke-linecap="round">
+                                        </line>
+                                        <line x1="3" y1="10" x2="21" y2="10" stroke-width="2"></line>
+                                    </svg>
+                                </span>
+                                <span id="selected-dates"
+                                    class="flex-1 truncate text-gray-600 dark:text-gray-300">Date</span>
+                                <svg class="h-4 w-4 text-gray-400" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="2" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6" />
+                                </svg>
+                            </button>
+                        </div>
+
+                        <!-- Budget -->
+                        <div class="relative w-full sm:w-[220px]" data-budget-dd>
+                            <button type="button" aria-haspopup="listbox" aria-expanded="false" data-trigger
+                                class="flex w-full items-center gap-2 rounded-full border border-gray-200 bg-white px-4 py-3 text-left text-sm font-medium text-gray-900 shadow-sm transition-colors hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-black/10 dark:border-white/10 dark:bg-white/5 dark:text-gray-100 dark:hover:bg-white/10 dark:focus:ring-white/10">
+                                <span class="text-gray-400 dark:text-gray-500">
+                                    <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="1.8" aria-hidden="true">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 7h18v10H3V7Z" />
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M7 7V5h10v2" />
+                                        <path stroke-linecap="round" stroke-linejoin="round"
+                                            d="M8 12h.01M12 12h.01M16 12h.01" />
+                                    </svg>
+                                </span>
+                                <span
+                                    class="flex-1 truncate select-label text-gray-600 dark:text-gray-300">Budget</span>
+                                <svg class="h-4 w-4 text-gray-400 transition-transform duration-200" data-chevron
+                                    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                    aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6" />
+                                </svg>
+                            </button>
+
+                            <div data-menu
+                                class="hidden absolute left-0 top-[calc(100%+10px)] z-30 w-full rounded-2xl border border-gray-200 bg-white p-2 shadow-lg dark:border-white/10 dark:bg-[#0a0e1a]">
+                                <ul class="max-h-60 overflow-auto overscroll-contain py-1" role="listbox">
+                                    <li>
+                                        <button type="button" role="option" data-value="$100 - $250"
+                                            class="w-full rounded-full px-4 py-2 text-left text-sm font-medium text-gray-900 hover:bg-gray-100 dark:text-gray-100 dark:hover:bg-white/10">$100
+                                            - $250</button>
+                                    </li>
+                                    <li>
+                                        <button type="button" role="option" data-value="$250 - $500"
+                                            class="w-full rounded-full px-4 py-2 text-left text-sm font-medium text-gray-900 hover:bg-gray-100 dark:text-gray-100 dark:hover:bg-white/10">$250
+                                            - $500</button>
+                                    </li>
+                                    <li>
+                                        <button type="button" role="option" data-value="$500 - $900"
+                                            class="w-full rounded-full px-4 py-2 text-left text-sm font-medium text-gray-900 hover:bg-gray-100 dark:text-gray-100 dark:hover:bg-white/10">$500
+                                            - $900</button>
+                                    </li>
+                                    <li>
+                                        <button type="button" role="option" data-value="$900+"
+                                            class="w-full rounded-full px-4 py-2 text-left text-sm font-medium text-gray-900 hover:bg-gray-100 dark:text-gray-100 dark:hover:bg-white/10">$900+</button>
+                                    </li>
+                                </ul>
+                            </div>
+                            <input type="hidden" name="budget" value="Budget" />
+                        </div>
+
+                        <!-- Guest (people dropdown reused from catalogue JS) -->
+                        <div class="relative w-full sm:w-[220px]" data-people-dd>
+                            <div class="relative">
+                                <button type="button" aria-haspopup="listbox" aria-expanded="false" data-trigger
+                                    class="flex w-full items-center gap-2 rounded-full border border-gray-200 bg-white px-4 py-3 text-left text-sm font-medium text-gray-900 shadow-sm transition-colors hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-black/10 dark:border-white/10 dark:bg-white/5 dark:text-gray-100 dark:hover:bg-white/10 dark:focus:ring-white/10">
+                                    <span class="text-gray-400 dark:text-gray-500">
+                                        <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.8"
+                                            viewBox="0 0 24 24" aria-hidden="true">
+                                            <path stroke-linecap="round" stroke-linejoin="round"
+                                                d="M16 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM6 21a6 6 0 1 1 12 0" />
+                                        </svg>
+                                    </span>
+                                    <span
+                                        class="flex-1 truncate select-label text-gray-600 dark:text-gray-300">Guest</span>
+                                    <svg class="h-4 w-4 text-gray-400 transition-transform duration-200" data-chevron
+                                        fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"
+                                        aria-hidden="true">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6" />
+                                    </svg>
+                                </button>
+
+                                <div data-menu
+                                    class="hidden absolute left-0 top-[calc(100%+10px)] z-30 w-full rounded-2xl border border-gray-200 bg-white p-2 shadow-lg dark:border-white/10 dark:bg-[#0a0e1a]">
+                                    <ul class="max-h-60 overflow-auto overscroll-contain py-1" role="listbox">
+                                        <li><button type="button" role="option" data-value="1 Guest"
+                                                class="w-full rounded-full px-4 py-2 text-left text-sm font-medium text-gray-900 hover:bg-gray-100 dark:text-gray-100 dark:hover:bg-white/10">1
+                                                Guest</button></li>
+                                        <li><button type="button" role="option" data-value="2 Guests"
+                                                aria-selected="true"
+                                                class="w-full rounded-full bg-black px-4 py-2 text-left text-sm font-medium text-white dark:bg-white dark:text-black">2
+                                                Guests</button></li>
+                                        <li><button type="button" role="option" data-value="3 Guests"
+                                                class="w-full rounded-full px-4 py-2 text-left text-sm font-medium text-gray-900 hover:bg-gray-100 dark:text-gray-100 dark:hover:bg-white/10">3
+                                                Guests</button></li>
+                                        <li><button type="button" role="option" data-value="4 Guests"
+                                                class="w-full rounded-full px-4 py-2 text-left text-sm font-medium text-gray-900 hover:bg-gray-100 dark:text-gray-100 dark:hover:bg-white/10">4
+                                                Guests</button></li>
+                                    </ul>
+                                </div>
+                                <input type="hidden" name="people" value="2 Guests" />
+                            </div>
+                        </div>
+
+                        <!-- Submit -->
+                        <button type="submit"
+                            class="inline-flex min-h-[46px] w-full items-center justify-center rounded-full bg-gray-900 px-7 text-sm font-medium text-white shadow-sm transition-colors hover:bg-gray-800 dark:bg-white dark:text-gray-900 dark:hover:bg-gray-100 sm:w-auto">
+                            Search
+                        </button>
+                    </div>
+                </form>
+
+                <!-- Filter chips -->
+                <div class="mt-8 flex justify-center">
+                    <div class="widget7-scrollbar-hide flex max-w-3xl flex-nowrap gap-2 overflow-x-auto px-1">
+                        <button type="button"
+                            class="shrink-0 rounded-full bg-gray-900 px-4 py-2 text-xs font-medium text-white dark:bg-white dark:text-gray-900">All</button>
+                        <button type="button"
+                            class="shrink-0 rounded-full bg-gray-100 px-4 py-2 text-xs font-medium text-gray-700 hover:bg-gray-200 dark:bg-white/10 dark:text-gray-200 dark:hover:bg-white/15">Resort</button>
+                        <button type="button"
+                            class="shrink-0 rounded-full bg-gray-100 px-4 py-2 text-xs font-medium text-gray-700 hover:bg-gray-200 dark:bg-white/10 dark:text-gray-200 dark:hover:bg-white/15">Villa</button>
+                        <button type="button"
+                            class="shrink-0 rounded-full bg-gray-100 px-4 py-2 text-xs font-medium text-gray-700 hover:bg-gray-200 dark:bg-white/10 dark:text-gray-200 dark:hover:bg-white/15">Hotel</button>
+                        <button type="button"
+                            class="shrink-0 rounded-full bg-gray-100 px-4 py-2 text-xs font-medium text-gray-700 hover:bg-gray-200 dark:bg-white/10 dark:text-gray-200 dark:hover:bg-white/15">Cottage</button>
+                        <button type="button"
+                            class="shrink-0 rounded-full bg-gray-100 px-4 py-2 text-xs font-medium text-gray-700 hover:bg-gray-200 dark:bg-white/10 dark:text-gray-200 dark:hover:bg-white/15">Homestay</button>
+                        <button type="button"
+                            class="shrink-0 rounded-full bg-gray-100 px-4 py-2 text-xs font-medium text-gray-700 hover:bg-gray-200 dark:bg-white/10 dark:text-gray-200 dark:hover:bg-white/15">Guesthouse</button>
+                        <button type="button"
+                            class="shrink-0 rounded-full bg-gray-100 px-4 py-2 text-xs font-medium text-gray-700 hover:bg-gray-200 dark:bg-white/10 dark:text-gray-200 dark:hover:bg-white/15">Eco
+                            Lodge</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Cards -->
+            <div class="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                <!-- Card 1 -->
+                <article class="group relative overflow-hidden rounded-[28px] bg-gray-900 shadow-lg">
+                    <img src="./assets/pages/product/images/1.jpg" alt="Bromo Valley Villas"
+                        class="absolute inset-0 h-full w-full object-cover" />
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-black/30"></div>
+
+                    <div
+                        class="absolute right-4 top-4 inline-flex items-center gap-1.5 rounded-full bg-black/45 px-3 py-1 text-sm font-semibold text-white backdrop-blur-sm">
+                        <svg class="h-4.5 w-4.5 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"
+                            aria-hidden="true">
+                            <path
+                                d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z">
+                            </path>
+                        </svg>
+                        4.9
+                    </div>
+
+                    <div class="relative flex min-h-[320px] flex-col justify-end p-5 sm:min-h-[360px] lg:min-h-[400px]">
+                        <div class="flex items-end justify-between gap-4">
+                            <div class="min-w-0">
+                                <h3 class="truncate text-lg font-medium text-white sm:text-xl">Bromo Valley Villas
+                                </h3>
+                                <p class="mt-2 inline-flex items-center gap-1.5 text-base text-white/90">
+                                    <svg class="h-4.5 w-4.5 text-white/80" fill="none" stroke="currentColor"
+                                        viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z">
+                                        </path>
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                    </svg>
+                                    East Java, Indonesia
+                                </p>
+                            </div>
+
+                            <p class="shrink-0 text-3xl font-medium text-white">$280</p>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Card 2 -->
+                <article class="group relative overflow-hidden rounded-[28px] bg-gray-900 shadow-lg">
+                    <img src="./assets/pages/product/images/2.jpg" alt="Bromo Valley Villas"
+                        class="absolute inset-0 h-full w-full object-cover" />
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-black/30"></div>
+
+                    <div
+                        class="absolute right-4 top-4 inline-flex items-center gap-1.5 rounded-full bg-black/45 px-3 py-1 text-sm font-semibold text-white backdrop-blur-sm">
+                        <svg class="h-4.5 w-4.5 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"
+                            aria-hidden="true">
+                            <path
+                                d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z">
+                            </path>
+                        </svg>
+                        4.9
+                    </div>
+
+                    <div class="relative flex min-h-[320px] flex-col justify-end p-5 sm:min-h-[360px] lg:min-h-[400px]">
+                        <div class="flex items-end justify-between gap-4">
+                            <div class="min-w-0">
+                                <h3 class="truncate text-lg font-medium text-white sm:text-xl">Bromo Valley Villas
+                                </h3>
+                                <p class="mt-2 inline-flex items-center gap-1.5 text-base text-white/90">
+                                    <svg class="h-4.5 w-4.5 text-white/80" fill="none" stroke="currentColor"
+                                        viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z">
+                                        </path>
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                    </svg>
+                                    East Java, Indonesia
+                                </p>
+                            </div>
+
+                            <p class="shrink-0 text-3xl font-medium text-white">$280</p>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Card 3 -->
+                <article class="group relative overflow-hidden rounded-[28px] bg-gray-900 shadow-lg">
+                    <img src="./assets/pages/product/images/3.jpg" alt="Bromo Valley Villas"
+                        class="absolute inset-0 h-full w-full object-cover" />
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-black/30"></div>
+
+                    <div
+                        class="absolute right-4 top-4 inline-flex items-center gap-1.5 rounded-full bg-black/45 px-3 py-1 text-sm font-semibold text-white backdrop-blur-sm">
+                        <svg class="h-4.5 w-4.5 text-yellow-400" fill="currentColor" viewBox="0 0 20 20"
+                            aria-hidden="true">
+                            <path
+                                d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z">
+                            </path>
+                        </svg>
+                        4.9
+                    </div>
+
+                    <div class="relative flex min-h-[320px] flex-col justify-end p-5 sm:min-h-[360px] lg:min-h-[400px]">
+                        <div class="flex items-end justify-between gap-4">
+                            <div class="min-w-0">
+                                <h3 class="truncate text-lg font-medium text-white sm:text-xl">Bromo Valley Villas
+                                </h3>
+                                <p class="mt-2 inline-flex items-center gap-1.5 text-base text-white/90">
+                                    <svg class="h-4.5 w-4.5 text-white/80" fill="none" stroke="currentColor"
+                                        viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z">
+                                        </path>
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                    </svg>
+                                    East Java, Indonesia
+                                </p>
+                            </div>
+
+                            <p class="shrink-0 text-3xl font-medium text-white">$280</p>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Hero cutout section -->
+    <section class="relative mt-16 px-4 sm:mt-20 sm:px-6 lg:px-6">
+        <div class="w-full">
+            <div class="relative overflow-hidden rounded-3xl sm:rounded-[56px] min-h-[440px] sm:min-h-[500px] lg:h-[82vh] lg:min-h-[640px]"
+                data-bg-container>
+                <img src="./assets/pages/home/images/mountain-bromo.webp" alt="Mountain landscape" data-bg-image
+                    class="absolute inset-0 h-full w-full object-cover grayscale brightness-75" />
+                <div class="absolute inset-0 bg-black/25"></div>
+
+                <div class="relative p-6 pb-[270px] sm:p-10 sm:pb-[320px] lg:p-12 lg:pb-12">
+                    <h2 class="text-3xl font-medium tracking-tight text-white sm:text-5xl lg:text-6xl">
+                        <span class="lg:block lg:leading-none">Enjoy Your</span>
+                        <span class="lg:mt-6 lg:block lg:leading-none">Travel</span>
+                    </h2>
+                </div>
+
+                <!-- Masked window (anchored to the hero container) -->
+                <div class="absolute bottom-6 left-6 right-6 z-10 h-[220px] overflow-hidden rounded-[24px] ring-2 ring-white/20 sm:bottom-10 sm:left-10 sm:right-10 sm:h-[250px] md:h-[280px] lg:bottom-12 lg:left-auto lg:right-12 lg:h-[320px] lg:w-[560px] lg:rounded-[28px]"
+                    data-bg-window>
+                    <img alt="" aria-hidden="true" data-bg-clone
+                        class="pointer-events-none absolute left-0 top-0 block max-w-none select-none" />
+
+                    <div class="absolute inset-0 rounded-[24px] ring-1 ring-black/25 lg:rounded-[28px]"></div>
+
+                    <div
+                        class="absolute bottom-5 left-5 rounded-full bg-gray-400/70 px-5 py-2.5 text-center text-[11px] font-medium text-white ring-1 ring-white/15 sm:bottom-6 sm:left-6 sm:px-6 sm:py-3 sm:text-xs">
+                        <div class="leading-tight">Gunung Batok</div>
+                        <div class="mt-1 leading-tight text-white/90">MT +2400</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Travel Blog section -->
+    <section class="relative mt-16 px-4 sm:mt-20 sm:px-6 lg:px-6">
+        <div class="mx-auto w-full max-w-6xl">
+            <div class="grid grid-cols-1 gap-8 lg:grid-cols-2 lg:items-start lg:gap-16">
+                <h2
+                    class="max-w-[520px] text-4xl font-semibold leading-[1.05] tracking-tight text-gray-900 dark:text-gray-100 sm:text-5xl">
+                    Travel Blog<br />Around Bromo
+                </h2>
+
+                <div class="lg:justify-self-end">
+                    <p class="max-w-[380px] text-sm leading-relaxed text-gray-500 dark:text-gray-300">
+                        This blog features beautiful photographs and personal experiences, providing insights into the
+                        local culture and customs, and inspiring travel enthusiasts to explore this enchanting
+                        destination.
+                    </p>
+                    <div class="mt-4 flex items-center gap-3">
+                        <a href="#"
+                            class="inline-flex h-9 items-center justify-center rounded-full bg-gray-900 px-5 text-xs font-medium text-white shadow-sm transition-colors hover:bg-gray-800 dark:bg-white dark:text-gray-900 dark:hover:bg-gray-100">
+                            Reminder me
+                        </a>
+                        <a href="#"
+                            class="inline-flex h-9 items-center justify-center rounded-full border border-black/20 bg-white px-5 text-xs font-medium text-gray-900 transition-colors hover:bg-gray-50 dark:border-white/25 dark:bg-transparent dark:text-gray-100 dark:hover:bg-white/10">
+                            Learn More
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-3 lg:gap-10">
+                <!-- Left: big card -->
+                <article class="lg:col-span-2">
+                    <img src="./assets/pages/home/images/group.webp" alt="Exploring Local Culture and Traditions"
+                        class="aspect-[16/10] w-full rounded-[28px] object-cover" loading="lazy" />
+
+                    <p class="mt-5 text-[11px] font-medium tracking-[0.35em] text-gray-500 dark:text-gray-400">
+                        TRAVEL
+                    </p>
+                    <h3 class="mt-2 text-2xl font-semibold leading-snug text-gray-900 dark:text-gray-100 sm:text-3xl">
+                        Exploring Local Culture and Traditions
+                    </h3>
+
+                    <div class="mt-5 flex items-center gap-3">
+                        <img src="./assets/pages/product/icons/user-icon.png" alt="Pambudi Smith"
+                            class="h-10 w-10 rounded-full bg-gray-100 object-contain p-2 ring-1 ring-black/10 dark:bg-white/10 dark:ring-white/15" />
+                        <div class="leading-tight">
+                            <p class="text-sm font-semibold text-gray-900 dark:text-gray-100">Pambudi Smith</p>
+                            <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">10th May 2023</p>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Right: two small cards -->
+                <div class="flex flex-col gap-8">
+                    <article>
+                        <img src="./assets/pages/home/images/mountain-bromo.webp" alt="The Beauty of the Sea of Sand"
+                            class="aspect-[16/10] w-full rounded-[24px] object-cover" loading="lazy" />
+                        <p class="mt-5 text-[11px] font-medium tracking-[0.35em] text-gray-500 dark:text-gray-400">
+                            TRAVEL
+                        </p>
+                        <h3 class="mt-2 text-2xl font-semibold leading-snug text-gray-900 dark:text-gray-100">
+                            The Beauty of the Sea of Sand
+                        </h3>
+                    </article>
+
+                    <article>
+                        <img src="./assets/pages/home/images/mountain-fuji.webp" alt="Sunrise in Bromo Tengger Semeru"
+                            class="aspect-[16/10] w-full rounded-[24px] object-cover" loading="lazy" />
+                        <p class="mt-5 text-[11px] font-medium tracking-[0.35em] text-gray-500 dark:text-gray-400">
+                            TRAVEL
+                        </p>
+                        <h3 class="mt-2 text-2xl font-semibold leading-snug text-gray-900 dark:text-gray-100">
+                            Sunrise in Bromo Tengger Semeru
+                        </h3>
+                    </article>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script type="module">
+        import {
+            initDateRangePicker,
+            initPeopleDropdown,
+        } from "./modules/pages/catalogue/search.js";
+
+        const initBudgetDropdown = () => {
+            const wrap = document.querySelector("[data-budget-dd]");
+            if (!wrap) return;
+            const trigger = wrap.querySelector("[data-trigger]");
+            const menu = wrap.querySelector("[data-menu]");
+            const chevron = wrap.querySelector("[data-chevron]");
+            const input = wrap.querySelector('input[name="budget"]');
+            const label = wrap.querySelector(".select-label");
+
+            const set = (open) => {
+                menu.classList.toggle("hidden", !open);
+                trigger.setAttribute("aria-expanded", open);
+                chevron.classList.toggle("rotate-180", open);
+            };
+
+            trigger.addEventListener("click", () => {
+                set(trigger.getAttribute("aria-expanded") !== "true");
+            });
+
+            menu.addEventListener("click", (e) => {
+                const button = e.target.closest('button[role="option"]');
+                if (!button) return;
+                const value = button.dataset.value;
+                label.textContent = value;
+                input.value = value;
+                set(false);
+            });
+
+            document.addEventListener("click", (e) => {
+                if (!wrap.contains(e.target)) set(false);
+            });
+            document.addEventListener("keydown", (e) => {
+                if (e.key === "Escape") set(false);
+            });
+        };
+
+        document.addEventListener("DOMContentLoaded", () => {
+            initDateRangePicker();
+            initPeopleDropdown();
+            initBudgetDropdown();
+        });
+    </script>
+
+</body>
+
+</html>
