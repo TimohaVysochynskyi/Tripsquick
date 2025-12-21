@@ -89,21 +89,18 @@ export const initDateRangePicker = () => {
       const dayCell = document.createElement("button");
       dayCell.textContent = day;
       dayCell.className =
-        "h-8 sm:h-10 w-full rounded-md sm:rounded-lg text-xs sm:text-sm font-medium transition-colors cursor-pointer hover:bg-gray-100";
+        "h-8 w-full cursor-pointer rounded-md text-xs font-medium text-gray-900 transition-colors hover:bg-gray-100 dark:text-gray-100 dark:hover:bg-white/10 sm:h-10 sm:rounded-lg sm:text-sm";
 
-      const isStart =
-        startDate && dayDate.toDateString() === startDate.toDateString();
-      const isEnd =
-        endDate && dayDate.toDateString() === endDate.toDateString();
-      const isInRange =
-        startDate && endDate && dayDate > startDate && dayDate < endDate;
+      const isStart = startDate && dayDate.toDateString() === startDate.toDateString();
+      const isEnd = endDate && dayDate.toDateString() === endDate.toDateString();
+      const isInRange = startDate && endDate && dayDate > startDate && dayDate < endDate;
 
       if (isStart || isEnd) {
         dayCell.className =
-          "h-8 sm:h-10 w-full rounded-md sm:rounded-lg text-xs sm:text-sm font-medium bg-gray-900 text-white cursor-pointer";
+          "h-8 w-full cursor-pointer rounded-md bg-gray-900 text-xs font-medium text-white dark:bg-white dark:text-gray-900 sm:h-10 sm:rounded-lg sm:text-sm";
       } else if (isInRange) {
         dayCell.className =
-          "h-8 sm:h-10 w-full rounded-md sm:rounded-lg text-xs sm:text-sm font-medium bg-gray-200 text-gray-900 cursor-pointer";
+          "h-8 w-full cursor-pointer rounded-md bg-gray-200 text-xs font-medium text-gray-900 dark:bg-white/10 dark:text-gray-100 sm:h-10 sm:rounded-lg sm:text-sm";
       }
 
       dayCell.addEventListener("click", () => {
@@ -183,9 +180,7 @@ export const initPeopleDropdown = () => {
     trigger.setAttribute("aria-expanded", open);
     chevron.classList.toggle("rotate-180", open);
   };
-  trigger.addEventListener("click", () =>
-    set(trigger.getAttribute("aria-expanded") !== "true")
-  );
+  trigger.addEventListener("click", () => set(trigger.getAttribute("aria-expanded") !== "true"));
   menu.addEventListener("click", (e) => {
     const b = e.target.closest('button[role="option"]');
     if (!b) return;

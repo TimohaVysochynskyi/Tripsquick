@@ -14,6 +14,17 @@
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
     <script defer type="module" src="./script-widget.js"></script>
 
+    <style>
+        .widget7-scrollbar-hide {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        .widget7-scrollbar-hide::-webkit-scrollbar {
+            display: none;
+        }
+    </style>
+
     <script>
         (function () {
             try {
@@ -33,39 +44,39 @@
 
     <!-- Date Range Picker Overlay -->
     <div id="date-picker-overlay"
-        class="fixed inset-0 invisible z-50 bg-black/50 dark:bg-black/70 opacity-0 backdrop-blur-sm transition-all duration-300 ease-in-out pointer-events-none">
+        class="pointer-events-none invisible fixed inset-0 z-50 bg-black/50 opacity-0 backdrop-blur-sm transition-all duration-300 ease-in-out dark:bg-black/70">
         <div id="date-picker-popup"
-            class="absolute left-1/2 top-1/2 px-4 max-w-md w-full opacity-0 transition-all duration-300 ease-out scale-95 -translate-x-1/2 -translate-y-1/2">
-            <div class="p-4 sm:p-6 md:p-8 w-full bg-white dark:bg-[#0a0e1a] rounded-xl sm:rounded-2xl shadow-2xl">
-                <div class="flex items-center justify-between mb-4 sm:mb-6">
-                    <h3 class="font-semibold text-gray-900 text-lg dark:text-gray-100 sm:text-xl md:text-2xl">
+            class="absolute left-1/2 top-1/2 w-full max-w-md -translate-x-1/2 -translate-y-1/2 scale-95 px-4 opacity-0 transition-all duration-300 ease-out">
+            <div
+                class="max-h-[calc(100vh-2rem)] w-full overflow-auto rounded-xl bg-white p-4 shadow-2xl dark:bg-[#0a0e1a] sm:rounded-2xl sm:p-6 md:p-8">
+                <div class="mb-4 flex items-center justify-between sm:mb-6">
+                    <h3 class="text-lg font-semibold text-gray-900 dark:text-gray-100 sm:text-xl md:text-2xl">
                         Select Date Range
                     </h3>
                     <button id="date-picker-close"
-                        class="flex flex-shrink-0 items-center justify-center w-8 h-8 text-gray-900 dark:text-gray-100 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-full hover:opacity-70 transition-all duration-200 cursor-pointer"
+                        class="flex h-8 w-8 flex-shrink-0 cursor-pointer items-center justify-center rounded-full text-gray-900 transition-all duration-200 hover:bg-gray-100 hover:opacity-70 dark:text-gray-100 dark:hover:bg-gray-800"
                         aria-label="Close date picker">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
                         </svg>
                     </button>
                 </div>
                 <!-- Calendar Navigation -->
-                <div class="flex items-center justify-between mb-3 sm:mb-4">
+                <div class="mb-3 flex items-center justify-between sm:mb-4">
                     <button id="prev-month"
-                        class="flex items-center justify-center w-8 sm:w-9 h-8 sm:h-9 text-gray-900 dark:text-gray-100 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-full hover:opacity-70 transition-all duration-200 cursor-pointer"
+                        class="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full text-gray-900 transition-all duration-200 hover:bg-gray-100 hover:opacity-70 dark:text-gray-100 dark:hover:bg-gray-800 sm:h-9 sm:w-9"
                         aria-label="Previous month">
-                        <svg class="w-4 sm:w-5 h-4 sm:h-5" fill="none" stroke="currentColor" stroke-width="2"
+                        <svg class="h-4 w-4 sm:h-5 sm:w-5" fill="none" stroke="currentColor" stroke-width="2"
                             viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
                         </svg>
                     </button>
                     <span id="calendar-month-year"
-                        class="font-semibold text-base text-gray-900 dark:text-gray-100 sm:text-lg">May
-                        2025</span>
+                        class="text-base font-semibold text-gray-900 dark:text-gray-100 sm:text-lg">May 2025</span>
                     <button id="next-month"
-                        class="flex items-center justify-center w-8 sm:w-9 h-8 sm:h-9 text-gray-900 dark:text-gray-100 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-full hover:opacity-70 transition-all duration-200 cursor-pointer"
+                        class="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full text-gray-900 transition-all duration-200 hover:bg-gray-100 hover:opacity-70 dark:text-gray-100 dark:hover:bg-gray-800 sm:h-9 sm:w-9"
                         aria-label="Next month">
-                        <svg class="w-4 sm:w-5 h-4 sm:h-5" fill="none" stroke="currentColor" stroke-width="2"
+                        <svg class="h-4 w-4 sm:h-5 sm:w-5" fill="none" stroke="currentColor" stroke-width="2"
                             viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
                         </svg>
@@ -75,20 +86,27 @@
                 <!-- Calendar Grid -->
                 <div class="mb-4 sm:mb-6">
                     <!-- Day Headers -->
-                    <div class="grid grid-cols-7 gap-0.5 sm:gap-1 mb-1 sm:mb-2">
-                        <div class="py-1 sm:py-2 font-semibold text-center text-gray-500 text-xs dark:text-gray-400">Su
+                    <div class="mb-1 grid grid-cols-7 gap-0.5 sm:mb-2 sm:gap-1">
+                        <div class="py-1 text-center text-xs font-semibold text-gray-500 dark:text-gray-400 sm:py-2">
+                            Su
                         </div>
-                        <div class="py-1 sm:py-2 font-semibold text-center text-gray-500 text-xs dark:text-gray-400">Mo
+                        <div class="py-1 text-center text-xs font-semibold text-gray-500 dark:text-gray-400 sm:py-2">
+                            Mo
                         </div>
-                        <div class="py-1 sm:py-2 font-semibold text-center text-gray-500 text-xs dark:text-gray-400">Tu
+                        <div class="py-1 text-center text-xs font-semibold text-gray-500 dark:text-gray-400 sm:py-2">
+                            Tu
                         </div>
-                        <div class="py-1 sm:py-2 font-semibold text-center text-gray-500 text-xs dark:text-gray-400">We
+                        <div class="py-1 text-center text-xs font-semibold text-gray-500 dark:text-gray-400 sm:py-2">
+                            We
                         </div>
-                        <div class="py-1 sm:py-2 font-semibold text-center text-gray-500 text-xs dark:text-gray-400">Th
+                        <div class="py-1 text-center text-xs font-semibold text-gray-500 dark:text-gray-400 sm:py-2">
+                            Th
                         </div>
-                        <div class="py-1 sm:py-2 font-semibold text-center text-gray-500 text-xs dark:text-gray-400">Fr
+                        <div class="py-1 text-center text-xs font-semibold text-gray-500 dark:text-gray-400 sm:py-2">
+                            Fr
                         </div>
-                        <div class="py-1 sm:py-2 font-semibold text-center text-gray-500 text-xs dark:text-gray-400">Sa
+                        <div class="py-1 text-center text-xs font-semibold text-gray-500 dark:text-gray-400 sm:py-2">
+                            Sa
                         </div>
                     </div>
                     <!-- Calendar Days -->
@@ -96,10 +114,10 @@
                 </div>
 
                 <!-- Selected Range Display -->
-                <div class="p-3 sm:p-4 mb-3 sm:mb-4 bg-gray-50 dark:bg-gray-800/50 rounded-lg sm:rounded-xl">
-                    <p class="mb-1 text-gray-600 text-xs dark:text-gray-400 sm:text-sm">Selected Range:</p>
+                <div class="mb-3 rounded-lg bg-gray-50 p-3 dark:bg-gray-800/50 sm:mb-4 sm:rounded-xl sm:p-4">
+                    <p class="mb-1 text-xs text-gray-600 dark:text-gray-400 sm:text-sm">Selected Range:</p>
                     <p id="range-display"
-                        class="font-semibold text-gray-900 text-sm dark:text-gray-100 sm:text-base md:text-lg">
+                        class="text-sm font-semibold text-gray-900 dark:text-gray-100 sm:text-base md:text-lg">
                         May 15 - 22, 2025
                     </p>
                 </div>
@@ -107,11 +125,11 @@
                 <!-- Action Buttons -->
                 <div class="flex gap-2 sm:gap-3">
                     <button id="date-picker-cancel"
-                        class="flex-1 px-4 py-2.5 sm:px-6 sm:py-3 font-medium text-gray-700 text-sm dark:text-gray-300 sm:text-base bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 rounded-full transition-all duration-200 cursor-pointer">
+                        class="flex-1 cursor-pointer rounded-full bg-gray-100 px-4 py-2.5 text-sm font-medium text-gray-700 transition-all duration-200 hover:bg-gray-200 dark:bg-gray-800 dark:text-gray-300 dark:hover:bg-gray-700 sm:px-6 sm:py-3 sm:text-base">
                         Cancel
                     </button>
                     <button id="date-picker-apply"
-                        class="flex-1 px-4 py-2.5 sm:px-6 sm:py-3 font-medium text-sm text-white dark:text-gray-900 sm:text-base bg-gray-900 dark:bg-white hover:bg-gray-800 dark:hover:bg-gray-100 rounded-full transition-all duration-200 cursor-pointer">
+                        class="flex-1 cursor-pointer rounded-full bg-gray-900 px-4 py-2.5 text-sm font-medium text-white transition-all duration-200 hover:bg-gray-800 dark:bg-white dark:text-gray-900 dark:hover:bg-gray-100 sm:px-6 sm:py-3 sm:text-base">
                         Apply
                     </button>
                 </div>
@@ -121,17 +139,17 @@
 
     <!-- Section: Dotted map text -->
     <section
-        class="relative overflow-hidden bg-gray-50 dark:bg-white/5 sm:px-8 md:px-10 xl:px-16 py-8 sm:py-10 md:py-12">
-        <div class="absolute inset-0 ">
-            <img class="w-full h-full object-cover opacity-10" src="./assets/pages/widget/images/world_map.svg"
-                alt="Dotted map SVG">
+        class="relative overflow-hidden bg-gray-50 px-4 py-8 dark:bg-white/5 sm:px-8 sm:py-10 md:px-10 md:py-12 xl:px-16">
+        <div class="absolute inset-0">
+            <img class="h-full w-full object-cover opacity-10" src="./assets/pages/widget/images/world_map.svg"
+                alt="Dotted map SVG" />
         </div>
 
         <p
-            class="max-w-7xl mx-auto relative text-lg font-medium leading-loose text-gray-800 dark:text-gray-200 sm:text-xl lg:text-2xl">
-            The beauty of Bromo Mountain lies in its stunning landscapes, ranging from vast volcanic craters to
-            picturesque savannahs and lush forests. The mountain is surrounded by a sea of sand, which gives it
-            a surreal, otherworldly quality that is truly breathtaking.
+            class="relative mx-auto max-w-7xl text-base font-medium leading-relaxed text-gray-800 dark:text-gray-200 sm:text-lg sm:leading-loose lg:text-xl">
+            The beauty of Bromo Mountain lies in its stunning landscapes, ranging from vast volcanic
+            craters to picturesque savannahs and lush forests. The mountain is surrounded by a sea of
+            sand, which gives it a surreal, otherworldly quality that is truly breathtaking.
         </p>
     </section>
 
@@ -149,7 +167,6 @@
                 <form class="mt-7 flex flex-col items-stretch justify-center gap-3 sm:items-center">
                     <div
                         class="inline-flex w-full max-w-3xl flex-col gap-2 rounded-2xl sm:flex-row sm:items-center sm:rounded-full">
-
                         <!-- Date -->
                         <div class="relative w-full sm:w-[220px]">
                             <button type="button" id="date-picker-btn" aria-haspopup="dialog" aria-expanded="false"
@@ -188,7 +205,7 @@
                                     </svg>
                                 </span>
                                 <span
-                                    class="flex-1 truncate select-label text-gray-600 dark:text-gray-300">Budget</span>
+                                    class="select-label flex-1 truncate text-gray-600 dark:text-gray-300">Budget</span>
                                 <svg class="h-4 w-4 text-gray-400 transition-transform duration-200" data-chevron
                                     viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                                     aria-hidden="true">
@@ -197,26 +214,31 @@
                             </button>
 
                             <div data-menu
-                                class="hidden absolute left-0 top-[calc(100%+10px)] z-30 w-full rounded-2xl border border-gray-200 bg-white p-2 shadow-lg dark:border-white/10 dark:bg-[#0a0e1a]">
+                                class="absolute left-0 top-[calc(100%+10px)] z-30 hidden w-full rounded-2xl border border-gray-200 bg-white p-2 shadow-lg dark:border-white/10 dark:bg-[#0a0e1a]">
                                 <ul class="max-h-60 overflow-auto overscroll-contain py-1" role="listbox">
                                     <li>
                                         <button type="button" role="option" data-value="$100 - $250"
-                                            class="w-full rounded-full px-4 py-2 text-left text-sm font-medium text-gray-900 hover:bg-gray-100 dark:text-gray-100 dark:hover:bg-white/10">$100
-                                            - $250</button>
+                                            class="w-full rounded-full px-4 py-2 text-left text-sm font-medium text-gray-900 hover:bg-gray-100 dark:text-gray-100 dark:hover:bg-white/10">
+                                            $100 - $250
+                                        </button>
                                     </li>
                                     <li>
                                         <button type="button" role="option" data-value="$250 - $500"
-                                            class="w-full rounded-full px-4 py-2 text-left text-sm font-medium text-gray-900 hover:bg-gray-100 dark:text-gray-100 dark:hover:bg-white/10">$250
-                                            - $500</button>
+                                            class="w-full rounded-full px-4 py-2 text-left text-sm font-medium text-gray-900 hover:bg-gray-100 dark:text-gray-100 dark:hover:bg-white/10">
+                                            $250 - $500
+                                        </button>
                                     </li>
                                     <li>
                                         <button type="button" role="option" data-value="$500 - $900"
-                                            class="w-full rounded-full px-4 py-2 text-left text-sm font-medium text-gray-900 hover:bg-gray-100 dark:text-gray-100 dark:hover:bg-white/10">$500
-                                            - $900</button>
+                                            class="w-full rounded-full px-4 py-2 text-left text-sm font-medium text-gray-900 hover:bg-gray-100 dark:text-gray-100 dark:hover:bg-white/10">
+                                            $500 - $900
+                                        </button>
                                     </li>
                                     <li>
                                         <button type="button" role="option" data-value="$900+"
-                                            class="w-full rounded-full px-4 py-2 text-left text-sm font-medium text-gray-900 hover:bg-gray-100 dark:text-gray-100 dark:hover:bg-white/10">$900+</button>
+                                            class="w-full rounded-full px-4 py-2 text-left text-sm font-medium text-gray-900 hover:bg-gray-100 dark:text-gray-100 dark:hover:bg-white/10">
+                                            $900+
+                                        </button>
                                     </li>
                                 </ul>
                             </div>
@@ -236,7 +258,7 @@
                                         </svg>
                                     </span>
                                     <span
-                                        class="flex-1 truncate select-label text-gray-600 dark:text-gray-300">Guest</span>
+                                        class="select-label flex-1 truncate text-gray-600 dark:text-gray-300">Guest</span>
                                     <svg class="h-4 w-4 text-gray-400 transition-transform duration-200" data-chevron
                                         fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"
                                         aria-hidden="true">
@@ -245,21 +267,33 @@
                                 </button>
 
                                 <div data-menu
-                                    class="hidden absolute left-0 top-[calc(100%+10px)] z-30 w-full rounded-2xl border border-gray-200 bg-white p-2 shadow-lg dark:border-white/10 dark:bg-[#0a0e1a]">
+                                    class="absolute left-0 top-[calc(100%+10px)] z-30 hidden w-full rounded-2xl border border-gray-200 bg-white p-2 shadow-lg dark:border-white/10 dark:bg-[#0a0e1a]">
                                     <ul class="max-h-60 overflow-auto overscroll-contain py-1" role="listbox">
-                                        <li><button type="button" role="option" data-value="1 Guest"
-                                                class="w-full rounded-full px-4 py-2 text-left text-sm font-medium text-gray-900 hover:bg-gray-100 dark:text-gray-100 dark:hover:bg-white/10">1
-                                                Guest</button></li>
-                                        <li><button type="button" role="option" data-value="2 Guests"
+                                        <li>
+                                            <button type="button" role="option" data-value="1 Guest"
+                                                class="w-full rounded-full px-4 py-2 text-left text-sm font-medium text-gray-900 hover:bg-gray-100 dark:text-gray-100 dark:hover:bg-white/10">
+                                                1 Guest
+                                            </button>
+                                        </li>
+                                        <li>
+                                            <button type="button" role="option" data-value="2 Guests"
                                                 aria-selected="true"
-                                                class="w-full rounded-full bg-black px-4 py-2 text-left text-sm font-medium text-white dark:bg-white dark:text-black">2
-                                                Guests</button></li>
-                                        <li><button type="button" role="option" data-value="3 Guests"
-                                                class="w-full rounded-full px-4 py-2 text-left text-sm font-medium text-gray-900 hover:bg-gray-100 dark:text-gray-100 dark:hover:bg-white/10">3
-                                                Guests</button></li>
-                                        <li><button type="button" role="option" data-value="4 Guests"
-                                                class="w-full rounded-full px-4 py-2 text-left text-sm font-medium text-gray-900 hover:bg-gray-100 dark:text-gray-100 dark:hover:bg-white/10">4
-                                                Guests</button></li>
+                                                class="w-full rounded-full bg-black px-4 py-2 text-left text-sm font-medium text-white dark:bg-white dark:text-black">
+                                                2 Guests
+                                            </button>
+                                        </li>
+                                        <li>
+                                            <button type="button" role="option" data-value="3 Guests"
+                                                class="w-full rounded-full px-4 py-2 text-left text-sm font-medium text-gray-900 hover:bg-gray-100 dark:text-gray-100 dark:hover:bg-white/10">
+                                                3 Guests
+                                            </button>
+                                        </li>
+                                        <li>
+                                            <button type="button" role="option" data-value="4 Guests"
+                                                class="w-full rounded-full px-4 py-2 text-left text-sm font-medium text-gray-900 hover:bg-gray-100 dark:text-gray-100 dark:hover:bg-white/10">
+                                                4 Guests
+                                            </button>
+                                        </li>
                                     </ul>
                                 </div>
                                 <input type="hidden" name="people" value="2 Guests" />
@@ -276,24 +310,40 @@
 
                 <!-- Filter chips -->
                 <div class="mt-8 flex justify-center">
-                    <div class="widget7-scrollbar-hide flex max-w-3xl flex-nowrap gap-2 overflow-x-auto px-1">
+                    <div
+                        class="widget7-scrollbar-hide flex max-w-3xl touch-pan-x flex-wrap gap-2 overflow-x-auto overscroll-x-contain scroll-smooth px-1">
                         <button type="button"
-                            class="shrink-0 rounded-full bg-gray-900 px-4 py-2 text-xs font-medium text-white dark:bg-white dark:text-gray-900">All</button>
+                            class="shrink-0 rounded-full bg-gray-900 px-4 py-2 text-xs font-medium text-white dark:bg-white dark:text-gray-900">
+                            All
+                        </button>
                         <button type="button"
-                            class="shrink-0 rounded-full bg-gray-100 px-4 py-2 text-xs font-medium text-gray-700 hover:bg-gray-200 dark:bg-white/10 dark:text-gray-200 dark:hover:bg-white/15">Resort</button>
+                            class="shrink-0 rounded-full bg-gray-100 px-4 py-2 text-xs font-medium text-gray-700 hover:bg-gray-200 dark:bg-white/10 dark:text-gray-200 dark:hover:bg-white/15">
+                            Resort
+                        </button>
                         <button type="button"
-                            class="shrink-0 rounded-full bg-gray-100 px-4 py-2 text-xs font-medium text-gray-700 hover:bg-gray-200 dark:bg-white/10 dark:text-gray-200 dark:hover:bg-white/15">Villa</button>
+                            class="shrink-0 rounded-full bg-gray-100 px-4 py-2 text-xs font-medium text-gray-700 hover:bg-gray-200 dark:bg-white/10 dark:text-gray-200 dark:hover:bg-white/15">
+                            Villa
+                        </button>
                         <button type="button"
-                            class="shrink-0 rounded-full bg-gray-100 px-4 py-2 text-xs font-medium text-gray-700 hover:bg-gray-200 dark:bg-white/10 dark:text-gray-200 dark:hover:bg-white/15">Hotel</button>
+                            class="shrink-0 rounded-full bg-gray-100 px-4 py-2 text-xs font-medium text-gray-700 hover:bg-gray-200 dark:bg-white/10 dark:text-gray-200 dark:hover:bg-white/15">
+                            Hotel
+                        </button>
                         <button type="button"
-                            class="shrink-0 rounded-full bg-gray-100 px-4 py-2 text-xs font-medium text-gray-700 hover:bg-gray-200 dark:bg-white/10 dark:text-gray-200 dark:hover:bg-white/15">Cottage</button>
+                            class="shrink-0 rounded-full bg-gray-100 px-4 py-2 text-xs font-medium text-gray-700 hover:bg-gray-200 dark:bg-white/10 dark:text-gray-200 dark:hover:bg-white/15">
+                            Cottage
+                        </button>
                         <button type="button"
-                            class="shrink-0 rounded-full bg-gray-100 px-4 py-2 text-xs font-medium text-gray-700 hover:bg-gray-200 dark:bg-white/10 dark:text-gray-200 dark:hover:bg-white/15">Homestay</button>
+                            class="shrink-0 rounded-full bg-gray-100 px-4 py-2 text-xs font-medium text-gray-700 hover:bg-gray-200 dark:bg-white/10 dark:text-gray-200 dark:hover:bg-white/15">
+                            Homestay
+                        </button>
                         <button type="button"
-                            class="shrink-0 rounded-full bg-gray-100 px-4 py-2 text-xs font-medium text-gray-700 hover:bg-gray-200 dark:bg-white/10 dark:text-gray-200 dark:hover:bg-white/15">Guesthouse</button>
+                            class="shrink-0 rounded-full bg-gray-100 px-4 py-2 text-xs font-medium text-gray-700 hover:bg-gray-200 dark:bg-white/10 dark:text-gray-200 dark:hover:bg-white/15">
+                            Guesthouse
+                        </button>
                         <button type="button"
-                            class="shrink-0 rounded-full bg-gray-100 px-4 py-2 text-xs font-medium text-gray-700 hover:bg-gray-200 dark:bg-white/10 dark:text-gray-200 dark:hover:bg-white/15">Eco
-                            Lodge</button>
+                            class="shrink-0 rounded-full bg-gray-100 px-4 py-2 text-xs font-medium text-gray-700 hover:bg-gray-200 dark:bg-white/10 dark:text-gray-200 dark:hover:bg-white/15">
+                            Eco Lodge
+                        </button>
                     </div>
                 </div>
             </div>
@@ -320,7 +370,8 @@
                     <div class="relative flex min-h-[320px] flex-col justify-end p-5 sm:min-h-[360px] lg:min-h-[400px]">
                         <div class="flex items-end justify-between gap-4">
                             <div class="min-w-0">
-                                <h3 class="truncate text-lg font-medium text-white sm:text-xl">Bromo Valley Villas
+                                <h3 class="truncate text-lg font-medium text-white sm:text-xl">
+                                    Bromo Valley Villas
                                 </h3>
                                 <p class="mt-2 inline-flex items-center gap-1.5 text-base text-white/90">
                                     <svg class="h-4.5 w-4.5 text-white/80" fill="none" stroke="currentColor"
@@ -360,7 +411,8 @@
                     <div class="relative flex min-h-[320px] flex-col justify-end p-5 sm:min-h-[360px] lg:min-h-[400px]">
                         <div class="flex items-end justify-between gap-4">
                             <div class="min-w-0">
-                                <h3 class="truncate text-lg font-medium text-white sm:text-xl">Bromo Valley Villas
+                                <h3 class="truncate text-lg font-medium text-white sm:text-xl">
+                                    Bromo Valley Villas
                                 </h3>
                                 <p class="mt-2 inline-flex items-center gap-1.5 text-base text-white/90">
                                     <svg class="h-4.5 w-4.5 text-white/80" fill="none" stroke="currentColor"
@@ -400,7 +452,8 @@
                     <div class="relative flex min-h-[320px] flex-col justify-end p-5 sm:min-h-[360px] lg:min-h-[400px]">
                         <div class="flex items-end justify-between gap-4">
                             <div class="min-w-0">
-                                <h3 class="truncate text-lg font-medium text-white sm:text-xl">Bromo Valley Villas
+                                <h3 class="truncate text-lg font-medium text-white sm:text-xl">
+                                    Bromo Valley Villas
                                 </h3>
                                 <p class="mt-2 inline-flex items-center gap-1.5 text-base text-white/90">
                                     <svg class="h-4.5 w-4.5 text-white/80" fill="none" stroke="currentColor"
@@ -426,14 +479,14 @@
     <!-- Hero cutout section -->
     <section class="relative mt-16 px-4 sm:mt-20 sm:px-6 lg:px-6">
         <div class="w-full">
-            <div class="relative overflow-hidden rounded-3xl sm:rounded-[56px] min-h-[440px] sm:min-h-[500px] lg:h-[82vh] lg:min-h-[640px]"
+            <div class="relative min-h-[440px] overflow-hidden rounded-3xl sm:min-h-[500px] sm:rounded-[56px] lg:h-[82vh] lg:min-h-[640px]"
                 data-bg-container>
-                <img src="./assets/pages/home/images/mountain-bromo.webp" alt="Mountain landscape" data-bg-image
-                    class="absolute inset-0 h-full w-full object-cover grayscale brightness-75" />
+                <img src="./assets/pages/home/images/hero-bg.webp" alt="Mountain landscape" data-bg-image
+                    class="absolute inset-0 h-full w-full object-cover brightness-75 grayscale" />
                 <div class="absolute inset-0 bg-black/25"></div>
 
                 <div class="relative p-6 pb-[270px] sm:p-10 sm:pb-[320px] lg:p-12 lg:pb-12">
-                    <h2 class="text-3xl font-medium tracking-tight text-white sm:text-5xl lg:text-6xl">
+                    <h2 class="text-4xl font-medium tracking-tight text-white sm:text-6xl lg:text-7xl">
                         <span class="lg:block lg:leading-none">Enjoy Your</span>
                         <span class="lg:mt-6 lg:block lg:leading-none">Travel</span>
                     </h2>
@@ -458,27 +511,27 @@
     </section>
 
     <!-- Travel Blog section -->
-    <section class="relative mt-16 px-4 sm:mt-20 sm:px-6 lg:px-6">
-        <div class="mx-auto w-full max-w-6xl">
+    <section class="bg-white px-4 py-12 dark:bg-[#05070d] sm:px-6 sm:py-16 md:px-8 lg:px-12">
+        <div class="mx-auto w-full max-w-7xl">
             <div class="grid grid-cols-1 gap-8 lg:grid-cols-2 lg:items-start lg:gap-16">
                 <h2
-                    class="max-w-[520px] text-4xl font-semibold leading-[1.05] tracking-tight text-gray-900 dark:text-gray-100 sm:text-5xl">
-                    Travel Blog<br />Around Bromo
+                    class="max-w-[520px] text-4xl font-semibold leading-[1.05] tracking-tight text-gray-900 dark:text-gray-100 sm:text-5xl md:text-6xl">
+                    Travel Blog <span class="mt-4 block">Around Bromo</span>
                 </h2>
 
                 <div class="lg:justify-self-end">
-                    <p class="max-w-[380px] text-sm leading-relaxed text-gray-500 dark:text-gray-300">
-                        This blog features beautiful photographs and personal experiences, providing insights into the
-                        local culture and customs, and inspiring travel enthusiasts to explore this enchanting
-                        destination.
+                    <p class="max-w-[520px] text-base leading-relaxed text-gray-500 dark:text-gray-300">
+                        This blog features beautiful photographs and personal experiences, providing insights
+                        into the local culture and customs, and inspiring travel enthusiasts to explore this
+                        enchanting destination.
                     </p>
                     <div class="mt-4 flex items-center gap-3">
                         <a href="#"
-                            class="inline-flex h-9 items-center justify-center rounded-full bg-gray-900 px-5 text-xs font-medium text-white shadow-sm transition-colors hover:bg-gray-800 dark:bg-white dark:text-gray-900 dark:hover:bg-gray-100">
+                            class="inline-flex h-10 items-center justify-center rounded-full bg-gray-900 px-5 text-sm font-medium text-white shadow-sm transition-colors hover:bg-gray-800 dark:bg-white dark:text-gray-900 dark:hover:bg-gray-100">
                             Reminder me
                         </a>
                         <a href="#"
-                            class="inline-flex h-9 items-center justify-center rounded-full border border-black/20 bg-white px-5 text-xs font-medium text-gray-900 transition-colors hover:bg-gray-50 dark:border-white/25 dark:bg-transparent dark:text-gray-100 dark:hover:bg-white/10">
+                            class="inline-flex h-10 items-center justify-center rounded-full border border-black/20 bg-white px-5 text-sm font-medium text-gray-900 transition-colors hover:bg-gray-50 dark:border-white/25 dark:bg-transparent dark:text-gray-100 dark:hover:bg-white/10">
                             Learn More
                         </a>
                     </div>
@@ -499,8 +552,8 @@
                     </h3>
 
                     <div class="mt-5 flex items-center gap-3">
-                        <img src="./assets/pages/product/icons/user-icon.png" alt="Pambudi Smith"
-                            class="h-10 w-10 rounded-full bg-gray-100 object-contain p-2 ring-1 ring-black/10 dark:bg-white/10 dark:ring-white/15" />
+                        <img src="https://i.pravatar.cc/64?img=12" alt="Host"
+                            class="h-10 w-10 rounded-full bg-gray-100 object-contain ring-1 ring-black/10 dark:bg-white/10 dark:ring-white/15" />
                         <div class="leading-tight">
                             <p class="text-sm font-semibold text-gray-900 dark:text-gray-100">Pambudi Smith</p>
                             <p class="mt-1 text-xs text-gray-500 dark:text-gray-400">10th May 2023</p>
@@ -537,10 +590,7 @@
     </section>
 
     <script type="module">
-        import {
-            initDateRangePicker,
-            initPeopleDropdown,
-        } from "./modules/pages/catalogue/search.js";
+        import { initDateRangePicker, initPeopleDropdown } from "./modules/pages/catalogue/search.js";
 
         const initBudgetDropdown = () => {
             const wrap = document.querySelector("[data-budget-dd]");
@@ -584,7 +634,6 @@
             initBudgetDropdown();
         });
     </script>
-
 </body>
 
 </html>

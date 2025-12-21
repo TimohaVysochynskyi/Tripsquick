@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Widget -- 8</title>
+    <link href="./styles.css" rel="stylesheet" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap"
+        rel="stylesheet" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script defer type="module" src="./script-widget.js"></script>
+
+    <script>
+        (function () {
+            try {
+                var storageKey = "tripsquick-theme";
+                var storedTheme = localStorage.getItem(storageKey);
+                var systemPrefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+                if (storedTheme === "dark" || (!storedTheme && systemPrefersDark)) {
+                    document.documentElement.classList.add("dark");
+                }
+            } catch (error) { }
+        })();
+    </script>
+</head>
+
+<body class="overflow-x-hidden bg-white font-inter text-gray-900 dark:bg-[#05070d] dark:text-gray-100">
+    <!-- 8.png Sections -->
+
+    <!-- Section: FAQ -->
+    <section id="widget-stage-8-faq" data-widget8-faq
+        class="bg-white px-4 py-12 dark:bg-[#05070d] sm:px-6 sm:py-14 md:px-8 lg:px-12">
+        <div class="mx-auto w-full max-w-7xl">
+            <div class="grid grid-cols-1 gap-10 lg:grid-cols-[1fr_520px] lg:items-start">
+                <div>
+                    <div class="inline-flex items-center gap-3">
+                        <span class="h-px w-10 bg-gray-900/25 dark:bg-white/25"></span>
+                        <span class="text-sm font-semibold tracking-wide text-gray-900 dark:text-gray-100">FAQ</span>
+                    </div>
+
+                    <h2
+                        class="mt-4 text-4xl font-semibold leading-[1.05] tracking-tight text-gray-900 dark:text-gray-100 sm:text-5xl">
+                        Answers to Your
+                        <span class="block">
+                            <span class="text-gray-400 dark:text-white/35">Naturely</span>
+                            Travel Questions
+                        </span>
+                    </h2>
+                </div>
+
+                <div class="flex flex-col gap-5 lg:items-end">
+                    <p
+                        class="max-w-[520px] text-sm leading-relaxed text-gray-600 dark:text-gray-300 sm:text-base lg:text-right">
+                        Find comprehensive answers to all your Naturely travel questions right here. Whether
+                        you need details on itineraries, packing tips, or travel advice, we've got the
+                        information to ensure a smooth and enjoyable adventure.
+                    </p>
+                </div>
+            </div>
+
+            <div class="mt-10 space-y-3 sm:space-y-4">
+                <!-- Item 1 (expanded by default) -->
+                <article data-faq-item data-expanded="true"
+                    class="rounded-2xl border border-gray-200 bg-white shadow-sm dark:border-white/15 dark:bg-white/5">
+                    <button type="button" data-faq-trigger aria-expanded="true" aria-controls="widget8-faq-panel-1"
+                        class="flex w-full items-center justify-between gap-6 px-5 py-4 text-left sm:px-6 sm:py-5">
+                        <span class="text-sm font-medium text-gray-900 dark:text-gray-100 sm:text-base">
+                            What destinations are included in Naturely Travel's offerings?
+                        </span>
+
+                        <span
+                            class="flex h-9 w-9 items-center justify-center text-2xl font-light leading-none text-gray-900 dark:text-gray-100">
+                            <span data-faq-icon-plus class="hidden">+</span>
+                            <span data-faq-icon-minus>−</span>
+                        </span>
+                    </button>
+
+                    <div id="widget8-faq-panel-1" data-faq-panel
+                        class="overflow-hidden transition-[height] duration-300 ease-out">
+                        <div data-faq-panel-inner class="px-5 pb-5 sm:px-6 sm:pb-6">
+                            <p class="max-w-4xl text-sm leading-relaxed text-gray-600 dark:text-gray-300 sm:text-base">
+                                Naturely Travel offers a range of destinations, including national parks, remote
+                                wilderness areas, and eco-reserves. Explore our website for specific locations and
+                                detailed itineraries.
+                            </p>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Item 2 -->
+                <article data-faq-item data-expanded="false"
+                    class="rounded-2xl border border-gray-200 bg-white shadow-sm dark:border-white/15 dark:bg-white/5">
+                    <button type="button" data-faq-trigger aria-expanded="false" aria-controls="widget8-faq-panel-2"
+                        class="flex w-full items-center justify-between gap-6 px-5 py-4 text-left sm:px-6 sm:py-5">
+                        <span class="text-sm font-medium text-gray-900 dark:text-gray-100 sm:text-base">
+                            Are guided tours available?
+                        </span>
+                        <span
+                            class="flex h-9 w-9 items-center justify-center text-2xl font-light leading-none text-gray-900 dark:text-gray-100">
+                            <span data-faq-icon-plus>+</span>
+                            <span data-faq-icon-minus class="hidden">−</span>
+                        </span>
+                    </button>
+                    <div id="widget8-faq-panel-2" data-faq-panel hidden
+                        class="overflow-hidden transition-[height] duration-300 ease-out">
+                        <div data-faq-panel-inner class="px-5 pb-5 sm:px-6 sm:pb-6">
+                            <p class="max-w-4xl text-sm leading-relaxed text-gray-600 dark:text-gray-300 sm:text-base">
+                                Yes — many of our trips include expert local guides. Availability depends on the
+                                destination and itinerary.
+                            </p>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Item 3 -->
+                <article data-faq-item data-expanded="false"
+                    class="rounded-2xl border border-gray-200 bg-white shadow-sm dark:border-white/15 dark:bg-white/5">
+                    <button type="button" data-faq-trigger aria-expanded="false" aria-controls="widget8-faq-panel-3"
+                        class="flex w-full items-center justify-between gap-6 px-5 py-4 text-left sm:px-6 sm:py-5">
+                        <span class="text-sm font-medium text-gray-900 dark:text-gray-100 sm:text-base">
+                            How physically demanding are the trips?
+                        </span>
+                        <span
+                            class="flex h-9 w-9 items-center justify-center text-2xl font-light leading-none text-gray-900 dark:text-gray-100">
+                            <span data-faq-icon-plus>+</span>
+                            <span data-faq-icon-minus class="hidden">−</span>
+                        </span>
+                    </button>
+                    <div id="widget8-faq-panel-3" data-faq-panel hidden
+                        class="overflow-hidden transition-[height] duration-300 ease-out">
+                        <div data-faq-panel-inner class="px-5 pb-5 sm:px-6 sm:pb-6">
+                            <p class="max-w-4xl text-sm leading-relaxed text-gray-600 dark:text-gray-300 sm:text-base">
+                                Each tour lists an activity level (easy to challenging). Check the itinerary
+                                details to match your comfort and fitness.
+                            </p>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Item 4 -->
+                <article data-faq-item data-expanded="false"
+                    class="rounded-2xl border border-gray-200 bg-white shadow-sm dark:border-white/15 dark:bg-white/5">
+                    <button type="button" data-faq-trigger aria-expanded="false" aria-controls="widget8-faq-panel-4"
+                        class="flex w-full items-center justify-between gap-6 px-5 py-4 text-left sm:px-6 sm:py-5">
+                        <span class="text-sm font-medium text-gray-900 dark:text-gray-100 sm:text-base">
+                            What is the cancellation policy?
+                        </span>
+                        <span
+                            class="flex h-9 w-9 items-center justify-center text-2xl font-light leading-none text-gray-900 dark:text-gray-100">
+                            <span data-faq-icon-plus>+</span>
+                            <span data-faq-icon-minus class="hidden">−</span>
+                        </span>
+                    </button>
+                    <div id="widget8-faq-panel-4" data-faq-panel hidden
+                        class="overflow-hidden transition-[height] duration-300 ease-out">
+                        <div data-faq-panel-inner class="px-5 pb-5 sm:px-6 sm:pb-6">
+                            <p class="max-w-4xl text-sm leading-relaxed text-gray-600 dark:text-gray-300 sm:text-base">
+                                Policies vary by trip and supplier. You can find the exact cancellation terms on
+                                each tour page before booking.
+                            </p>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Item 5 -->
+                <article data-faq-item data-expanded="false"
+                    class="rounded-2xl border border-gray-200 bg-white shadow-sm dark:border-white/15 dark:bg-white/5">
+                    <button type="button" data-faq-trigger aria-expanded="false" aria-controls="widget8-faq-panel-5"
+                        class="flex w-full items-center justify-between gap-6 px-5 py-4 text-left sm:px-6 sm:py-5">
+                        <span class="text-sm font-medium text-gray-900 dark:text-gray-100 sm:text-base">
+                            What is the group size for tours?
+                        </span>
+                        <span
+                            class="flex h-9 w-9 items-center justify-center text-2xl font-light leading-none text-gray-900 dark:text-gray-100">
+                            <span data-faq-icon-plus>+</span>
+                            <span data-faq-icon-minus class="hidden">−</span>
+                        </span>
+                    </button>
+                    <div id="widget8-faq-panel-5" data-faq-panel hidden
+                        class="overflow-hidden transition-[height] duration-300 ease-out">
+                        <div data-faq-panel-inner class="px-5 pb-5 sm:px-6 sm:pb-6">
+                            <p class="max-w-4xl text-sm leading-relaxed text-gray-600 dark:text-gray-300 sm:text-base">
+                                Group sizes depend on the itinerary — some are intimate small groups, others are
+                                larger shared departures.
+                            </p>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Item 6 -->
+                <article data-faq-item data-expanded="false"
+                    class="rounded-2xl border border-gray-200 bg-white shadow-sm dark:border-white/15 dark:bg-white/5">
+                    <button type="button" data-faq-trigger aria-expanded="false" aria-controls="widget8-faq-panel-6"
+                        class="flex w-full items-center justify-between gap-6 px-5 py-4 text-left sm:px-6 sm:py-5">
+                        <span class="text-sm font-medium text-gray-900 dark:text-gray-100 sm:text-base">
+                            Is travel insurance required?
+                        </span>
+                        <span
+                            class="flex h-9 w-9 items-center justify-center text-2xl font-light leading-none text-gray-900 dark:text-gray-100">
+                            <span data-faq-icon-plus>+</span>
+                            <span data-faq-icon-minus class="hidden">−</span>
+                        </span>
+                    </button>
+                    <div id="widget8-faq-panel-6" data-faq-panel hidden
+                        class="overflow-hidden transition-[height] duration-300 ease-out">
+                        <div data-faq-panel-inner class="px-5 pb-5 sm:px-6 sm:pb-6">
+                            <p class="max-w-4xl text-sm leading-relaxed text-gray-600 dark:text-gray-300 sm:text-base">
+                                We strongly recommend travel insurance for all trips. Some destinations or
+                                operators may require proof of coverage.
+                            </p>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section: Bottom hero (call to action) -->
+    <section id="widget-stage-8-bottom-hero" class="relative overflow-hidden">
+        <div class="relative min-h-[520px] w-full sm:min-h-[620px] lg:min-h-[720px]">
+            <img src="./assets/pages/home/images/mountains-kauai.webp" alt="Naturely landscape"
+                class="absolute inset-0 h-full w-full object-cover" />
+
+            <!-- Fade to white at the top (same approach as catalogue.html) -->
+            <div
+                class="pointer-events-none absolute inset-0 z-[1] bg-[linear-gradient(to_top,rgba(255,255,255,0)_50%,rgba(255,255,255,0.1)_65%,rgba(255,255,255,0.4)_75%,rgba(255,255,255,0.75)_85%,rgba(255,255,255,1)_100%)] dark:hidden">
+            </div>
+            <div
+                class="pointer-events-none absolute inset-0 z-[1] hidden bg-[linear-gradient(to_top,rgba(5,7,13,0)_50%,rgba(5,7,13,0.1)_65%,rgba(5,7,13,0.4)_75%,rgba(5,7,13,0.75)_85%,rgba(5,7,13,1)_100%)] dark:block">
+            </div>
+
+            <!-- Dark overlay for readability -->
+            <div class="pointer-events-none absolute inset-0 z-0 bg-black/35"></div>
+
+            <div
+                class="relative flex min-h-[520px] items-center justify-center px-4 py-14 sm:min-h-[620px] sm:px-6 sm:py-16 md:px-8 lg:min-h-[720px] lg:px-12">
+                <div class="mx-auto mt-16 w-full max-w-4xl text-center">
+                    <h2 class="text-4xl font-semibold leading-[1.05] tracking-tight text-white sm:text-5xl lg:text-6xl">
+                        Begin Your Exciting Naturely
+                        <span class="mt-2 block font-medium text-white/55">Travel Experience Today</span>
+                    </h2>
+
+                    <p class="mx-auto mt-6 max-w-2xl text-sm leading-relaxed text-white/75 sm:text-base">
+                        Start your Naturely adventure today. Explore stunning landscapes and enjoy tailored,
+                        expert-guided experiences.
+                    </p>
+
+                    <div class="mt-7 flex flex-col items-center">
+                        <a href="#"
+                            class="inline-flex h-10 items-center justify-center rounded-full bg-white px-6 text-sm font-medium text-gray-900 shadow-sm transition-colors hover:bg-gray-50">
+                            Get In Touch
+                        </a>
+                        <span class="mt-7 h-10 w-0.5 bg-white/80"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section: Footer (light) -->
+    <footer id="widget-stage-8-footer"
+        class="bg-gray-50 px-4 py-12 text-gray-900 dark:bg-[#05070d] dark:text-gray-100 sm:px-6 sm:py-14 md:px-8 lg:px-12">
+        <div class="mx-auto w-full max-w-7xl">
+            <!-- Top row -->
+            <div class="flex flex-col gap-8 sm:gap-10 md:flex-row md:items-start md:justify-between">
+                <h3 class="text-3xl font-semibold leading-[1.1] tracking-tight sm:text-4xl">
+                    <span class="text-gray-900 dark:text-gray-100">Explore Nature’s </span>
+                    <span class="text-gray-400 dark:text-white/35">Wonders</span>
+                    <span class="block text-gray-400 dark:text-white/35">with Expert Guidance</span>
+                </h3>
+
+                <div class="text-sm leading-relaxed text-gray-900/80 dark:text-gray-300 md:text-right">
+                    <p>2972 Westheimer Rd. Santa Ana,</p>
+                    <p>Illinois 85486</p>
+                    <p class="mt-4">(+1) 404-532-4213</p>
+                </div>
+            </div>
+
+            <!-- Divider -->
+            <div class="mt-10 h-px w-full bg-gray-200 dark:bg-white/10"></div>
+
+            <!-- Middle row -->
+            <div
+                class="flex flex-col items-center justify-between gap-6 py-8 text-sm text-gray-900/80 dark:text-gray-300 lg:flex-row">
+                <nav class="flex flex-wrap items-center justify-center gap-6">
+                    <a href="#" class="transition-colors hover:text-gray-900 dark:hover:text-gray-100">Home</a>
+                    <a href="#" class="transition-colors hover:text-gray-900 dark:hover:text-gray-100">Destination</a>
+                    <a href="#" class="transition-colors hover:text-gray-900 dark:hover:text-gray-100">Travel
+                        Package</a>
+                    <a href="#" class="transition-colors hover:text-gray-900 dark:hover:text-gray-100">Galery</a>
+                </nav>
+
+                <div class="text-base font-medium uppercase tracking-tight text-gray-900 dark:text-gray-100">
+                    Tripsquick
+                </div>
+
+                <nav class="flex flex-wrap items-center justify-center gap-6">
+                    <a href="#" class="transition-colors hover:text-gray-900 dark:hover:text-gray-100">Gallery</a>
+                    <a href="#" class="transition-colors hover:text-gray-900 dark:hover:text-gray-100">Tours</a>
+                    <a href="#" class="transition-colors hover:text-gray-900 dark:hover:text-gray-100">About</a>
+                    <a href="#" class="transition-colors hover:text-gray-900 dark:hover:text-gray-100">Pricing</a>
+                    <a href="#" class="transition-colors hover:text-gray-900 dark:hover:text-gray-100">Account</a>
+                </nav>
+            </div>
+
+            <!-- Divider -->
+            <div class="h-px w-full bg-gray-200 dark:bg-white/10"></div>
+
+            <!-- Bottom row -->
+            <div
+                class="flex flex-col items-center justify-between gap-4 py-8 text-xs text-gray-900/70 dark:text-gray-300 sm:flex-row sm:text-sm">
+                <p>©2025 Tripsquick. All Rights Reserved.</p>
+                <div class="flex items-center gap-3">
+                    <a href="#" class="transition-colors hover:text-gray-900 dark:hover:text-gray-100">Terms &amp;
+                        Conditions</a>
+                    <span class="text-gray-900/40 dark:text-white/25">|</span>
+                    <a href="#" class="transition-colors hover:text-gray-900 dark:hover:text-gray-100">Privacy
+                        Policy</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+</body>
+
+</html>

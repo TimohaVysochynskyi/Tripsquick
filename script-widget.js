@@ -3,6 +3,48 @@ import { initMobileNav, initLanguageSelector } from "./modules/shared/navigation
 import { initThemeToggle } from "./modules/shared/theme-toggle.js";
 import { initWidgetCarousels } from "./modules/pages/widget/carousels.js";
 import { initWidget6Monthly } from "./modules/pages/widget/widget-6-monthly.js";
+import { initWidget8Faq } from "./modules/pages/widget/faq.js";
+import { initDateRangePicker, initPeopleDropdown } from "./modules/pages/catalogue/search.js";
+
+const initBudgetDropdown = () => {
+  const wrap = document.querySelector("[data-budget-dd]");
+  if (!wrap) return;
+
+  const trigger = wrap.querySelector("[data-trigger]");
+  const menu = wrap.querySelector("[data-menu]");
+  const chevron = wrap.querySelector("[data-chevron]");
+  const input = wrap.querySelector('input[name="budget"]');
+  const label = wrap.querySelector(".select-label");
+
+  if (!trigger || !menu || !chevron || !input || !label) return;
+
+  const setOpen = (open) => {
+    menu.classList.toggle("hidden", !open);
+    trigger.setAttribute("aria-expanded", open);
+    chevron.classList.toggle("rotate-180", open);
+  };
+
+  trigger.addEventListener("click", () => {
+    setOpen(trigger.getAttribute("aria-expanded") !== "true");
+  });
+
+  menu.addEventListener("click", (event) => {
+    const button = event.target.closest('button[role="option"]');
+    if (!button) return;
+    const value = button.dataset.value;
+    label.textContent = value;
+    input.value = value;
+    setOpen(false);
+  });
+
+  document.addEventListener("click", (event) => {
+    if (!wrap.contains(event.target)) setOpen(false);
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") setOpen(false);
+  });
+};
 
 const initHeroVideo = () => {
   const video = document.querySelector("[data-hero-video]");
@@ -152,6 +194,14 @@ const App = (() => {
 
     // Widget-6: Monthly recommend slider
     initWidget6Monthly();
+
+    // Widget-8: FAQ accordion
+    initWidget8Faq();
+
+    // Widget-7: date/people/budget controls (safe no-op if markup not present)
+    initDateRangePicker();
+    initPeopleDropdown();
+    initBudgetDropdown();
   };
 
   return { init };

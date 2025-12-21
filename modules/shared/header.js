@@ -8,6 +8,8 @@ export const initHeader = () => {
     if (!force && active === headerBlur) return;
 
     const darkMode = document.documentElement.classList.contains("dark");
+    const heroHeader = header.dataset.heroHeader === "true";
+    const lightThemeOnHeroTop = heroHeader && !darkMode && !active;
 
     header.classList.toggle("backdrop-blur-md", active);
 
@@ -25,12 +27,12 @@ export const initHeader = () => {
 
     const logo = header.querySelector('img[alt="Logo"]');
     if (logo) {
-      if (active) {
-        logo.src = darkMode
-          ? "./assets/common/logos/logo-light.svg"
-          : "./assets/common/logos/logo.svg";
+      if (darkMode) {
+        logo.src = "./assets/common/logos/logo-light.svg";
+      } else if (active) {
+        logo.src = "./assets/common/logos/logo.svg";
       } else {
-        logo.src = darkMode
+        logo.src = lightThemeOnHeroTop
           ? "./assets/common/logos/logo-light.svg"
           : "./assets/common/logos/logo.svg";
       }
@@ -44,7 +46,7 @@ export const initHeader = () => {
         "text-gray-200",
         "text-gray-900",
         "hover:text-white",
-        "hover:text-black"
+        "hover:text-black",
       );
 
       if (active) {
@@ -64,6 +66,11 @@ export const initHeader = () => {
         // Top of page - transparent header
         if (darkMode) {
           link.classList.add("text-gray-200", "hover:text-white");
+          if (link.classList.contains("font-bold")) {
+            link.classList.add("text-white");
+          }
+        } else if (lightThemeOnHeroTop) {
+          link.classList.add("text-white", "hover:text-white");
           if (link.classList.contains("font-bold")) {
             link.classList.add("text-white");
           }
@@ -78,17 +85,12 @@ export const initHeader = () => {
     });
 
     const actionButtons = header.querySelectorAll(
-      ".hidden.lg\\:flex button, .flex.items-center.gap-4 button"
+      ".hidden.lg\\:flex button, .flex.items-center.gap-4 button",
     );
     actionButtons.forEach((button) => {
       const svgs = button.querySelectorAll("svg");
       // Remove all color classes first
-      button.classList.remove(
-        "text-white",
-        "text-gray-100",
-        "text-gray-200",
-        "text-gray-900"
-      );
+      button.classList.remove("text-white", "text-gray-100", "text-gray-200", "text-gray-900");
 
       if (active) {
         // Scrolled header - solid background
@@ -98,6 +100,8 @@ export const initHeader = () => {
         // Top of page - transparent header
         if (darkMode) {
           button.classList.add("text-gray-200");
+        } else if (lightThemeOnHeroTop) {
+          button.classList.add("text-white");
         } else {
           // Light mode at top - use dark text for visibility
           button.classList.add("text-gray-900");
@@ -107,32 +111,30 @@ export const initHeader = () => {
 
       // Handle SVG color classes directly
       svgs.forEach((svg) => {
-        svg.classList.remove(
-          "text-white",
-          "text-gray-100",
-          "text-gray-200",
-          "text-gray-900"
-        );
+        svg.classList.remove("text-white", "text-gray-100", "text-gray-200", "text-gray-900");
         if (active) {
           svg.classList.add(darkMode ? "text-gray-100" : "text-gray-900");
         } else {
-          svg.classList.add(darkMode ? "text-gray-200" : "text-gray-900");
+          if (darkMode) {
+            svg.classList.add("text-gray-200");
+          } else {
+            svg.classList.add(lightThemeOnHeroTop ? "text-white" : "text-gray-900");
+          }
         }
       });
 
       // Handle text spans inside buttons (e.g., language selector)
       const textSpans = button.querySelectorAll("span");
       textSpans.forEach((span) => {
-        span.classList.remove(
-          "text-white",
-          "text-gray-100",
-          "text-gray-200",
-          "text-gray-900"
-        );
+        span.classList.remove("text-white", "text-gray-100", "text-gray-200", "text-gray-900");
         if (active) {
           span.classList.add(darkMode ? "text-gray-100" : "text-gray-900");
         } else {
-          span.classList.add(darkMode ? "text-gray-200" : "text-gray-900");
+          if (darkMode) {
+            span.classList.add("text-gray-200");
+          } else {
+            span.classList.add(lightThemeOnHeroTop ? "text-white" : "text-gray-900");
+          }
         }
       });
     });
@@ -149,6 +151,8 @@ export const initHeader = () => {
         // Top of page - transparent header
         if (darkMode) {
           line.classList.add("bg-gray-100");
+        } else if (lightThemeOnHeroTop) {
+          line.classList.add("bg-white");
         } else {
           // Light mode at top - use dark color for visibility
           line.classList.add("bg-gray-900");
